@@ -1,0 +1,2780 @@
+{
+  "sources": {
+    "archive": {
+      "path": "runs/co3dv2_toybus_nested_views_1200/data/training_arrays.npz",
+      "sha256": "b97890ac9f72e7bd46dddcfe53e570abdb8e7ae0ecff0c470015842a96afea77"
+    },
+    "archive_manifest": {
+      "path": "runs/co3dv2_toybus_nested_views_1200/data/data.json",
+      "sha256": "6ae680f073744e368581654babbcfd08431ec06bcf7c1ac450c2544470f49e40"
+    },
+    "transfer_manifest": {
+      "path": "runs/co3dv2_toybus_transfer/config.json",
+      "sha256": "4615d77b9a4d367867a76fcbfa43232f0dcdd0fb6e5f2ada62bb4cffbd340b56"
+    },
+    "old_test_evaluation": {
+      "path": "runs/co3dv2_toybus_transfer/per_object.csv",
+      "sha256": "f62a92aac9a495e834ad0441ecc51e9bbeaf3bd1f5cb3ac63f4d378e656203b7"
+    },
+    "old_model_selection_path": {
+      "path": "experiments/sfm_ncsn/co3d_toybus.py",
+      "sha256": "9c46eaf8da45c93a579a7a6286b59f4697a02f7f906bfb8ebbee3d263b3f2fe1"
+    },
+    "old_test_role": "Historic 8-view A/B evaluation; fit uses train/validation only. Historical design influence cannot be excluded.",
+    "e2_test_targets_opened": false,
+    "builders": [
+      {
+        "path": "experiments/sfm_ncsn/co3d_e2_data.py",
+        "sha256": "4d96041930b9b21f8ecd89a011c0458353ad3b6dae63fcfc152fb6e3e93c37c0"
+      },
+      {
+        "path": "scripts/run_bonsai_teacher_comparison.py",
+        "sha256": "6a86e507ab705855cb6849e93cde5515c2a831e41c079022d7c9b8574aa970c1"
+      },
+      {
+        "path": "scripts/run_bonsai_sparse_colmap.py",
+        "sha256": "664c2b9dd34ee035c942d6427c8cf15177c60a66a6f02c55315ca2aef0a54c76"
+      },
+      {
+        "path": "experiments/sfm_ncsn/co3d_toybus.py",
+        "sha256": "9c46eaf8da45c93a579a7a6286b59f4697a02f7f906bfb8ebbee3d263b3f2fe1"
+      }
+    ]
+  },
+  "splits": {
+    "train": [
+      {
+        "object": "104_12348_21852",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000022.png",
+          "000031.png",
+          "000040.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/104_12348_21852__anchor.npz",
+          "sha256": "bb5f993438ff9789cc519bec18fbe1dc7f83165e32cb42cbdf453805d5028140"
+        },
+        "point_count": 206,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/104_12348_21852__anchor.npz",
+          "sha256": "4b579afce102ccff819fef31d3d3ca01975e3679f567ec42411e0efb7d277168"
+        },
+        "target_count": 2269,
+        "status": "ok"
+      },
+      {
+        "object": "121_14151_28967",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000022.png",
+          "000031.png",
+          "000040.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/121_14151_28967__anchor.npz",
+          "sha256": "74fe5a39bf49d85f45b6ca42c6fd2b74e7629591fc6406a4a01f158fe41dc1fe"
+        },
+        "point_count": 75,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/121_14151_28967__anchor.npz",
+          "sha256": "04751a7d4464a587a28e4a8fbf1806259825c384994b265a5fab9570eb5bc25d"
+        },
+        "target_count": 3299,
+        "status": "ok"
+      },
+      {
+        "object": "121_14152_29179",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000022.png",
+          "000031.png",
+          "000041.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/121_14152_29179__anchor.npz",
+          "sha256": "376bcce8b5c88d94d0f4c216d780065c09984dff622d3f544f24ad686cdca82e"
+        },
+        "point_count": 171,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/121_14152_29179__anchor.npz",
+          "sha256": "867caf015b80097acad34b4a05bf381d3647e17272574d1e3b3bf1be0a8c2169"
+        },
+        "target_count": 2414,
+        "status": "ok"
+      },
+      {
+        "object": "139_15950_31093",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000008.png",
+          "000018.png",
+          "000025.png",
+          "000034.png",
+          "000044.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/139_15950_31093__anchor.npz",
+          "sha256": "ec966f9a2cc1bfdc5789e5fb6e4900ee1bd8f23ff91a08fd76c04b4deab67779"
+        },
+        "point_count": 517,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/139_15950_31093__anchor.npz",
+          "sha256": "b8c28929f67fe7fbc2d36637b7c8ac2607418e41bb20f5251def9dafaf2052fb"
+        },
+        "target_count": 1609,
+        "status": "ok"
+      },
+      {
+        "object": "152_16870_32351",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/152_16870_32351__anchor.npz",
+          "sha256": "059b58885dca456f505b606873d41fce637e5f56460e9b120a6b6a06ed512942"
+        },
+        "point_count": 133,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/152_16870_32351__anchor.npz",
+          "sha256": "5748df7f89ea1f99958c8461ed083c3bef69deda91970ac5fba4cb96d2c87801"
+        },
+        "target_count": 3211,
+        "status": "ok"
+      },
+      {
+        "object": "152_16878_31659",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/152_16878_31659__anchor.npz",
+          "sha256": "a821571aa22efd889c5e7f538c28ced8863e02a73d795c47e30c2b83e212634d"
+        },
+        "point_count": 401,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/152_16878_31659__anchor.npz",
+          "sha256": "7126d7c46d4e1244bc1b749f246fce6f96b9ad1ed815afd2a0d5f5e1d1e22052"
+        },
+        "target_count": 2482,
+        "status": "ok"
+      },
+      {
+        "object": "162_17773_32957",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000043.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/162_17773_32957__anchor.npz",
+          "sha256": "b882872e2cd7bc7e1363b7719a4b09ce02316406b666374fb17558e1c7b411bb"
+        },
+        "point_count": 103,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/162_17773_32957__anchor.npz",
+          "sha256": "58be817c25cb97c17be324892e22229e1f111bf0e3fe43d80ad675bf349f885b"
+        },
+        "target_count": 3252,
+        "status": "ok"
+      },
+      {
+        "object": "172_18675_33963",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000103.png",
+          "000109.png",
+          "000119.png",
+          "000125.png",
+          "000135.png",
+          "000144.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/172_18675_33963__anchor.npz",
+          "sha256": "2b8f2cb58c8574b01ea9044b3c7859a706f35994328cbbe280505d7e7b5620b6"
+        },
+        "point_count": 232,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/172_18675_33963__anchor.npz",
+          "sha256": "9003df464ca69188faaffb3cef3ae7b8e2375976dcd6f9fd2347193452aacc23"
+        },
+        "target_count": 2861,
+        "status": "ok"
+      },
+      {
+        "object": "199_21374_39988",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/199_21374_39988__anchor.npz",
+          "sha256": "3f18efb3bdcc05e3e2ebc4a59cbdc4fad5360f479527ce4950e516b4dd235716"
+        },
+        "point_count": 350,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/199_21374_39988__anchor.npz",
+          "sha256": "6ce223cca9f71c96171a1b4e605ed5edd3f34819075c42fd4c98817ed544e118"
+        },
+        "target_count": 2887,
+        "status": "ok"
+      },
+      {
+        "object": "199_21379_41445",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/199_21379_41445__anchor.npz",
+          "sha256": "98f52270b14ddd0f128642f17cbe4e2f93ccc4f7aad0df50b7ff022bb085cc46"
+        },
+        "point_count": 56,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/199_21379_41445__anchor.npz",
+          "sha256": "7e220e59a7ec32404233f8eb851b260f300a0fd377d078a4d40887f4830c3b5e"
+        },
+        "target_count": 3849,
+        "status": "ok"
+      },
+      {
+        "object": "199_21381_41495",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000100.png",
+          "000106.png",
+          "000115.png",
+          "000121.png",
+          "000131.png",
+          "000140.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/199_21381_41495__anchor.npz",
+          "sha256": "ad7f1d308c360812d47cfd06053a96220bf855c18ead1a1db2d4a6f613b46ca8"
+        },
+        "point_count": 47,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/199_21381_41495__anchor.npz",
+          "sha256": "4e017ae1d37fac5309094376425fc1ab8c5d4afe72c5d3c95e18bf1306802e94"
+        },
+        "target_count": 3859,
+        "status": "ok"
+      },
+      {
+        "object": "309_32618_59889",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/309_32618_59889__anchor.npz",
+          "sha256": "51a159b67a8a2dcdaa5e0cd426d09308bea4789f3ca43d8c845d513399af4f14"
+        },
+        "point_count": 307,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/309_32618_59889__anchor.npz",
+          "sha256": "e5dade3ca024b4ce8b7fd174371d8c855e6422d0cdf9591e3cb270ded5ac3780"
+        },
+        "target_count": 2737,
+        "status": "ok"
+      },
+      {
+        "object": "350_36981_69420",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/350_36981_69420__anchor.npz",
+          "sha256": "571bb02c1fff402531f7f138cad0edbe26bc7428a884e66281e4b6cc91005a56"
+        },
+        "point_count": 206,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/350_36981_69420__anchor.npz",
+          "sha256": "1ac35429c7f66e8eed9782db3b17b3709ea5f576518f025fc5f165f655f7c40e"
+        },
+        "target_count": 3540,
+        "status": "ok"
+      },
+      {
+        "object": "353_37320_70198",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/353_37320_70198__anchor.npz",
+          "sha256": "7a3df0262b5b9a903a009573c30f2fdc0c3d3739e2d75cb09785042bd302c3bc"
+        },
+        "point_count": 253,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/353_37320_70198__anchor.npz",
+          "sha256": "ad2e5284a0ca7c79a14169c1735a2b80dbff95fb86131245c5d2db28f94f0ce7"
+        },
+        "target_count": 2965,
+        "status": "ok"
+      },
+      {
+        "object": "372_40926_81255",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/372_40926_81255__anchor.npz",
+          "sha256": "fed37cf6a93db510b73d56b91a1117f76457db14e5b02d3ed62980a7b5b9c25a"
+        },
+        "point_count": 315,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/372_40926_81255__anchor.npz",
+          "sha256": "1106b21f30bebf482d397449b6d5efd460c1fd0551660f27c2e1f1492c117f55"
+        },
+        "target_count": 3635,
+        "status": "ok"
+      },
+      {
+        "object": "373_41768_83397",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/373_41768_83397__anchor.npz",
+          "sha256": "0021294429f448bfd46d1b146f4e9a3c6f5365baaf51334439d2ec5ee3bb7cf3"
+        },
+        "point_count": 281,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/373_41768_83397__anchor.npz",
+          "sha256": "dd5666425f7e754f5f0d6ae13fba71a09478bbe3f7a13edeb621a533c8b16f18"
+        },
+        "target_count": 3095,
+        "status": "ok"
+      },
+      {
+        "object": "374_41971_83946",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/374_41971_83946__anchor.npz",
+          "sha256": "cc0b0736d3e28e3d098382849b7cf942c1a0a03780fdcd08874c9d665cabae75"
+        },
+        "point_count": 39,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/374_41971_83946__anchor.npz",
+          "sha256": "7031427576ed49085d7e96127c54cf2cbf7d2604f7bc40f7d18661353dd0c62e"
+        },
+        "target_count": 3737,
+        "status": "ok"
+      },
+      {
+        "object": "375_42441_85051",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/375_42441_85051__anchor.npz",
+          "sha256": "084a399be281e6521d9a85cf949a9d4fc472b4b953a2e39d86f5c5d5c8ccb651"
+        },
+        "point_count": 173,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/375_42441_85051__anchor.npz",
+          "sha256": "e9558ab8eafc71389812dca372e16336fb7ba7679516ade7c50dc2bb7f1c1c8b"
+        },
+        "target_count": 2263,
+        "status": "ok"
+      },
+      {
+        "object": "376_42920_85983",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/376_42920_85983__anchor.npz",
+          "sha256": "4e7a5468825b5cf0fb4c30ebe4bb301faad0e2e5d51ce4d88a6a6edc782281bd"
+        },
+        "point_count": 197,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/376_42920_85983__anchor.npz",
+          "sha256": "cc83367ac17e544917e2953857e719888b2d537ec20b01428a3f2201b80b2716"
+        },
+        "target_count": 2800,
+        "status": "ok"
+      },
+      {
+        "object": "378_44187_88070",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/378_44187_88070__anchor.npz",
+          "sha256": "d09f79541db75668f9b13b44c31f55e5e3a4563b7119896bf76573995752084c"
+        },
+        "point_count": 145,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/378_44187_88070__anchor.npz",
+          "sha256": "72086e5fba94439feb06954feb9ebbeb7d4042920c53fc682209100bbeb542a9"
+        },
+        "target_count": 3209,
+        "status": "ok"
+      },
+      {
+        "object": "385_45443_90882",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/385_45443_90882__anchor.npz",
+          "sha256": "24a2bbae770672070c1925de2b28b7661a589789dddbebc153a4cde4cfc51a2b"
+        },
+        "point_count": 140,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/385_45443_90882__anchor.npz",
+          "sha256": "4f5052c999f28cf0b9c4176fa683fd0920db924ee3484a9b2c78739b0dbda436"
+        },
+        "target_count": 2298,
+        "status": "ok"
+      },
+      {
+        "object": "385_45850_91597",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/385_45850_91597__anchor.npz",
+          "sha256": "1b799c713845d24559441e88146505412ca516f55c7f90a61847578e033e6d7d"
+        },
+        "point_count": 233,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/385_45850_91597__anchor.npz",
+          "sha256": "a6f71c05ecd58f2d72cb79feac9fa85059ac22bb4937ccb2e6e27adc310f1558"
+        },
+        "target_count": 3563,
+        "status": "ok"
+      },
+      {
+        "object": "386_45870_91741",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/386_45870_91741__anchor.npz",
+          "sha256": "efbd0b5a314aa48187af81adb8c5c3091c0d627b80902da669de0cb1277d104a"
+        },
+        "point_count": 199,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/386_45870_91741__anchor.npz",
+          "sha256": "6ea944138d02c8cff1cf6f677a111828f140cf36a9e983f3068d8c623d2c9a91"
+        },
+        "target_count": 3493,
+        "status": "ok"
+      },
+      {
+        "object": "386_45912_91727",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/386_45912_91727__anchor.npz",
+          "sha256": "bab9b8fea9afced51314de9e41af1b98ef98099bd680e4d09184b3e9c78d6f74"
+        },
+        "point_count": 445,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/386_45912_91727__anchor.npz",
+          "sha256": "94e4a3fbda706a2410e7a2c86c6513478b6cddbcefbedbe1221e9d22484becf7"
+        },
+        "target_count": 3060,
+        "status": "ok"
+      },
+      {
+        "object": "386_45949_91795",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/386_45949_91795__anchor.npz",
+          "sha256": "d34dfa6960462d0bc4c56d317750410e25d5f068b78d33194d3d7b7f6e856913"
+        },
+        "point_count": 865,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/386_45949_91795__anchor.npz",
+          "sha256": "a2c6b1d081094baf2ea6e7d7f344aae76d1b95b334db6268a8176c8a0768449e"
+        },
+        "target_count": 2018,
+        "status": "ok"
+      },
+      {
+        "object": "386_45961_91813",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/386_45961_91813__anchor.npz",
+          "sha256": "6c07418baa587a969d81f3de08fff8974c06f9fa241d05a8937fd7f63abb1c02"
+        },
+        "point_count": 262,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/386_45961_91813__anchor.npz",
+          "sha256": "38185da10d52f9d02a233056b4e6b8f16697e82c1d1db06f7d5b5eac633cb6e9"
+        },
+        "target_count": 2617,
+        "status": "ok"
+      },
+      {
+        "object": "386_46078_91998",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/386_46078_91998__anchor.npz",
+          "sha256": "41c3e4e8bf27f379860e1d7c0debde5a6ec925050288258772ff27a06ae1a043"
+        },
+        "point_count": 261,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/386_46078_91998__anchor.npz",
+          "sha256": "e1ba30e18b0c5c4b3db4fddaf3676ad8fb2d430483b843602940709a3969a639"
+        },
+        "target_count": 2336,
+        "status": "ok"
+      },
+      {
+        "object": "386_46275_92290",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000041.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/386_46275_92290__anchor.npz",
+          "sha256": "635a06e89b64b640109c174454be9fe8108de196772c24521574c93dc5566ff1"
+        },
+        "point_count": 173,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/386_46275_92290__anchor.npz",
+          "sha256": "1accb8dba7b52b4cb3c10e1292b428f06207a66823e97671d259c9718038f384"
+        },
+        "target_count": 2969,
+        "status": "ok"
+      },
+      {
+        "object": "387_46716_93021",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/387_46716_93021__anchor.npz",
+          "sha256": "61029acaa031ada1d8c991eb198869a3f10623d5075d9771d202fc2418e77a8f"
+        },
+        "point_count": 129,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/387_46716_93021__anchor.npz",
+          "sha256": "bec60e2b9502e44b98e0a68abeff4f1334fb1db0bf38b3943cc0b58009b72537"
+        },
+        "target_count": 2485,
+        "status": "ok"
+      },
+      {
+        "object": "393_47948_95142",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000010.png",
+          "000023.png",
+          "000032.png",
+          "000045.png",
+          "000058.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/393_47948_95142__anchor.npz",
+          "sha256": "924790e33af2acecd750e4ad998acd0782d9a4404d63441c920a53f5289136e4"
+        },
+        "point_count": 363,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/393_47948_95142__anchor.npz",
+          "sha256": "d696ef111764b5c17b41c405c84dfee22552be7993292f242e080416973e4737"
+        },
+        "target_count": 1644,
+        "status": "ok"
+      },
+      {
+        "object": "393_47982_95191",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/393_47982_95191__anchor.npz",
+          "sha256": "5faa41f95349a4cad9a1aa96b4365e244e09dd1d75d5a124c00e97b451e3ff4e"
+        },
+        "point_count": 498,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/393_47982_95191__anchor.npz",
+          "sha256": "ca32acca80ddebd96f369d4fe7b5e13fea763ddc14338c5f1c6a9149e83d8b38"
+        },
+        "target_count": 3596,
+        "status": "ok"
+      },
+      {
+        "object": "394_48562_96038",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000022.png",
+          "000031.png",
+          "000040.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/394_48562_96038__anchor.npz",
+          "sha256": "f3f93a134013072236ec8e390d519d6536066103f72ca0bc905082a3ea688a35"
+        },
+        "point_count": 33,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/394_48562_96038__anchor.npz",
+          "sha256": "ebc5a1094d98b5b704cde8edbe09d50f1b8d1147a8d6e7b51654fe8d43099505"
+        },
+        "target_count": 3998,
+        "status": "ok"
+      },
+      {
+        "object": "395_48911_96802",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000052.png",
+          "000058.png",
+          "000068.png",
+          "000074.png",
+          "000083.png",
+          "000093.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/395_48911_96802__anchor.npz",
+          "sha256": "5bc730992442f430f418d585efc4d27701aaecb5f5503379d1d2d455a5d7b646"
+        },
+        "point_count": 376,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/395_48911_96802__anchor.npz",
+          "sha256": "04c1e0471e3433b162cfde677391012facd98cf5a6d565b9da6b7ec43d8491d8"
+        },
+        "target_count": 2131,
+        "status": "ok"
+      },
+      {
+        "object": "396_49702_97897",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/396_49702_97897__anchor.npz",
+          "sha256": "d9a3a99c003d324c4e696f6aea734c8aff6d41f25785992408e64fa4b3c5e06e"
+        },
+        "point_count": 480,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/396_49702_97897__anchor.npz",
+          "sha256": "86afb220a0d0fb8f4bdb7522b4262c9d2a0b75abb250d4033a3d86f8f9b765f5"
+        },
+        "target_count": 2503,
+        "status": "ok"
+      },
+      {
+        "object": "399_51073_100195",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/399_51073_100195__anchor.npz",
+          "sha256": "8dec14a2766ac11afda94d449efec124d183d7f3040727ea9a9d11b1ebfcb800"
+        },
+        "point_count": 108,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/399_51073_100195__anchor.npz",
+          "sha256": "9f8efab665755fc9b6f05d0fec7cc44542071124b699e46dd018d871fae13a0b"
+        },
+        "target_count": 2803,
+        "status": "ok"
+      },
+      {
+        "object": "399_51161_100415",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/399_51161_100415__anchor.npz",
+          "sha256": "c4a3c734a81970117d6bf0bd83db79ced1f44fc5563a37b2ace5180eeffd5639"
+        },
+        "point_count": 333,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/399_51161_100415__anchor.npz",
+          "sha256": "794dc95897240fffa78f1c312c409311c612e62b58dd441b37888f060b39ca66"
+        },
+        "target_count": 2866,
+        "status": "ok"
+      },
+      {
+        "object": "399_51166_100419",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/399_51166_100419__anchor.npz",
+          "sha256": "123013f79b10ec3d8f02de77833d1b45efe2178e87a40cc569f3b6f58236b6f1"
+        },
+        "point_count": 337,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/399_51166_100419__anchor.npz",
+          "sha256": "b1704f864fbafe45d872725fef933dada8583a31fc13e16f5b2e86a9f0d57805"
+        },
+        "target_count": 3004,
+        "status": "ok"
+      },
+      {
+        "object": "400_51440_101196",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/400_51440_101196__anchor.npz",
+          "sha256": "3c8f2556c00af497c2b8fc0ee2f24119a71d5d846ef90ceb83bd37346254a45d"
+        },
+        "point_count": 505,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/400_51440_101196__anchor.npz",
+          "sha256": "4f41b753b27c77fcda97fd3740ed3de4a57bf302527a5c6163cb2bcef5908ede"
+        },
+        "target_count": 2101,
+        "status": "ok"
+      },
+      {
+        "object": "402_52431_102788",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/402_52431_102788__anchor.npz",
+          "sha256": "9801d9d0ec142a181a968a80b32c944486efd2f4a57cab415e31a35f2516aa41"
+        },
+        "point_count": 180,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/402_52431_102788__anchor.npz",
+          "sha256": "c23125d762be8cb6ea6b3a71028c8f082b6a703ca7ae6c76b70ee8964fe1f10a"
+        },
+        "target_count": 2723,
+        "status": "ok"
+      },
+      {
+        "object": "402_52508_102899",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/402_52508_102899__anchor.npz",
+          "sha256": "0b3348f77d2717d36c36aa8538630cc1a05c65ccba03903708193af19d39949a"
+        },
+        "point_count": 177,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/402_52508_102899__anchor.npz",
+          "sha256": "f1d3c4de6387450dd1e62ea93a6072a67107bab16dcf2020a2929d6041807694"
+        },
+        "target_count": 3859,
+        "status": "ok"
+      },
+      {
+        "object": "403_53219_103821",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/403_53219_103821__anchor.npz",
+          "sha256": "44513fe75e01c7a8f10fca5e7c8ccb10256d53466c14fa92b85a5ad647896189"
+        },
+        "point_count": 518,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/403_53219_103821__anchor.npz",
+          "sha256": "0e48cdb1482141812be9a4f16350519f218117badcbe63ceeba846e5798d7dc3"
+        },
+        "target_count": 2172,
+        "status": "ok"
+      },
+      {
+        "object": "404_53611_104563",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/404_53611_104563__anchor.npz",
+          "sha256": "9fd7da3d1aa0896247cb5ce133295d355d9fc2bcf5caabff808e3a6338a2db48"
+        },
+        "point_count": 116,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/404_53611_104563__anchor.npz",
+          "sha256": "b416b9c9a00d291bff03c185c0d9fe625837cacf7087b7ff16d680361f4ace9b"
+        },
+        "target_count": 3183,
+        "status": "ok"
+      },
+      {
+        "object": "404_53741_104800",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/404_53741_104800__anchor.npz",
+          "sha256": "3c9f3e3720596d23e904d51ea96a0d7c0007a6805a225f72cb91513bc88ea5a5"
+        },
+        "point_count": 633,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/404_53741_104800__anchor.npz",
+          "sha256": "b61d97863e928f2b34c50dd0f90c72f44004a68824cddcc7ab43b30a6d1220af"
+        },
+        "target_count": 3376,
+        "status": "ok"
+      },
+      {
+        "object": "405_54036_105395",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/405_54036_105395__anchor.npz",
+          "sha256": "80fca876007b8913cffb9903439431405ed7d7493d005d491e10421748f3a0c6"
+        },
+        "point_count": 577,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/405_54036_105395__anchor.npz",
+          "sha256": "c042aef822208dede84d0ded70427388c5b320bfefae5f7b98f1f127e08e4f00"
+        },
+        "target_count": 3410,
+        "status": "ok"
+      },
+      {
+        "object": "406_54380_105602",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000022.png",
+          "000031.png",
+          "000041.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/406_54380_105602__anchor.npz",
+          "sha256": "c563027a84ee397413b44a877e991d81fdc875ef98dcdd305fb6016f63169ead"
+        },
+        "point_count": 140,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/406_54380_105602__anchor.npz",
+          "sha256": "921e2f2cd6eafb963064353571ffa1a654751c0f1122dfe3f28a3bcdd56d33be"
+        },
+        "target_count": 3491,
+        "status": "ok"
+      },
+      {
+        "object": "406_54422_105671",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000052.png",
+          "000058.png",
+          "000068.png",
+          "000074.png",
+          "000083.png",
+          "000093.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/406_54422_105671__anchor.npz",
+          "sha256": "724d70b02878129e9dbf429841bb9576abff8c34e99f7510167b8dd3eaea5e63"
+        },
+        "point_count": 49,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/406_54422_105671__anchor.npz",
+          "sha256": "687c921cbcd53b14468a34bde66a6d3b2daf8f7a3b40ac74d4ffda197a4ea605"
+        },
+        "target_count": 3869,
+        "status": "ok"
+      },
+      {
+        "object": "407_54991_106402",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/407_54991_106402__anchor.npz",
+          "sha256": "83f9cf3ae2d13b63352c3584d9de09d3700a275adfa82ed9475de1c1538710e5"
+        },
+        "point_count": 163,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/407_54991_106402__anchor.npz",
+          "sha256": "0b413967beb8beef49951871dff5ee077fa45ca0f23ec748dc364a9421d338b3"
+        },
+        "target_count": 2815,
+        "status": "ok"
+      },
+      {
+        "object": "407_55043_106576",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/407_55043_106576__anchor.npz",
+          "sha256": "cc8d808ddbb38bcdbdafa76f98dc48420a6334d87404f1d9c1326329e11e770a"
+        },
+        "point_count": 246,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/407_55043_106576__anchor.npz",
+          "sha256": "77107d1390c822a883ca47e254a16d6131f0d5199419ba91faf32663c9b52212"
+        },
+        "target_count": 3156,
+        "status": "ok"
+      },
+      {
+        "object": "407_55064_106709",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/407_55064_106709__anchor.npz",
+          "sha256": "1fc088725dd6acb04ba82382dce29f4a94ab4766a1f1663f0d60acb2e439b234"
+        },
+        "point_count": 195,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/407_55064_106709__anchor.npz",
+          "sha256": "080b3588b36a74305951a8ce859b3725740bfc99b5180196bd0bd07c0f5956df"
+        },
+        "target_count": 2113,
+        "status": "ok"
+      },
+      {
+        "object": "407_55232_107153",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/407_55232_107153__anchor.npz",
+          "sha256": "5a17d058da12776436a8b921e56ce0957b249a1ddb01c832083384074313b73d"
+        },
+        "point_count": 288,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/407_55232_107153__anchor.npz",
+          "sha256": "936baec62344f6a82462d87dd895ae14e06c4af84a2d6116cc10a78d58c29466"
+        },
+        "target_count": 1168,
+        "status": "ok"
+      },
+      {
+        "object": "410_55799_108440",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/410_55799_108440__anchor.npz",
+          "sha256": "9d77df48fcbe1f4fd95e7add360b0ccd9afcf2a44cf245478d831067609cd81a"
+        },
+        "point_count": 83,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/410_55799_108440__anchor.npz",
+          "sha256": "d966fc051a0936c3cb313fc96ada56f0cb3a63dce110588d85e06efb5990d06e"
+        },
+        "target_count": 3853,
+        "status": "ok"
+      },
+      {
+        "object": "414_56878_109935",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/414_56878_109935__anchor.npz",
+          "sha256": "01185306960d48e2ced15bf453b469de2e6e1ac57866ad665f861fad4e10286d"
+        },
+        "point_count": 326,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/414_56878_109935__anchor.npz",
+          "sha256": "e090b76ffac97fe1bd18e978ba03563cdc1d26aeeddb899ed31a1b20caade11e"
+        },
+        "target_count": 3203,
+        "status": "ok"
+      },
+      {
+        "object": "416_57478_111311",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/416_57478_111311__anchor.npz",
+          "sha256": "372bd506d0017dfda8151c0dd4a7cb2cc9d59e8e78f11137de042464a95cd009"
+        },
+        "point_count": 144,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/416_57478_111311__anchor.npz",
+          "sha256": "48858c3fd4d649e7ea3bf1f0a034a8294ad84fe6240ab64f87830a31b36e9571"
+        },
+        "target_count": 3285,
+        "status": "ok"
+      },
+      {
+        "object": "418_57917_112085",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000010.png",
+          "000023.png",
+          "000032.png",
+          "000045.png",
+          "000058.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/418_57917_112085__anchor.npz",
+          "sha256": "4a3c72af5e6ea8a3c2cb9ae7c9a31bc8388d2e3f6726815523074bca2f987b25"
+        },
+        "point_count": 108,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/418_57917_112085__anchor.npz",
+          "sha256": "5fd5f3880667f0bdf85ae9cd15973c444fd3dcd0e293a6b48a4d6b6fec67d484"
+        },
+        "target_count": 2996,
+        "status": "ok"
+      },
+      {
+        "object": "420_58329_112923",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/420_58329_112923__anchor.npz",
+          "sha256": "cba48d936e0ba2b8869730b82cb91624910c217497ab5c7115ca882eadd0579e"
+        },
+        "point_count": 169,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/420_58329_112923__anchor.npz",
+          "sha256": "5d57707236ec4fd2a69008ac70fe18c78ee1ea864e79cc29ee1c46e024c14d7d"
+        },
+        "target_count": 2901,
+        "status": "ok"
+      },
+      {
+        "object": "422_58646_113563",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000010.png",
+          "000023.png",
+          "000032.png",
+          "000045.png",
+          "000058.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/422_58646_113563__anchor.npz",
+          "sha256": "c6643cc9ef8675a1aaa3f22676aebcdf1e7ff50dbb1771cb9555890d680d3c1c"
+        },
+        "point_count": 348,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/422_58646_113563__anchor.npz",
+          "sha256": "ad96e54f1970ad27c85150e8808b1b9d95ee9057d6cc936c7b07c5b0055ef8ae"
+        },
+        "target_count": 2682,
+        "status": "ok"
+      },
+      {
+        "object": "422_58718_114139",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/422_58718_114139__anchor.npz",
+          "sha256": "ff48dde9090fce01400d640b7ead260413afaa3265d9da14e9c78adfabe1e454"
+        },
+        "point_count": 850,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/422_58718_114139__anchor.npz",
+          "sha256": "eb976cd1105e5d1e9234a01643a57f69a2c5da7dd3d2eeccdff97950bbced4d3"
+        },
+        "target_count": 2258,
+        "status": "ok"
+      },
+      {
+        "object": "422_58752_114421",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/422_58752_114421__anchor.npz",
+          "sha256": "ccee71bbaa00b06a4dfe15dfbf473a49acda31ae2f08971d6cbe40225d248adf"
+        },
+        "point_count": 276,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/422_58752_114421__anchor.npz",
+          "sha256": "19b50c184f3908bb6cc803b921fe4160d8ea3971b3fc0683c04577cf4bd199ca"
+        },
+        "target_count": 2406,
+        "status": "ok"
+      },
+      {
+        "object": "424_59166_115021",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000015.png",
+          "000021.png",
+          "000029.png",
+          "000037.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/424_59166_115021__anchor.npz",
+          "sha256": "a0d8cf713df607fc8c594d2074cadda8aa6ae7e2a23c4d8b17e85d6ed588b9a7"
+        },
+        "point_count": 79,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/424_59166_115021__anchor.npz",
+          "sha256": "620de1261c628f67b42a2a47ae82b156a3a9fc34834feb705d5fea0e71ff1f5d"
+        },
+        "target_count": 1939,
+        "status": "ok"
+      },
+      {
+        "object": "426_59631_115302",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/426_59631_115302__anchor.npz",
+          "sha256": "70c6b3d48d8bc24102b6a11096b3443c8fb48ceea243873b445f3b891bc090b6"
+        },
+        "point_count": 438,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/426_59631_115302__anchor.npz",
+          "sha256": "8a2c7de08f95c34ed646b21c0bd7ce7eb758c5a6ab7010026f6d392531c00dfe"
+        },
+        "target_count": 2762,
+        "status": "ok"
+      },
+      {
+        "object": "426_59688_115651",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000010.png",
+          "000023.png",
+          "000032.png",
+          "000045.png",
+          "000058.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/426_59688_115651__anchor.npz",
+          "sha256": "b30ef9461fe6bd8a59a7f4a6f94fb3276ace56107fd6c724570536598030c60d"
+        },
+        "point_count": 215,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/426_59688_115651__anchor.npz",
+          "sha256": "febefe52418c77f2ed477efa6cad079439f9bb7d92fd7a93fa1e8e06326060b1"
+        },
+        "target_count": 3932,
+        "status": "ok"
+      },
+      {
+        "object": "426_59728_116050",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000154.png",
+          "000163.png",
+          "000173.png",
+          "000182.png",
+          "000192.png",
+          "000202.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/426_59728_116050__anchor.npz",
+          "sha256": "1730ed1b6c51105e0a3247556a49f81db8abc3d8385572e09240da3719ab8a24"
+        },
+        "point_count": 71,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/426_59728_116050__anchor.npz",
+          "sha256": "95ec818c985e6de2d841eae7f89e80d99899600efb0a609bee16a006e30b39b3"
+        },
+        "target_count": 3239,
+        "status": "ok"
+      },
+      {
+        "object": "426_59803_116510",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/426_59803_116510__anchor.npz",
+          "sha256": "61c3fbfabecb2c0af4b734e9cee4f2b79555459ff06fbf6c573052e5f2987cb1"
+        },
+        "point_count": 320,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/426_59803_116510__anchor.npz",
+          "sha256": "6199a85d0b6ae63231b42d9153476a4b848f9c6204f8b3a2360a0cefbc93d044"
+        },
+        "target_count": 3434,
+        "status": "ok"
+      },
+      {
+        "object": "428_60187_117329",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/428_60187_117329__anchor.npz",
+          "sha256": "ddbf6c330d2dd86702b77e3585b7352cb2245bd8fd74270dda0518fe6e1d617f"
+        },
+        "point_count": 265,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/428_60187_117329__anchor.npz",
+          "sha256": "d53d487001a4eb1732a109f1a571beac99a4e9ef157a087f3fa55598fbe99b3a"
+        },
+        "target_count": 1895,
+        "status": "ok"
+      },
+      {
+        "object": "430_60619_117882",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/430_60619_117882__anchor.npz",
+          "sha256": "13909b9716c9c1fc0c6b11d02114f4ce350632ff5959b32cb1202ad0b9bed38d"
+        },
+        "point_count": 203,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/430_60619_117882__anchor.npz",
+          "sha256": "cf6edd4ed661b657486df14cd7a88be573d584a52d54446355b76626753d7278"
+        },
+        "target_count": 2275,
+        "status": "ok"
+      },
+      {
+        "object": "432_61216_120085",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/432_61216_120085__anchor.npz",
+          "sha256": "0c371a7867b97245e7059840ae2fc15fbbb7939c37746b03559ea1bf4777fee3"
+        },
+        "point_count": 170,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/432_61216_120085__anchor.npz",
+          "sha256": "de4ecf8eb2682bd276c2534e0c1badf59ed5dc97711adcebcce31ab369b306f4"
+        },
+        "target_count": 2142,
+        "status": "ok"
+      },
+      {
+        "object": "432_61219_120228",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/432_61219_120228__anchor.npz",
+          "sha256": "e48ccbaf1f512909c79f11c16975699e5ed24a0dbe97acbcf037147a31f937a9"
+        },
+        "point_count": 527,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/432_61219_120228__anchor.npz",
+          "sha256": "f3bb6705bd02580e79aaa665de169eeb6a7c83f10719f5c654826affdbb6fe81"
+        },
+        "target_count": 2414,
+        "status": "ok"
+      },
+      {
+        "object": "432_61221_120229",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/432_61221_120229__anchor.npz",
+          "sha256": "fb25ea87406c3c53f7b1cd39c2abfa576186c8b3fc93cacdb8a570db9cb8335c"
+        },
+        "point_count": 546,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/432_61221_120229__anchor.npz",
+          "sha256": "010c416b203beb465cc3bf1830c80d0ceca717ec2419616391076553fe079382"
+        },
+        "target_count": 2516,
+        "status": "ok"
+      },
+      {
+        "object": "436_62203_122828",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/436_62203_122828__anchor.npz",
+          "sha256": "3dda617012bb8603b5071c7fd54a56ce6c2195a245171e3d134bbca310d5cece"
+        },
+        "point_count": 140,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/436_62203_122828__anchor.npz",
+          "sha256": "0e8da64b8c1328697648b9fb6d77bc7cb67d83bd712ef9cff53af242018173be"
+        },
+        "target_count": 3014,
+        "status": "ok"
+      },
+      {
+        "object": "438_62683_124198",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/438_62683_124198__anchor.npz",
+          "sha256": "0930eb5a8104899109b213f2e0a99f1953cc52d8e0189349484f53399b1817e3"
+        },
+        "point_count": 439,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/438_62683_124198__anchor.npz",
+          "sha256": "3cbaaa7a08fc204f8794fc5f2b17bc1ed2eab27f242c77c655349a1a35282938"
+        },
+        "target_count": 1570,
+        "status": "ok"
+      },
+      {
+        "object": "442_63442_125404",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/442_63442_125404__anchor.npz",
+          "sha256": "633b6f882bba8b0e01f18cc11476c9eee758a2d5c1eb79297dbf3b18e0363f31"
+        },
+        "point_count": 116,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/442_63442_125404__anchor.npz",
+          "sha256": "18f2e3f190725f33d5b1e40a10eb0adfd0d9b4cd032c6572519f9a4211d3318c"
+        },
+        "target_count": 3477,
+        "status": "ok"
+      },
+      {
+        "object": "472_66731_131057",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/472_66731_131057__anchor.npz",
+          "sha256": "98d1f61f3fae3da6d33a685b9e43b1b7ddb69541783d396de2984f7c547f61a4"
+        },
+        "point_count": 286,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/472_66731_131057__anchor.npz",
+          "sha256": "0098a28b65d692d2a6131c88c23f3e8bc08b5d7a12da564a4952a1a4627d30d2"
+        },
+        "target_count": 2706,
+        "status": "ok"
+      },
+      {
+        "object": "482_68975_134060",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/482_68975_134060__anchor.npz",
+          "sha256": "e2f5d1425a9c67af3401f3e79a659ff25f367c3d722fbdfcc41fb63a27c30ec2"
+        },
+        "point_count": 178,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/482_68975_134060__anchor.npz",
+          "sha256": "789bbfffae4f710f5adf896df41a2b126af27ceaaed6dee555dba0bdc8a94aaf"
+        },
+        "target_count": 3778,
+        "status": "ok"
+      },
+      {
+        "object": "504_72687_141371",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/504_72687_141371__anchor.npz",
+          "sha256": "83d72b0c77b8355a771f3b2b09578c4c7206395faf2f0217bc1d6cb6cc3af609"
+        },
+        "point_count": 398,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/504_72687_141371__anchor.npz",
+          "sha256": "5111811335d25c601f0e3e9e13d396fa5672203e8bd895d9bd1c10f0c6b2b07b"
+        },
+        "target_count": 2305,
+        "status": "ok"
+      },
+      {
+        "object": "514_73798_143621",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000043.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/514_73798_143621__anchor.npz",
+          "sha256": "31fa24897f39b881f61f1f1cb6b517556abbb6c52b1e1181592112dd06c91ca7"
+        },
+        "point_count": 326,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/514_73798_143621__anchor.npz",
+          "sha256": "b68d29b8fb32c34c93532194b05efd73d9accf056e3c8bf9249173cada132770"
+        },
+        "target_count": 2914,
+        "status": "ok"
+      },
+      {
+        "object": "555_79757_154834",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/555_79757_154834__anchor.npz",
+          "sha256": "53770a6390e0bb3f7415984c2d6620fea6f39a778ee5d87ba310fde6ce8e1526"
+        },
+        "point_count": 137,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/555_79757_154834__anchor.npz",
+          "sha256": "19526deff236c6d9b94e9946166bf3f7aae3d1a8538d14d6b1275d01b78e8e7f"
+        },
+        "target_count": 3306,
+        "status": "ok"
+      },
+      {
+        "object": "555_79858_155216",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000022.png",
+          "000031.png",
+          "000041.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/555_79858_155216__anchor.npz",
+          "sha256": "f6c33cd11a3132bff3fc34f37fef2ae277e21f17d9828811cf5af1d17e0d9e65"
+        },
+        "point_count": 198,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/555_79858_155216__anchor.npz",
+          "sha256": "50e94dbfceacfca0a8cbbe4eb01560fa524f0412d808f0b3d7aff15d2e727ab8"
+        },
+        "target_count": 2844,
+        "status": "ok"
+      },
+      {
+        "object": "555_80010_155899",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/555_80010_155899__anchor.npz",
+          "sha256": "c0d901f8dd7d171ae6f1e852530dfba0416ca3ad42db184b7bc5d7d9fe7c9cbc"
+        },
+        "point_count": 649,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/555_80010_155899__anchor.npz",
+          "sha256": "33c69bc7d13f0d0b1d35dd86d7d9a9b58ee72e0cd8a4e804932e2fd25aeafbb2"
+        },
+        "target_count": 2263,
+        "status": "ok"
+      },
+      {
+        "object": "555_80062_156061",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000022.png",
+          "000031.png",
+          "000040.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/555_80062_156061__anchor.npz",
+          "sha256": "6c9dca9b9333ec075edd75ce6d4d1e5edd918128d68891aa04e46e2e7767ebae"
+        },
+        "point_count": 89,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/555_80062_156061__anchor.npz",
+          "sha256": "a50aecf2dfc953a5275e2fa9bb061e236bea7745ecb6b6f781fe9e3e2b56de74"
+        },
+        "target_count": 3383,
+        "status": "ok"
+      },
+      {
+        "object": "571_83275_164649",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/571_83275_164649__anchor.npz",
+          "sha256": "678d8543e4e8515acfefd11eecba900c442f7ed0580d1c18cbc4297c143adf10"
+        },
+        "point_count": 271,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/571_83275_164649__anchor.npz",
+          "sha256": "713ff5eb1f66b749df57cb7e040822e948c350b117b746a6468bc513a2a8d81a"
+        },
+        "target_count": 1919,
+        "status": "ok"
+      },
+      {
+        "object": "589_88726_178504",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/589_88726_178504__anchor.npz",
+          "sha256": "63def613d9e02f3131015aaf50f97b62e8899ae8b36384e6a647275600c1b20e"
+        },
+        "point_count": 109,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/589_88726_178504__anchor.npz",
+          "sha256": "69fc3df3d7a42132c6cb138e7bfcfaf9195333c4afb926b1f97a117c91335330"
+        },
+        "target_count": 2765,
+        "status": "ok"
+      },
+      {
+        "object": "598_91777_182355",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000002.png",
+          "000011.png",
+          "000023.png",
+          "000032.png",
+          "000045.png",
+          "000057.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/598_91777_182355__anchor.npz",
+          "sha256": "2d45c5944e18b33652515b17d4aecfd1388733b6c50a0ec6a92baaf45989e804"
+        },
+        "point_count": 35,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/598_91777_182355__anchor.npz",
+          "sha256": "45948204c520dd24289bb81d0417b6c95254adb29ff41a2867bdf82df53c72d3"
+        },
+        "target_count": 3295,
+        "status": "ok"
+      },
+      {
+        "object": "601_92942_186637",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/601_92942_186637__anchor.npz",
+          "sha256": "03f14feda666d483c6c2b5e0d57321101f11fef7974d7f95940ab74533cf6c5c"
+        },
+        "point_count": 116,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/601_92942_186637__anchor.npz",
+          "sha256": "7bcf7e026df10a804427c49ce5ab7b206ac5cf9b8085e415fdb09a136cb16269"
+        },
+        "target_count": 3149,
+        "status": "ok"
+      },
+      {
+        "object": "610_96650_193680",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/610_96650_193680__anchor.npz",
+          "sha256": "eb75894e7ef73a264f2e1982d36928839e3ffa212b06f1d0879668aec802dce1"
+        },
+        "point_count": 433,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/610_96650_193680__anchor.npz",
+          "sha256": "2dbf736a43dbbb3383b33271cb27325acbca0f254c878222c622b807831bcf7c"
+        },
+        "target_count": 2064,
+        "status": "ok"
+      },
+      {
+        "object": "610_97012_194591",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000102.png",
+          "000108.png",
+          "000117.png",
+          "000124.png",
+          "000133.png",
+          "000143.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/610_97012_194591__anchor.npz",
+          "sha256": "11355b181bb1014608affa320b5448066d890b182acfcb5db101b1a1824a2a00"
+        },
+        "point_count": 42,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/610_97012_194591__anchor.npz",
+          "sha256": "4c4d52b3bdd856c5ca760ac7206e3d3e25e9404f115974faf06881542e726c93"
+        },
+        "target_count": 3913,
+        "status": "ok"
+      },
+      {
+        "object": "610_97141_194895",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/610_97141_194895__anchor.npz",
+          "sha256": "d386ef5576511a8c312afb0cec99a1e943448081f7adbc2468633b2242fa977c"
+        },
+        "point_count": 169,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/610_97141_194895__anchor.npz",
+          "sha256": "1da13a7549800044a25f1ce028a47d066adc15ef7126f11961ad8cfa5f04bf58"
+        },
+        "target_count": 3165,
+        "status": "ok"
+      },
+      {
+        "object": "610_97149_194918",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000090.png",
+          "000096.png",
+          "000104.png",
+          "000110.png",
+          "000119.png",
+          "000127.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/610_97149_194918__anchor.npz",
+          "sha256": "5f8ba0f8039ba39ffc8571d088b48c62d9a50dd2a3b250fe57a61d813c6e78ce"
+        },
+        "point_count": 459,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/610_97149_194918__anchor.npz",
+          "sha256": "59ddb0f6dbfe672002107f315e94e4745bb1bccefa40a4b21a664be1c724de3a"
+        },
+        "target_count": 1313,
+        "status": "ok"
+      },
+      {
+        "object": "614_98698_198534",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000102.png",
+          "000108.png",
+          "000118.png",
+          "000124.png",
+          "000134.png",
+          "000143.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/614_98698_198534__anchor.npz",
+          "sha256": "e63d46948bac63ce277a9f862373a6e9664ccb1969dcf21a66faa3f2ccff9302"
+        },
+        "point_count": 979,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/614_98698_198534__anchor.npz",
+          "sha256": "f855dfd2306c046a9b0a197789f7c54004af9f63dda0505394ff3637c15627e4"
+        },
+        "target_count": 986,
+        "status": "ok"
+      },
+      {
+        "object": "614_98716_198530",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000010.png",
+          "000023.png",
+          "000032.png",
+          "000045.png",
+          "000058.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/614_98716_198530__anchor.npz",
+          "sha256": "f8cfdfbefae2f17d74d388960bf2966b123220f54cb3e66ab92e5ed077e27874"
+        },
+        "point_count": 683,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/614_98716_198530__anchor.npz",
+          "sha256": "950481f7531aad1e1e46e36b1c12c91cfcd7390bd8aa472772ccb135d59ea5f6"
+        },
+        "target_count": 1754,
+        "status": "ok"
+      },
+      {
+        "object": "614_98755_198594",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/614_98755_198594__anchor.npz",
+          "sha256": "446ebd75261962db6bca2923f745596c4a317c8a73cb348ce0f0bbd2bc291225"
+        },
+        "point_count": 193,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/614_98755_198594__anchor.npz",
+          "sha256": "46b815cd55244467c3159e1226070a9b8b684b8b7df113659085336e834b8cac"
+        },
+        "target_count": 2270,
+        "status": "ok"
+      },
+      {
+        "object": "616_99258_198881",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/616_99258_198881__anchor.npz",
+          "sha256": "3ce501dd5f8f37cd46e827a637438467bbb0b24250bdc0f1cb260e9cd497df3b"
+        },
+        "point_count": 110,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/616_99258_198881__anchor.npz",
+          "sha256": "8b68747f4341afa15697c2e2abc0b3af4cb0349d4a7eeb08f92237a7d456a2da"
+        },
+        "target_count": 2614,
+        "status": "ok"
+      },
+      {
+        "object": "618_100460_201027",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/618_100460_201027__anchor.npz",
+          "sha256": "10826194baa3827d5e5894599021a10aab24a7658a0e4c7b89cad1b32e783130"
+        },
+        "point_count": 233,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/618_100460_201027__anchor.npz",
+          "sha256": "82196c3e99ca4a2b5842019e906a8db5ff1ad30184352221f45de04660d55016"
+        },
+        "target_count": 2669,
+        "status": "ok"
+      },
+      {
+        "object": "624_103189_207257",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000103.png",
+          "000112.png",
+          "000125.png",
+          "000135.png",
+          "000147.png",
+          "000160.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/624_103189_207257__anchor.npz",
+          "sha256": "b5364fd8d7337c5c845cb3ef976d8d228650e0ee3bcd8b96cad894cde290d578"
+        },
+        "point_count": 498,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/624_103189_207257__anchor.npz",
+          "sha256": "2d56f836801bb78d830720d517078776bc2db264713086f60ec4bf6bbb38e0ee"
+        },
+        "target_count": 2183,
+        "status": "ok"
+      },
+      {
+        "object": "77_7850_15647",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/77_7850_15647__anchor.npz",
+          "sha256": "d950d1f6bc75f28056c80e787ed1b3d14b629716d1982b9a357d4cfc72173ded"
+        },
+        "point_count": 247,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/77_7850_15647__anchor.npz",
+          "sha256": "64b7d75e60d4d6cba5ccba0f7b9cc00d2274f895b48ebcbda78056877a16862c"
+        },
+        "target_count": 3081,
+        "status": "ok"
+      },
+      {
+        "object": "77_7858_15500",
+        "condition": "anchor",
+        "split": "train",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/77_7858_15500__anchor.npz",
+          "sha256": "21ee558794b1b817e171eda1cc54e0d0beb4a6d20bc6b4e77a01fc2a87c2d36b"
+        },
+        "point_count": 196,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/77_7858_15500__anchor.npz",
+          "sha256": "28453c3abc55ac0d93c4a019c904851c7ef1a554d5dd3806826440cbd655e17e"
+        },
+        "target_count": 2865,
+        "status": "ok"
+      }
+    ],
+    "validation": [
+      {
+        "object": "111_13154_25988",
+        "condition": "anchor",
+        "split": "validation",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/111_13154_25988__anchor.npz",
+          "sha256": "9df68a18b20218232a1193b239e94b13612c145902e0d0313fe1e63a478c0b4e"
+        },
+        "point_count": 179,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/111_13154_25988__anchor.npz",
+          "sha256": "93595c8dee229800ae95c843dff5287ebfabcf5ca7a372d8220f67baf432e19b"
+        },
+        "target_count": 2952,
+        "status": "ok"
+      },
+      {
+        "object": "121_14149_27577",
+        "condition": "anchor",
+        "split": "validation",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/121_14149_27577__anchor.npz",
+          "sha256": "6dc2018079b14a27b15d0e3b3e63dfc7fbd375e4ab0184290fa5758cf8f6bf4b"
+        },
+        "point_count": 598,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/121_14149_27577__anchor.npz",
+          "sha256": "2d131c1b6a2f5577ebf7bdaef8b72a5a9393de48ceabc416e14a8eceabb04370"
+        },
+        "target_count": 3062,
+        "status": "ok"
+      },
+      {
+        "object": "385_45436_90873",
+        "condition": "anchor",
+        "split": "validation",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000022.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/385_45436_90873__anchor.npz",
+          "sha256": "9211c468ea1115cfe7682bd7544774de190b2cdfd1ff11a3c7e3d0b6b63a6c9a"
+        },
+        "point_count": 583,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/385_45436_90873__anchor.npz",
+          "sha256": "0a3f76d6dc492f27a1d9951baf2c89c116643e2378956dae14d7ef434e8a77e1"
+        },
+        "target_count": 2475,
+        "status": "ok"
+      },
+      {
+        "object": "385_45791_91517",
+        "condition": "anchor",
+        "split": "validation",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/385_45791_91517__anchor.npz",
+          "sha256": "5608c742abe125e20493eb7bd7786c39ff9bc6231ed2a5d5b2a45be66f0b78cc"
+        },
+        "point_count": 746,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/385_45791_91517__anchor.npz",
+          "sha256": "20f1c3eaf684a0d52b0ad1aa978ced6a0c4167af5d6de9cdd398a59c19d0aea2"
+        },
+        "target_count": 1498,
+        "status": "ok"
+      },
+      {
+        "object": "406_54420_105669",
+        "condition": "anchor",
+        "split": "validation",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/406_54420_105669__anchor.npz",
+          "sha256": "b880fba702e7bc100aacad34e8644865a7c2d7fa4d5c64b25dabce223cb4240d"
+        },
+        "point_count": 93,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/406_54420_105669__anchor.npz",
+          "sha256": "79e958e3981cc0308ae0acfcf2be0e2a6f86284a1849b92e9c66aac2ea60c059"
+        },
+        "target_count": 3566,
+        "status": "ok"
+      },
+      {
+        "object": "416_57423_111044",
+        "condition": "anchor",
+        "split": "validation",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/416_57423_111044__anchor.npz",
+          "sha256": "2c0584eb1b44b88cb445713e5b8141456700bd6c5144f2a9628e0daffc5f6179"
+        },
+        "point_count": 47,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/416_57423_111044__anchor.npz",
+          "sha256": "4ceac527ad719ed107c9b718eb9a3523c4baeb65e58dda7aaebb0dec704f3914"
+        },
+        "target_count": 3947,
+        "status": "ok"
+      },
+      {
+        "object": "420_58322_112886",
+        "condition": "anchor",
+        "split": "validation",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/420_58322_112886__anchor.npz",
+          "sha256": "69354d8e348d8defb3da7b39557e2b59e0b9ae58043c5353126c3d3f35dd56ba"
+        },
+        "point_count": 956,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/420_58322_112886__anchor.npz",
+          "sha256": "23167b52702f3e14d6dccde90b2ccdda44b78bc9be1abaff6c9180fa0cfd1cc4"
+        },
+        "target_count": 2400,
+        "status": "ok"
+      },
+      {
+        "object": "426_59617_115270",
+        "condition": "anchor",
+        "split": "validation",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/426_59617_115270__anchor.npz",
+          "sha256": "0f45d9194572e0ae8ff6a7d72d18c7ad2b868478e331052ca5d7abeb3ad9e423"
+        },
+        "point_count": 452,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/426_59617_115270__anchor.npz",
+          "sha256": "9401f21a885747a74da8cee331991e95e5fbc1e7cb865df12f260772ef0813b3"
+        },
+        "target_count": 2136,
+        "status": "ok"
+      },
+      {
+        "object": "606_94821_190480",
+        "condition": "anchor",
+        "split": "validation",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/606_94821_190480__anchor.npz",
+          "sha256": "2a83c5069e3c37a3b2d5f6680761502e5d7923c7cd645f98835a251ddfae181f"
+        },
+        "point_count": 200,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/606_94821_190480__anchor.npz",
+          "sha256": "f04ecd1e5b2c05555bca7b06ba026e125571d93c6d21f046dca36eb25a81be8d"
+        },
+        "target_count": 2891,
+        "status": "ok"
+      },
+      {
+        "object": "614_98401_197605",
+        "condition": "anchor",
+        "split": "validation",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/614_98401_197605__anchor.npz",
+          "sha256": "e09ca7a1536b45b192be6257130fd4a55b5779d5fd5daff14192b2b0eba2aab0"
+        },
+        "point_count": 305,
+        "target": {
+          "path": "runs/co3dv2_toybus_e2/targets/614_98401_197605__anchor.npz",
+          "sha256": "50f3167debe72da88a87e85d34c5a5030ee8e97588353a483db0e16c33ac22f2"
+        },
+        "target_count": 2824,
+        "status": "ok"
+      }
+    ],
+    "development": [
+      {
+        "object": "407_55021_106540",
+        "condition": "anchor",
+        "split": "development",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/407_55021_106540__anchor.npz",
+          "sha256": "8e138827f7db7c7fc8f94b7ef6441791a32d8da9d123f4fc72f12e9272b95bab"
+        },
+        "point_count": 394,
+        "status": "ok"
+      },
+      {
+        "object": "426_59654_115487",
+        "condition": "anchor",
+        "split": "development",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/426_59654_115487__anchor.npz",
+          "sha256": "2261fd319ebfa78016be31662977819f600f8d52444b357779f0806f9db84973"
+        },
+        "point_count": 155,
+        "status": "ok"
+      },
+      {
+        "object": "77_7953_16424",
+        "condition": "anchor",
+        "split": "development",
+        "views": [
+          "000001.png",
+          "000007.png",
+          "000016.png",
+          "000023.png",
+          "000032.png",
+          "000042.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/77_7953_16424__anchor.npz",
+          "sha256": "0e8baddfad47b28d4f06bc77be0963fd5e68ecea093945967c94af4f187b39b7"
+        },
+        "point_count": 223,
+        "status": "ok"
+      }
+    ],
+    "test": [
+      {
+        "object": "534_77451_149928",
+        "condition": "anchor",
+        "split": "test",
+        "views": [
+          "000002.png",
+          "000029.png",
+          "000058.png",
+          "000115.png",
+          "000144.png",
+          "000202.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/534_77451_149928__anchor.npz",
+          "sha256": "1f511216dc003d3b0dbbef70786cce2d63c4ac01415726d0cdbd4fcf644a8ceb"
+        },
+        "point_count": 156,
+        "status": "ok"
+      },
+      {
+        "object": "616_99323_199114",
+        "condition": "anchor",
+        "split": "test",
+        "views": [
+          "000002.png",
+          "000029.png",
+          "000058.png",
+          "000115.png",
+          "000144.png",
+          "000202.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/616_99323_199114__anchor.npz",
+          "sha256": "7c1dac1100efc674a8e48fca148a064d0b8ed421b4fb62f785f4bd5606d4ed0b"
+        },
+        "point_count": 85,
+        "status": "ok"
+      },
+      {
+        "object": "422_58634_113509",
+        "condition": "anchor",
+        "split": "test",
+        "views": [
+          "000002.png",
+          "000029.png",
+          "000057.png",
+          "000113.png",
+          "000142.png",
+          "000198.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/422_58634_113509__anchor.npz",
+          "sha256": "123ae04a82afd65ff475c67448b72f938ea357a6b2034837970e7b4564a48774"
+        },
+        "point_count": 99,
+        "status": "ok"
+      },
+      {
+        "object": "353_37445_70480",
+        "condition": "anchor",
+        "split": "test",
+        "views": [
+          "000002.png",
+          "000029.png",
+          "000058.png",
+          "000115.png",
+          "000144.png",
+          "000202.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/353_37445_70480__anchor.npz",
+          "sha256": "bde023891696f963c0b503c85f41644a0f79219d02dc8b0a3f3bb923dfec229c"
+        },
+        "point_count": 228,
+        "status": "ok"
+      },
+      {
+        "object": "604_94281_189586",
+        "condition": "anchor",
+        "split": "test",
+        "views": [
+          "000002.png",
+          "000029.png",
+          "000058.png",
+          "000115.png",
+          "000144.png",
+          "000202.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/604_94281_189586__anchor.npz",
+          "sha256": "91b0e15bdaaf017ab1745dfc7113d7c225d6fc55f369ade806143368b653eb6a"
+        },
+        "point_count": 88,
+        "status": "ok"
+      },
+      {
+        "object": "472_66734_131065",
+        "condition": "anchor",
+        "split": "test",
+        "views": [
+          "000002.png",
+          "000029.png",
+          "000058.png",
+          "000115.png",
+          "000144.png",
+          "000202.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/472_66734_131065__anchor.npz",
+          "sha256": "92821f378ed1003007352941a2c70856a9fe6934e4f112eef8981088986423d9"
+        },
+        "point_count": 87,
+        "status": "ok"
+      },
+      {
+        "object": "121_14153_28986",
+        "condition": "anchor",
+        "split": "test",
+        "views": [
+          "000002.png",
+          "000029.png",
+          "000058.png",
+          "000114.png",
+          "000143.png",
+          "000200.png"
+        ],
+        "status": "failed",
+        "reason": "ValueError: foreground SfM has 10 points (minimum 32)"
+      },
+      {
+        "object": "463_65507_128133",
+        "condition": "anchor",
+        "split": "test",
+        "views": [
+          "000002.png",
+          "000029.png",
+          "000058.png",
+          "000114.png",
+          "000143.png",
+          "000200.png"
+        ],
+        "observation": {
+          "path": "runs/co3dv2_toybus_e2/observations/463_65507_128133__anchor.npz",
+          "sha256": "ded7d160634d62b3251416121908541cc886cd908675818de1247d3a7ae783c5"
+        },
+        "point_count": 45,
+        "status": "ok"
+      }
+    ]
+  },
+  "preparation_seconds": 116.51364158396609
+}

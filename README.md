@@ -359,3 +359,23 @@ RTX A5000 평가 15조건을 완료했다. 세 개발 객체 평균에서 NCSN�
 
 SuperSplat용 실제 24뷰 복원은 개발 버스 한 대에서 기본 3DGS와 최상위 NCSN의 보관 후보 128개를 추가한 군을 비교한다. 사용자 GPU 터미널의 [24뷰 실행기](experiments/sfm_ncsn/co3d_toybus_reconstruct24.py)에 `gpu`를 주면 동일한 24장으로 학습하고 `runs/co3dv2_toybus_reconstruct24/toybus-24views-supersplat.zip`에 PLY 두 개를 저장한다.
 
+
+## CO3Dv2 Toybus Experiment 1 · Oracle XYZRGB 삽입
+
+기존 개발 객체 세 개와 고정 6/58뷰 분할에서 보관 600회 체크포인트를 네 군으로 분기한다. 기본 3DGS, 참조 XYZ와 동일 SH DC 삽입, 참조 RGB 삽입, 참조 RGB 삽입 및 601~800회 opacity pruning 보호를 비교한다. GPU 실행 전 참조점과 후보 배열, 보관 상태, SH와 Adam 행, 보호 및 계보 추적을 CPU에서 검증했다. [보고서](runs/co3dv2_toybus_oracle_xyzrgb_exp1/REPORT.md) · [CPU 및 GPU 명령](runs/co3dv2_toybus_oracle_xyzrgb_exp1/REPRODUCE.md)
+
+### Experiment 1-B · 동일한 삽입 수에서 Gaussian 배치 비교
+
+개발 객체 세 개의 같은 6/58뷰와 600회 상태에서 기본 3DGS, 6뷰 정보에 기반한 균일 무작위와 SfM midpoint, 원본 범주별 Voxel, 1-A Oracle 및 동일 Oracle 반복을 비교한다. 추가 행은 모두 128개이며 색·scale·opacity를 통제한다. 후보와 CPU 기하 감사를 완료했고 사용자 GPU 18조건은 실행 대기다. [보고서](runs/co3dv2_toybus_oracle_placement_exp1b/REPORT.md) · [GPU 명령과 CPU 재검증](runs/co3dv2_toybus_oracle_placement_exp1b/REPRODUCE.md)
+
+준비된 Experiment 1-B는 프로젝트 루트에서 `bash scripts/run_toybus_placement.sh`로 실행한다. `--check`는 실행 경로만 검사하고, `analyze`는 GPU 완료 후 저장 결과를 CPU에서 재채점한다.
+
+Experiment 1-B의 RTX A5000 18조건을 실행했다. 무작위 128점 추가는 평균 전경 PSNR을 +.446 dB, Oracle은 무작위 대비 +.241 dB 높였다. 동일 Oracle 반복의 객체별 절대 차이는 .219~.463 dB였다. Experiment 2는 보류다. [결과 해석](runs/co3dv2_toybus_oracle_placement_exp1b/INTERPRETATION.md)
+
+### E1-3 · 가시성 기반 저장 렌더 재평가
+
+CPU에서 저장 렌더 4,872장과 최종 모델·계보 30조건을 확인했다. 참조 깊이로 입력 6뷰의 표면 가시성을 평가했으나 unseen 픽셀 품질 기준은 한 객체만 통과했다. 시점 각도 분석은 별도로 보존했다. E2를 보류했다. [결과](runs/co3dv2_toybus_visibility_exp1c/INTERPRETATION.md) · [재현](runs/co3dv2_toybus_visibility_exp1c/REPRODUCE.md)
+
+### E2 · Toybus Conditional NCSN 구현 및 실행
+
+고정 6뷰를 95 Train, 10 Validation, 3 개발 객체에서 CPU로 복구했다. 잠금 Test 8개 중 1개는 SfM 점 수 기준에 미달해 실패로 보존했다. 모델은 XYZ 128점을 독립 노이즈에서 생성한다. CPU에서는 입력·조건 gradient·DSM·ALD·샘플과 체크포인트 재현을 검증했다. GPU가 할당된 서버 터미널에서 `bash scripts/run_toybus_e2.sh --check`로 경로를 확인한 뒤 `bash scripts/run_toybus_e2.sh gpu-smoke`를 실행할 수 있다. 본 학습 및 검증·재개 명령과 결과 경로는 보고서에 있다. [E2 구현 및 실행 보고서](E2_IMPLEMENTATION_REPORT.md)

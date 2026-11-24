@@ -454,3 +454,35 @@ GPU 학습 12개 체크포인트와 96개 렌더 조건을 확인했다. 모든 
 ## `co3dv2_toybus_reconstruct24` 완료
 
 버스 한 대에서 동일한 24장과 초기 SfM 964점을 사용해 기본 3DGS와 보관 NCSN 후보 128개를 추가한 군을 비교했다. 홀드아웃 40뷰에서 후보 추가군의 평균 전경 PSNR 차이는 −0.0145 dB(16/40뷰 개선), SSIM 차이는 +0.00195였다. [결과](../runs/co3dv2_toybus_reconstruct24/per_object.csv)
+
+## 2026-11-24 · `co3dv2_toybus_oracle_xyzrgb_exp1` CPU 준비
+
+개발 객체별 사진측량 참조 12,288점과 유효한 RGB 12,288행, seed 0 후보 128개를 검증했다. 세 객체에서 미관측 후보는 94/40/40개다. 보관 600회 체크포인트 SHA-256, 객체별 6/58 카메라 분할 및 순서, Gaussian/Adam, 비활성 exposure optimizer와 RNG payload를 검사했다. SH 왕복, A2~A4 속성 통제, CPU append 및 합성 clone/split/prune 보호 테스트가 통과했다. 실제 GPU 렌더와 보호 효과는 0/12 조건, pending이다. [CPU 로그](../runs/co3dv2_toybus_oracle_xyzrgb_exp1/cpu_preflight.log) · [재현](../runs/co3dv2_toybus_oracle_xyzrgb_exp1/REPRODUCE.md)
+
+## 2026-11-24 · `co3dv2_toybus_oracle_xyzrgb_exp1` GPU 완료 및 독립 검증
+
+RTX A5000의 12조건을 확인했다. 저장 렌더 1,914건의 전경 점수와 모델·계보 12개의 대응을 CPU에서 검증했다. 객체 균등 평균 최종 A1/A2/A3/A4는 PSNR 15.669/16.403/16.354/16.331 dB, SSIM .44523/.45953/.46114/.46267이었다. A2−A1 +.734 dB(3/3 객체), A3−A2 −.049 dB, A4−A3 −.024 dB, A4−A1 +.662 dB다. 800회에 A4 원행 2개가 보호됐고 각 최종 A4 모델에서 127–128/128 계보가 남았다. LPIPS 공식 가중치 미확보로 미측정이다. [최종 보고서](../runs/co3dv2_toybus_oracle_xyzrgb_exp1/REPORT.md) · [독립 검증](../runs/co3dv2_toybus_oracle_xyzrgb_exp1/postrun_audit/verify_artifacts.log)
+
+## 2026-11-24 · `co3dv2_toybus_oracle_placement_exp1b` CPU 준비
+
+공통 600회 checkpoint의 해시 및 6/58 분할을 다시 확인했다. 각 객체의 128개 후보 네 세트를 생성하거나 정확히 재사용하고, 참조를 연 뒤 18행의 기하 지표를 독립 거리 계산으로 검증했다. B2/B3/B4/B5의 객체 균등 평균 추가점 precision은 .1745/.5703/.3620/1.0000이었다. B5는 같은 사진측량 참조에서 가져온 점이다. GPU 0/18과 A/A 결과는 대기다. [CPU 로그](../runs/co3dv2_toybus_oracle_placement_exp1b/cpu_preflight.log) · [실행과 분석](../runs/co3dv2_toybus_oracle_placement_exp1b/REPRODUCE.md)
+
+## 2026-11-25 · `co3dv2_toybus_oracle_placement_exp1b` GPU 완료 및 검증
+
+RTX A5000의 18개 조건과 저장 렌더 2,958장을 CPU에서 검증했다. 평균 최종 전경 PSNR은 B1/B2/B3/B4/B5/B5-repeat 순서로 15.615/16.061/15.632/15.940/16.302/16.288 dB였다. B5−B2/B3/B4는 +.241/+.671/+.362 dB였고, 최종 절대 A/A 차이는 .219~.463 dB였다. LPIPS는 공식 가중치가 없어 미측정이다. [결과 및 해석](../runs/co3dv2_toybus_oracle_placement_exp1b/INTERPRETATION.md) · [CPU 검증](../runs/co3dv2_toybus_oracle_placement_exp1b/cpu_postrun.log)
+
+## 2026-11-25 · `co3dv2_toybus_visibility_exp1c` CPU 분석 완료
+
+E1-1/E1-2의 같은 174개 홀드아웃 카메라, 렌더 4,872장과 최종 checkpoint·PLY·계보 30조건을 검증했다. 마스크 세 조건 522개의 전경 분할과 해시를 확인했다. Visible Random−Vanilla 평균 +.056 dB, Far 시점 Oracle−Random −.027 dB, 반복 Oracle−Random +.026 dB였다. 일부 unseen 표본의 A/A 절대 차이는 .167/.822 dB이며 unseen SSIM은 유효 내부 창 부족으로 미측정이다. 추가 GPU 계산 없이 완료했다. [보고서](../runs/co3dv2_toybus_visibility_exp1c/REPORT.md) · [완료 감사](../runs/co3dv2_toybus_visibility_exp1c/completion_audit.json)
+
+## 2026-11-25 · Toybus E2 데이터 감사와 CPU 소표본 재현
+
+기존 105개 NPZ 및 매니페스트 해시를 검증했다. XYZ 배열은 [105,3,128,3]과 [105,4096,3]이다. 보관 6뷰를 소스 세 객체에서 재구축해 33/215/979개 SfM 행과 기존 샘플 좌표를 최대 1.78×10⁻⁷ 오차로 재현했다. 검증한 대체 6뷰 6건은 4건 성공, 같은 객체의 2건 전경 부족이었다. 이 표본 시간은 0.74–1.14초였다. E2 본 학습과 평가 지표는 미실행이다. [설계 및 감사](../E2_MODEL_DESIGN.md)
+
+## 2026-11-25 · Toybus E2 CPU 구현 검증
+
+실행 ID `co3dv2_toybus_e2`. 고정 6뷰 116조건 중 115개 입력을 복구했고 Train 95개와 Validation 10개는 모두 유효했다. CPU 검증에서 합성 320 update의 고정 DSM 2.863→0.328과 노이즈 기반 샘플을 기록했다. 실제 3객체로 20 update한 모델의 직접 생성 128점은 모두 유한했으며 공통 필터 통과는 42점이었다. optimizer와 입력 난수 스트림의 체크포인트 재생을 확인했다. GPU 학습과 검증 및 잠금 평가, E3는 미실행이다. [CPU 검증](../runs/co3dv2_toybus_e2/cpu_validation/validation.json) · [보고서](../E2_IMPLEMENTATION_REPORT.md)
+
+## 2026-11-25 · Toybus E2 GPU 기하 파일럿과 Validation
+
+실행 ID `co3dv2_toybus_e2`. RTX A5000에서 smoke와 두 모델의 6,000 step을 완료했다. 고정 검증 120건 중 22건이 128점에 미달했다. 6개 유효 paired 객체의 D−C 부족 영역 recall은 +0.179%p, D−Voxel은 −0.507%p였다. 사전 E3 진입 기준은 미충족이다. [보고서](../E2_IMPLEMENTATION_REPORT.md) · [요약](../runs/co3dv2_toybus_e2/evaluation_validation/summary.json)

@@ -266,3 +266,35 @@ C−B는 고정 총 4,080점·3,000회 DSM 예산에서 학습 소스 구성과 
 공통 105개 학습 시퀀스에서 6·12·24뷰 SfM과 공유 3D 참조점을 사용했고, 세 모델 모두 개발 시퀀스의 같은 6뷰를 입력했다. 24뷰 학습에서 미관측 참조점 커버리지는 소폭 증가했고 precision과 정규화 MSE는 유사했다. [결과](../runs/co3dv2_toybus_nested_views_1200/REPORT.md)
 
 GPU에서 1,200–6,000회 비교를 완료했다. 모든 군은 평가 객체를 같은 6뷰로 복원했다. 6뷰·6,000회에서 전경 PSNR은 기본 3DGS 대비 +0.569 dB(2/3 객체)였으며, 이 값은 복셀 추가와 위치 보정의 합산 효과다. 복셀 대비 +0.079 dB, 같은 거리 무작위 대비 +0.283 dB(3/3 객체)였다. 12뷰와 24뷰에서는 6,000회까지 학습해도 각 조건의 앞선 최고 PSNR에 미치지 못했다. 실행별 복셀 대조 변동이 있어 짝지은 결과도 보고했다. [GPU 결과](../runs/co3dv2_toybus_view_sweep/REPORT.md)
+
+## 2026-11-24 · Toybus Experiment 1 · Oracle XYZRGB 삽입
+
+참조 표면 위치 삽입, 동일 XYZ의 참조 색 초기화, 생성 계보의 일시적 opacity pruning 보호를 A2−A1, A3−A2, A4−A3으로 비교한다. A2−A1에는 128점 추가 효과가 포함된다. 3개 개발 객체의 6/58뷰 분할과 600회 공통 Adam/RNG 상태를 재사용한다. 사진측량 참조의 행별 RGB와 12개 전경 필터 뷰를 사용했으며 필터 뷰에 홀드아웃이 포함된다. 보호는 601~800회 낮은 opacity로만 탈락하는 후보 계보에 적용한다. 일반 행 및 split parent 교체, 크기 기반 제거는 native 정책을 따른다. GPU 렌더 결과와 Experiment 2 판단은 대기다. [보고서](../runs/co3dv2_toybus_oracle_xyzrgb_exp1/REPORT.md)
+
+## 2026-11-24 · Toybus Experiment 1 · 결과 및 후속 검증 판단
+
+참조 XYZ 128개 삽입은 세 개발 객체의 PSNR을 높였지만 이득의 약 96%가 한 객체에 집중됐다. 동일 XYZ의 PLY RGB 초기화와 일시적 보호를 추가할 때 평균 최종 SSIM은 소폭 올랐고 PSNR은 낮아졌다. A4에서 실제 보호된 행은 2개뿐이며 보호 작동 전에도 A3/A4의 토폴로지가 달라졌다. 삽입 계보 제거 시 아홉 조건 모두 점수가 하락했다. 현재 결과로 XYZRGB 공동 학습 및 보호 기본 설정 채택은 보류한다. 다음 비교 후보는 동일한 128개와 속성을 통제한 입력 기반 위치 대조다. [객체별 분석](../runs/co3dv2_toybus_oracle_xyzrgb_exp1/REPORT.md#gpu-후속-분석)
+
+## 2026-11-24 · Toybus Experiment 1-B 배치 통제
+
+6뷰 SfM과 공통 600회 Gaussian으로 128개 균일 무작위와 12-NN midpoint 후보를 만들었다. 기존 Voxel과 1-A Oracle 위치를 같은 수와 초기 속성으로 비교한다. 동일 Oracle 후보로 GPU A/A를 별도 재실행해 초기 상태, 학습 loss, ADC와 최종 렌더 변동을 관측한다. Oracle은 원래 위치를 보존했으므로 일부 좌표가 공통 상자를 벗어나거나 기존 기하 필터와 일치하지 않는다. Experiment 2의 판단은 GPU 비교 이후다. [설정과 기하 감사](../runs/co3dv2_toybus_oracle_placement_exp1b/REPORT.md)
+
+## 2026-11-25 · Toybus Experiment 1-B 위치 효과와 실행 변동
+
+무작위 추가는 세 객체 모두 PSNR을 높였다. SfM midpoint는 참조점 precision이 높았으나 무작위보다 세 객체 모두 PSNR이 낮았다. Oracle−무작위의 평균 +.241 dB는 426 객체에 좌우됐고, 이 객체를 제외하면 −.194 dB였다. 두 Oracle 실행은 같은 초기 상태와 직후 PNG를 보였지만 601회 업데이트 직후부터 파라미터가 달라졌다. 최종 PSNR의 객체별 절대 A/A 차이는 .219~.463 dB였다. 현재 결과에서 조건부 XYZ NCSN 학습은 보류한다. [결과 및 한계](../runs/co3dv2_toybus_oracle_placement_exp1b/INTERPRETATION.md)
+
+## 2026-11-25 · E1-3 가시성 재분석과 E2 판단
+
+원본 CO3D의 유효 depth와 사진측량 참조 PLY로 평가 픽셀을 분류했다. unseen 256픽셀이 있는 평가 뷰는 407/426/77 객체에서 0/5/8개였고, 엄격 기준과 공통으로 남은 unseen 뷰는 한 장이었다. 동일한 128개 Oracle 위치를 새 기준으로 보면 세 객체에서 확실한 unseen 후보는 0개다. Far 시점 전체 전경에서도 Oracle−Random은 두 실행에서 −.027/+.026 dB였다. 위치나 RGB의 필요성을 판정하는 근거가 부족해 E2를 보류한다. [결과 해석](../runs/co3dv2_toybus_visibility_exp1c/INTERPRETATION.md)
+
+## 2026-11-25 · Toybus E2 신규 XYZ 직접 생성 설계
+
+E1-3의 미관측 커버리지와 A/A 한계를 반영해 이번 설계는 geometry 기준의 SfM 지원 부족 영역을 대상으로 한다. 105개 소스의 95/10 객체 분리와 잠금 평가 8객체, XYZ-only stochastic ALD, 동일한 구조와 예산에서 Fusion 조건을 차단한 Unconditional 대조를 제안했다. 다른 6뷰 조합은 메타데이터에서 구성 가능하지만 전경·SIFT 적격을 별도로 검증해야 한다. 원 연구 명세의 비등방성 비교군 명칭과 이번 후속 단계는 구분한다. [E2 설계](../E2_MODEL_DESIGN.md)
+
+## 2026-11-25 · Toybus E2 구현과 기하 평가 기준 동결
+
+사용자 승인 후 6뷰 known-pose SIFT의 실제 두 endpoint와 RGB, 카메라 및 ray를 복구했다. 승인 모델의 생성점 전역 pooling에 사용자 요청의 국소 kNN을 더했다. C/D는 94,275개 파라미터와 같은 타깃·스케줄·예산을 공유하고, C는 조건 특징을 차단한다. Validation의 부족 영역 recall·precision 및 객체별 조건을 GPU 학습 전에 동결했다. 이전 transfer에서 사용한 8개 Test 객체는 이번 E2에서 학습·설정 선택과 참조 구축에서 제외했다. [E2 구현 보고서](../E2_IMPLEMENTATION_REPORT.md)
+
+## 2026-11-25 · Toybus E2 E3 진입 기준 판단
+
+Validation 유효 쌍에서 조건부 모델은 무조건 모델 대비 지원 부족 영역 recall +0.179%p였으나 Voxel 대비 −0.507%p였다. 완전한 10객체 평가와 사전 recall·precision 기준을 충족하지 못했다. 잠금 Test 및 E3는 미실행 상태다. [결과와 범위](../E2_IMPLEMENTATION_REPORT.md)

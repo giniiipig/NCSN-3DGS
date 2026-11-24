@@ -30,7 +30,7 @@ MODES = ("B1-random", "dense-source-r1", "dense-source-r2", "sparse-source-r1", 
 PAIRS = {"dense_minus_sparse_r1": (MODES[1], MODES[3]), "dense_minus_sparse_r2": (MODES[2], MODES[4])}
 
 
-def triangulate_training_images(np, cv2, train, cameras, *, data=DATA, view_subsets=None):
+def triangulate_training_images(np, cv2, train, cameras, *, data=DATA, view_subsets=None, track_pixels=False):
     from PIL import Image
 
     cv2.setNumThreads(1)
@@ -112,7 +112,12 @@ def triangulate_training_images(np, cv2, train, cameras, *, data=DATA, view_subs
             errors.append(residual)
             observations.append((a[0], a[1], b[0], b[1]))
         points = np.asarray(sparse, dtype=np.float32).reshape(-1, 3)
-        return points, np.asarray(errors), np.asarray(observations, dtype=int).reshape(-1, 4), considered
+        ids = np.asarray(observations, dtype=int).reshape(-1, 4)
+        result = points, np.asarray(errors), ids, considered
+        if track_pixels:
+            endpoints = np.asarray([[features[a][0][i], features[b][0][j]] for a, i, b, j in ids])
+            return (*result, endpoints.reshape(-1, 2, 2))
+        return result
 
     if view_subsets is None:
         return deduplicate(set(range(len(train))))

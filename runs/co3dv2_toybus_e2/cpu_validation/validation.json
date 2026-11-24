@@ -1,0 +1,898 @@
+{
+  "status": "passed",
+  "parameters": 94275,
+  "elapsed_s": 27.503804069012403,
+  "split_objects": {
+    "train": 95,
+    "validation": 10,
+    "development": 3,
+    "test": 8
+  },
+  "gradient_max": {
+    "rgb": 1.435742433386622e-06,
+    "camera": 2.125023684129701e-06,
+    "track": 2.3908353341539623e-07,
+    "generated_local": 0.001065894146449864,
+    "generated_global": 0.0003962505725212395
+  },
+  "synthetic": {
+    "initial_dsm": 2.863186836242676,
+    "final_dsm": 0.3281250596046448,
+    "train_trace": [
+      {
+        "step": 1,
+        "dsm": 3.1378064155578613
+      },
+      {
+        "step": 40,
+        "dsm": 2.849269390106201
+      },
+      {
+        "step": 80,
+        "dsm": 1.7291280031204224
+      },
+      {
+        "step": 120,
+        "dsm": 1.8623759746551514
+      },
+      {
+        "step": 160,
+        "dsm": 2.4068591594696045
+      },
+      {
+        "step": 200,
+        "dsm": 2.204634428024292
+      },
+      {
+        "step": 240,
+        "dsm": 1.50403892993927
+      },
+      {
+        "step": 280,
+        "dsm": 0.10729936510324478
+      },
+      {
+        "step": 320,
+        "dsm": 2.55312442779541
+      }
+    ],
+    "ald_trace": [
+      {
+        "sigma": 6.0,
+        "max_abs": 21.225261688232422,
+        "rms_level_movement": 6.458249092102051
+      },
+      {
+        "sigma": 3.572386249452542,
+        "max_abs": 16.375160217285156,
+        "rms_level_movement": 4.454982757568359
+      },
+      {
+        "sigma": 2.1269905858796,
+        "max_abs": 15.386691093444824,
+        "rms_level_movement": 2.976700782775879
+      },
+      {
+        "sigma": 1.2664053202852152,
+        "max_abs": 11.84261703491211,
+        "rms_level_movement": 1.7635983228683472
+      },
+      {
+        "sigma": 0.7540148254034075,
+        "max_abs": 9.748425483703613,
+        "rms_level_movement": 1.0234390497207642
+      },
+      {
+        "sigma": 0.4489386990257489,
+        "max_abs": 8.548169136047363,
+        "rms_level_movement": 0.672845184803009
+      },
+      {
+        "sigma": 0.26729707254111645,
+        "max_abs": 7.9278178215026855,
+        "rms_level_movement": 0.39515620470046997
+      },
+      {
+        "sigma": 0.1591480644108005,
+        "max_abs": 7.311988353729248,
+        "rms_level_movement": 0.2393164187669754
+      },
+      {
+        "sigma": 0.0947563928213552,
+        "max_abs": 7.008056163787842,
+        "rms_level_movement": 0.14341072738170624
+      },
+      {
+        "sigma": 0.05641773912712214,
+        "max_abs": 6.834621906280518,
+        "rms_level_movement": 0.08293239772319794
+      },
+      {
+        "sigma": 0.03359099258048865,
+        "max_abs": 6.726743698120117,
+        "rms_level_movement": 0.04805600643157959
+      },
+      {
+        "sigma": 0.02,
+        "max_abs": 6.6889753341674805,
+        "rms_level_movement": 0.029175277799367905
+      }
+    ],
+    "initial_rms_to_center": 6.030198574066162,
+    "final_rms_to_center": 1.6812362670898438,
+    "diversity": [
+      {
+        "count": 128,
+        "overlap_sfm": 0.0,
+        "near_duplicates": 0.0,
+        "distinct": 128,
+        "occupied_voxels": 128,
+        "max_voxel_fraction": 0.0078125,
+        "outside_input_box": 0.984375,
+        "radius_rms": 3.0078132152557373
+      },
+      {
+        "count": 128,
+        "overlap_sfm": 0.0,
+        "near_duplicates": 0.0,
+        "distinct": 128,
+        "occupied_voxels": 128,
+        "max_voxel_fraction": 0.0078125,
+        "outside_input_box": 1.0,
+        "radius_rms": 2.953460454940796
+      }
+    ]
+  },
+  "real_train_updates": 20,
+  "real_train_loss": [
+    2.9880616664886475,
+    3.2067699432373047,
+    2.982174873352051,
+    3.1585755348205566,
+    2.98222279548645,
+    2.90506911277771,
+    2.7915408611297607,
+    2.923685312271118,
+    2.752180576324463,
+    3.256976842880249,
+    2.870512008666992,
+    2.9183783531188965,
+    2.7795608043670654,
+    3.0774800777435303,
+    2.862945318222046,
+    2.738921642303467,
+    3.0165483951568604,
+    3.157963991165161,
+    2.631190776824951,
+    3.0249786376953125
+  ],
+  "real_sample_diversity": {
+    "count": 128,
+    "overlap_sfm": 0.0,
+    "near_duplicates": 0.0,
+    "distinct": 128,
+    "occupied_voxels": 128,
+    "max_voxel_fraction": 0.0078125,
+    "outside_input_box": 0.9453125,
+    "radius_rms": 12.000773429870605
+  },
+  "real_ald": [
+    {
+      "sigma": 6.0,
+      "max_abs": 26.40045166015625,
+      "rms_level_movement": 6.770224094390869
+    },
+    {
+      "sigma": 3.572386249452542,
+      "max_abs": 26.19636344909668,
+      "rms_level_movement": 4.167993068695068
+    },
+    {
+      "sigma": 2.1269905858796,
+      "max_abs": 26.12569808959961,
+      "rms_level_movement": 2.7186739444732666
+    },
+    {
+      "sigma": 1.2664053202852152,
+      "max_abs": 23.75457000732422,
+      "rms_level_movement": 1.6211092472076416
+    },
+    {
+      "sigma": 0.7540148254034075,
+      "max_abs": 23.073755264282227,
+      "rms_level_movement": 0.9946703910827637
+    },
+    {
+      "sigma": 0.4489386990257489,
+      "max_abs": 23.533849716186523,
+      "rms_level_movement": 0.6248618960380554
+    },
+    {
+      "sigma": 0.26729707254111645,
+      "max_abs": 23.603586196899414,
+      "rms_level_movement": 0.32203444838523865
+    },
+    {
+      "sigma": 0.1591480644108005,
+      "max_abs": 23.525663375854492,
+      "rms_level_movement": 0.20687243342399597
+    },
+    {
+      "sigma": 0.0947563928213552,
+      "max_abs": 23.452463150024414,
+      "rms_level_movement": 0.13079114258289337
+    },
+    {
+      "sigma": 0.05641773912712214,
+      "max_abs": 23.437711715698242,
+      "rms_level_movement": 0.07326629012823105
+    },
+    {
+      "sigma": 0.03359099258048865,
+      "max_abs": 23.368366241455078,
+      "rms_level_movement": 0.042485255748033524
+    },
+    {
+      "sigma": 0.02,
+      "max_abs": 23.3609676361084,
+      "rms_level_movement": 0.026897015050053596
+    }
+  ],
+  "baseline_attempts": {
+    "random": {
+      "draws": [
+        {
+          "draw": 0,
+          "nonfinite": 0,
+          "outside_norm": 0,
+          "near_sfm": 0,
+          "geometric_conflict": 96,
+          "near_generated": 0,
+          "accepted": 32,
+          "trace": []
+        },
+        {
+          "draw": 1,
+          "nonfinite": 0,
+          "outside_norm": 0,
+          "near_sfm": 0,
+          "geometric_conflict": 88,
+          "near_generated": 0,
+          "accepted": 40,
+          "trace": []
+        },
+        {
+          "draw": 2,
+          "nonfinite": 0,
+          "outside_norm": 0,
+          "near_sfm": 0,
+          "geometric_conflict": 89,
+          "near_generated": 0,
+          "accepted": 39,
+          "trace": []
+        },
+        {
+          "draw": 3,
+          "nonfinite": 0,
+          "outside_norm": 0,
+          "near_sfm": 0,
+          "geometric_conflict": 88,
+          "near_generated": 0,
+          "accepted": 17,
+          "trace": []
+        }
+      ],
+      "accepted": 128,
+      "status": "ok"
+    },
+    "voxel": {
+      "draws": [
+        {
+          "draw": 0,
+          "nonfinite": 0,
+          "outside_norm": 0,
+          "near_sfm": 0,
+          "geometric_conflict": 21,
+          "near_generated": 1,
+          "accepted": 106,
+          "trace": []
+        },
+        {
+          "draw": 1,
+          "nonfinite": 0,
+          "outside_norm": 0,
+          "near_sfm": 1,
+          "geometric_conflict": 17,
+          "near_generated": 0,
+          "accepted": 22,
+          "trace": []
+        }
+      ],
+      "accepted": 128,
+      "status": "ok"
+    },
+    "unconditional": {
+      "draws": [
+        {
+          "draw": 0,
+          "nonfinite": 0,
+          "outside_norm": 95,
+          "near_sfm": 0,
+          "geometric_conflict": 29,
+          "near_generated": 0,
+          "accepted": 4,
+          "trace": [
+            {
+              "sigma": 6.0,
+              "max_abs": 29.833477020263672,
+              "rms_level_movement": 7.955759048461914
+            },
+            {
+              "sigma": 3.572386249452542,
+              "max_abs": 35.6881103515625,
+              "rms_level_movement": 4.969282627105713
+            },
+            {
+              "sigma": 2.1269905858796,
+              "max_abs": 34.39734649658203,
+              "rms_level_movement": 2.6647322177886963
+            },
+            {
+              "sigma": 1.2664053202852152,
+              "max_abs": 34.25148391723633,
+              "rms_level_movement": 1.5684751272201538
+            },
+            {
+              "sigma": 0.7540148254034075,
+              "max_abs": 33.5639533996582,
+              "rms_level_movement": 0.9674805998802185
+            },
+            {
+              "sigma": 0.4489386990257489,
+              "max_abs": 33.36258316040039,
+              "rms_level_movement": 0.5603157877922058
+            },
+            {
+              "sigma": 0.26729707254111645,
+              "max_abs": 33.27852249145508,
+              "rms_level_movement": 0.3320823013782501
+            },
+            {
+              "sigma": 0.1591480644108005,
+              "max_abs": 33.78961181640625,
+              "rms_level_movement": 0.20034168660640717
+            },
+            {
+              "sigma": 0.0947563928213552,
+              "max_abs": 33.648719787597656,
+              "rms_level_movement": 0.11664517968893051
+            },
+            {
+              "sigma": 0.05641773912712214,
+              "max_abs": 33.70913314819336,
+              "rms_level_movement": 0.06981518864631653
+            },
+            {
+              "sigma": 0.03359099258048865,
+              "max_abs": 33.697120666503906,
+              "rms_level_movement": 0.04332008585333824
+            },
+            {
+              "sigma": 0.02,
+              "max_abs": 33.70386505126953,
+              "rms_level_movement": 0.0246780663728714
+            }
+          ]
+        },
+        {
+          "draw": 1,
+          "nonfinite": 0,
+          "outside_norm": 90,
+          "near_sfm": 0,
+          "geometric_conflict": 34,
+          "near_generated": 0,
+          "accepted": 4,
+          "trace": [
+            {
+              "sigma": 6.0,
+              "max_abs": 25.774415969848633,
+              "rms_level_movement": 7.1900224685668945
+            },
+            {
+              "sigma": 3.572386249452542,
+              "max_abs": 30.710857391357422,
+              "rms_level_movement": 4.390109539031982
+            },
+            {
+              "sigma": 2.1269905858796,
+              "max_abs": 33.0901985168457,
+              "rms_level_movement": 2.4879283905029297
+            },
+            {
+              "sigma": 1.2664053202852152,
+              "max_abs": 33.39392852783203,
+              "rms_level_movement": 1.6582133769989014
+            },
+            {
+              "sigma": 0.7540148254034075,
+              "max_abs": 33.70069122314453,
+              "rms_level_movement": 0.9375450015068054
+            },
+            {
+              "sigma": 0.4489386990257489,
+              "max_abs": 34.644805908203125,
+              "rms_level_movement": 0.5838165283203125
+            },
+            {
+              "sigma": 0.26729707254111645,
+              "max_abs": 34.10356140136719,
+              "rms_level_movement": 0.3476329743862152
+            },
+            {
+              "sigma": 0.1591480644108005,
+              "max_abs": 34.36766815185547,
+              "rms_level_movement": 0.1938600093126297
+            },
+            {
+              "sigma": 0.0947563928213552,
+              "max_abs": 34.3367919921875,
+              "rms_level_movement": 0.1151830404996872
+            },
+            {
+              "sigma": 0.05641773912712214,
+              "max_abs": 34.37049102783203,
+              "rms_level_movement": 0.07218146324157715
+            },
+            {
+              "sigma": 0.03359099258048865,
+              "max_abs": 34.365421295166016,
+              "rms_level_movement": 0.043734196573495865
+            },
+            {
+              "sigma": 0.02,
+              "max_abs": 34.36339569091797,
+              "rms_level_movement": 0.027822086587548256
+            }
+          ]
+        },
+        {
+          "draw": 2,
+          "nonfinite": 0,
+          "outside_norm": 97,
+          "near_sfm": 0,
+          "geometric_conflict": 25,
+          "near_generated": 0,
+          "accepted": 6,
+          "trace": [
+            {
+              "sigma": 6.0,
+              "max_abs": 29.960512161254883,
+              "rms_level_movement": 7.338998794555664
+            },
+            {
+              "sigma": 3.572386249452542,
+              "max_abs": 32.10922622680664,
+              "rms_level_movement": 4.4590983390808105
+            },
+            {
+              "sigma": 2.1269905858796,
+              "max_abs": 36.19499206542969,
+              "rms_level_movement": 2.5947253704071045
+            },
+            {
+              "sigma": 1.2664053202852152,
+              "max_abs": 35.0577507019043,
+              "rms_level_movement": 1.5950579643249512
+            },
+            {
+              "sigma": 0.7540148254034075,
+              "max_abs": 34.537227630615234,
+              "rms_level_movement": 0.9530154466629028
+            },
+            {
+              "sigma": 0.4489386990257489,
+              "max_abs": 33.53166580200195,
+              "rms_level_movement": 0.583654522895813
+            },
+            {
+              "sigma": 0.26729707254111645,
+              "max_abs": 34.0682258605957,
+              "rms_level_movement": 0.3163911998271942
+            },
+            {
+              "sigma": 0.1591480644108005,
+              "max_abs": 34.15568923950195,
+              "rms_level_movement": 0.19859987497329712
+            },
+            {
+              "sigma": 0.0947563928213552,
+              "max_abs": 34.02455139160156,
+              "rms_level_movement": 0.1270448863506317
+            },
+            {
+              "sigma": 0.05641773912712214,
+              "max_abs": 34.144615173339844,
+              "rms_level_movement": 0.07032046467065811
+            },
+            {
+              "sigma": 0.03359099258048865,
+              "max_abs": 34.22831344604492,
+              "rms_level_movement": 0.04100346937775612
+            },
+            {
+              "sigma": 0.02,
+              "max_abs": 34.250553131103516,
+              "rms_level_movement": 0.024335892871022224
+            }
+          ]
+        },
+        {
+          "draw": 3,
+          "nonfinite": 0,
+          "outside_norm": 97,
+          "near_sfm": 0,
+          "geometric_conflict": 29,
+          "near_generated": 0,
+          "accepted": 2,
+          "trace": [
+            {
+              "sigma": 6.0,
+              "max_abs": 30.673368453979492,
+              "rms_level_movement": 7.303276062011719
+            },
+            {
+              "sigma": 3.572386249452542,
+              "max_abs": 30.37972068786621,
+              "rms_level_movement": 4.480881214141846
+            },
+            {
+              "sigma": 2.1269905858796,
+              "max_abs": 31.02586555480957,
+              "rms_level_movement": 2.6648762226104736
+            },
+            {
+              "sigma": 1.2664053202852152,
+              "max_abs": 32.29502487182617,
+              "rms_level_movement": 1.5678969621658325
+            },
+            {
+              "sigma": 0.7540148254034075,
+              "max_abs": 32.65071105957031,
+              "rms_level_movement": 0.9286603331565857
+            },
+            {
+              "sigma": 0.4489386990257489,
+              "max_abs": 33.09101486206055,
+              "rms_level_movement": 0.5811662673950195
+            },
+            {
+              "sigma": 0.26729707254111645,
+              "max_abs": 33.104496002197266,
+              "rms_level_movement": 0.3499099910259247
+            },
+            {
+              "sigma": 0.1591480644108005,
+              "max_abs": 33.25205612182617,
+              "rms_level_movement": 0.20543727278709412
+            },
+            {
+              "sigma": 0.0947563928213552,
+              "max_abs": 33.11909103393555,
+              "rms_level_movement": 0.12917716801166534
+            },
+            {
+              "sigma": 0.05641773912712214,
+              "max_abs": 33.10554885864258,
+              "rms_level_movement": 0.07441240549087524
+            },
+            {
+              "sigma": 0.03359099258048865,
+              "max_abs": 33.13501739501953,
+              "rms_level_movement": 0.04203689470887184
+            },
+            {
+              "sigma": 0.02,
+              "max_abs": 33.15876770019531,
+              "rms_level_movement": 0.025162475183606148
+            }
+          ]
+        }
+      ],
+      "accepted": 16,
+      "status": "shortfall"
+    },
+    "conditional": {
+      "draws": [
+        {
+          "draw": 0,
+          "nonfinite": 0,
+          "outside_norm": 42,
+          "near_sfm": 0,
+          "geometric_conflict": 75,
+          "near_generated": 0,
+          "accepted": 11,
+          "trace": [
+            {
+              "sigma": 6.0,
+              "max_abs": 24.54915428161621,
+              "rms_level_movement": 7.137812614440918
+            },
+            {
+              "sigma": 3.572386249452542,
+              "max_abs": 26.772216796875,
+              "rms_level_movement": 4.82189416885376
+            },
+            {
+              "sigma": 2.1269905858796,
+              "max_abs": 23.685327529907227,
+              "rms_level_movement": 2.727851629257202
+            },
+            {
+              "sigma": 1.2664053202852152,
+              "max_abs": 24.021486282348633,
+              "rms_level_movement": 1.6019986867904663
+            },
+            {
+              "sigma": 0.7540148254034075,
+              "max_abs": 23.074302673339844,
+              "rms_level_movement": 0.9919150471687317
+            },
+            {
+              "sigma": 0.4489386990257489,
+              "max_abs": 22.652481079101562,
+              "rms_level_movement": 0.5747843384742737
+            },
+            {
+              "sigma": 0.26729707254111645,
+              "max_abs": 22.609439849853516,
+              "rms_level_movement": 0.3409785330295563
+            },
+            {
+              "sigma": 0.1591480644108005,
+              "max_abs": 22.248870849609375,
+              "rms_level_movement": 0.21075144410133362
+            },
+            {
+              "sigma": 0.0947563928213552,
+              "max_abs": 21.987695693969727,
+              "rms_level_movement": 0.12309993803501129
+            },
+            {
+              "sigma": 0.05641773912712214,
+              "max_abs": 21.868982315063477,
+              "rms_level_movement": 0.0724732056260109
+            },
+            {
+              "sigma": 0.03359099258048865,
+              "max_abs": 21.886608123779297,
+              "rms_level_movement": 0.045166511088609695
+            },
+            {
+              "sigma": 0.02,
+              "max_abs": 21.830677032470703,
+              "rms_level_movement": 0.025575852021574974
+            }
+          ]
+        },
+        {
+          "draw": 1,
+          "nonfinite": 0,
+          "outside_norm": 38,
+          "near_sfm": 0,
+          "geometric_conflict": 82,
+          "near_generated": 0,
+          "accepted": 8,
+          "trace": [
+            {
+              "sigma": 6.0,
+              "max_abs": 22.090782165527344,
+              "rms_level_movement": 6.599588394165039
+            },
+            {
+              "sigma": 3.572386249452542,
+              "max_abs": 23.326513290405273,
+              "rms_level_movement": 4.305427551269531
+            },
+            {
+              "sigma": 2.1269905858796,
+              "max_abs": 20.383222579956055,
+              "rms_level_movement": 2.480902910232544
+            },
+            {
+              "sigma": 1.2664053202852152,
+              "max_abs": 22.107532501220703,
+              "rms_level_movement": 1.6925630569458008
+            },
+            {
+              "sigma": 0.7540148254034075,
+              "max_abs": 21.35860824584961,
+              "rms_level_movement": 0.9652698636054993
+            },
+            {
+              "sigma": 0.4489386990257489,
+              "max_abs": 21.090187072753906,
+              "rms_level_movement": 0.5914350748062134
+            },
+            {
+              "sigma": 0.26729707254111645,
+              "max_abs": 20.980281829833984,
+              "rms_level_movement": 0.3527665436267853
+            },
+            {
+              "sigma": 0.1591480644108005,
+              "max_abs": 20.837190628051758,
+              "rms_level_movement": 0.19902053475379944
+            },
+            {
+              "sigma": 0.0947563928213552,
+              "max_abs": 20.730342864990234,
+              "rms_level_movement": 0.11729243397712708
+            },
+            {
+              "sigma": 0.05641773912712214,
+              "max_abs": 20.700380325317383,
+              "rms_level_movement": 0.07403241097927094
+            },
+            {
+              "sigma": 0.03359099258048865,
+              "max_abs": 20.638294219970703,
+              "rms_level_movement": 0.04472535476088524
+            },
+            {
+              "sigma": 0.02,
+              "max_abs": 20.609657287597656,
+              "rms_level_movement": 0.028964437544345856
+            }
+          ]
+        },
+        {
+          "draw": 2,
+          "nonfinite": 0,
+          "outside_norm": 50,
+          "near_sfm": 0,
+          "geometric_conflict": 65,
+          "near_generated": 0,
+          "accepted": 13,
+          "trace": [
+            {
+              "sigma": 6.0,
+              "max_abs": 25.2270450592041,
+              "rms_level_movement": 6.501988887786865
+            },
+            {
+              "sigma": 3.572386249452542,
+              "max_abs": 25.677120208740234,
+              "rms_level_movement": 4.242395877838135
+            },
+            {
+              "sigma": 2.1269905858796,
+              "max_abs": 27.552133560180664,
+              "rms_level_movement": 2.5505638122558594
+            },
+            {
+              "sigma": 1.2664053202852152,
+              "max_abs": 25.87364387512207,
+              "rms_level_movement": 1.5926278829574585
+            },
+            {
+              "sigma": 0.7540148254034075,
+              "max_abs": 25.417577743530273,
+              "rms_level_movement": 0.96542888879776
+            },
+            {
+              "sigma": 0.4489386990257489,
+              "max_abs": 24.790098190307617,
+              "rms_level_movement": 0.5948768854141235
+            },
+            {
+              "sigma": 0.26729707254111645,
+              "max_abs": 25.195083618164062,
+              "rms_level_movement": 0.3237568438053131
+            },
+            {
+              "sigma": 0.1591480644108005,
+              "max_abs": 25.131982803344727,
+              "rms_level_movement": 0.2101779580116272
+            },
+            {
+              "sigma": 0.0947563928213552,
+              "max_abs": 24.912132263183594,
+              "rms_level_movement": 0.12864597141742706
+            },
+            {
+              "sigma": 0.05641773912712214,
+              "max_abs": 24.979663848876953,
+              "rms_level_movement": 0.07274939864873886
+            },
+            {
+              "sigma": 0.03359099258048865,
+              "max_abs": 25.032012939453125,
+              "rms_level_movement": 0.042067863047122955
+            },
+            {
+              "sigma": 0.02,
+              "max_abs": 25.035694122314453,
+              "rms_level_movement": 0.025341741740703583
+            }
+          ]
+        },
+        {
+          "draw": 3,
+          "nonfinite": 0,
+          "outside_norm": 48,
+          "near_sfm": 0,
+          "geometric_conflict": 70,
+          "near_generated": 0,
+          "accepted": 10,
+          "trace": [
+            {
+              "sigma": 6.0,
+              "max_abs": 23.944929122924805,
+              "rms_level_movement": 6.5612592697143555
+            },
+            {
+              "sigma": 3.572386249452542,
+              "max_abs": 25.238386154174805,
+              "rms_level_movement": 4.33425760269165
+            },
+            {
+              "sigma": 2.1269905858796,
+              "max_abs": 24.243959426879883,
+              "rms_level_movement": 2.672943115234375
+            },
+            {
+              "sigma": 1.2664053202852152,
+              "max_abs": 24.308170318603516,
+              "rms_level_movement": 1.5453487634658813
+            },
+            {
+              "sigma": 0.7540148254034075,
+              "max_abs": 23.291107177734375,
+              "rms_level_movement": 0.9570854306221008
+            },
+            {
+              "sigma": 0.4489386990257489,
+              "max_abs": 22.45130157470703,
+              "rms_level_movement": 0.59243243932724
+            },
+            {
+              "sigma": 0.26729707254111645,
+              "max_abs": 21.866899490356445,
+              "rms_level_movement": 0.3634001910686493
+            },
+            {
+              "sigma": 0.1591480644108005,
+              "max_abs": 21.944032669067383,
+              "rms_level_movement": 0.20793677866458893
+            },
+            {
+              "sigma": 0.0947563928213552,
+              "max_abs": 21.972900390625,
+              "rms_level_movement": 0.1313842236995697
+            },
+            {
+              "sigma": 0.05641773912712214,
+              "max_abs": 22.059057235717773,
+              "rms_level_movement": 0.07808684557676315
+            },
+            {
+              "sigma": 0.03359099258048865,
+              "max_abs": 21.89691162109375,
+              "rms_level_movement": 0.04329505190253258
+            },
+            {
+              "sigma": 0.02,
+              "max_abs": 21.912151336669922,
+              "rms_level_movement": 0.02598562464118004
+            }
+          ]
+        }
+      ],
+      "accepted": 42,
+      "status": "shortfall"
+    }
+  },
+  "checkpoint_replay": "bitwise",
+  "test_geometry_opened": false,
+  "train_object_for_sample": "394_48562_96038"
+}

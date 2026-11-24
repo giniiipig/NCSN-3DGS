@@ -142,12 +142,13 @@ def write_pose_seed(seed, rows, registered, cameras, calibration):
     (seed / "points3D.txt").touch(exist_ok=False)
 
 
-def sift_points(np, train, cameras, *, data=DATA):
+def sift_points(np, train, cameras, *, data=DATA, track_pixels=False):
     import cv2
     from PIL import Image
     from run_bonsai_teacher_comparison import triangulate_training_images
 
-    xyz, errors, observations, proposals = triangulate_training_images(np, cv2, train, cameras, data=data)
+    xyz, errors, observations, proposals, *endpoints = triangulate_training_images(
+        np, cv2, train, cameras, data=data, track_pixels=track_pixels)
     # Sample colors only from the two RGB files that generated each accepted point.
     rgb = np.zeros(xyz.shape, dtype=np.float64)
     for index, (name, camera) in enumerate(zip(train, cameras, strict=True)):
@@ -161,7 +162,7 @@ def sift_points(np, train, cameras, *, data=DATA):
             values = np.asarray(image.convert("RGB"))
         xy = np.floor(pixels).astype(int)
         rgb[seen] += values[xy[:, 1], xy[:, 0]]
-    return xyz, np.rint(rgb / 2).astype(np.uint8), errors, observations, proposals, cv2.__version__
+    return xyz, np.rint(rgb / 2).astype(np.uint8), errors, observations, proposals, cv2.__version__, *endpoints
 
 
 def prepare(np, executable, run, read_scene, train_only, *, known_pose_sift=False):

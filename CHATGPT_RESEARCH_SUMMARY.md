@@ -1,5 +1,13 @@
 # NCSN 기반 3D Gaussian Splatting 연구 요약
 
+## 2026-11-25 · Toybus E2 GPU Validation 판단
+
+RTX A5000 학습과 Validation을 완료했다. 120건 중 22건은 공통 필터 후 128점 미달이었다. 수치 오류는 0건이다. 유효 6객체에서 Conditional−Unconditional 부족 영역 recall은 +0.179%p, Conditional−Voxel은 −0.507%p였다. Conditional−Voxel precision은 −7.378%p였다. 사전 E3 기준은 미충족이며 잠금 Test와 E3는 미실행이다. [상세 결과](E2_IMPLEMENTATION_REPORT.md)
+
+## 2026-11-25 · Toybus E2 직접 생성 구현 상태
+
+E1-3 미관측 픽셀 커버리지와 A/A 차이를 고려해 E2에서는 참조 기반의 SfM 지원 부족 영역을 대상으로 평가한다. Random, Train Voxel, Unconditional NCSN, Conditional NCSN의 생성 목표는 신규 XYZ 128점이다. 기존 SfM 좌표는 직접 생성 과정에서 유지된다. 고정 6뷰 Train/Validation은 95/10개 모두 복구했다. 잠금 Test 8개 중 1개 입력 실패를 보존했고 잠금 참조는 열지 않았다. CPU에서 실제 노이즈 생성, 조건별 gradient, 수식 및 체크포인트 재생을 검증했다. 20 update 실제 데이터 CPU 샘플은 원시 128점에서 공통 필터 통과 42점이었으며 본 학습 성능은 미측정이다. E3는 선결 기하 기준으로 판단한다. [프로토콜 및 CPU 결과](E2_IMPLEMENTATION_REPORT.md)
+
 ## 2026-11-24 · 최신 결과와 현재 판단
 
 **Toybus의 최신 105개 시퀀스 비교에서는 6뷰·6,000 step NCSN을 적용한 3DGS가 개발 객체 평균 전경 PSNR 17.394 dB를 기록했다. 같은 실행의 기본 3DGS보다 +0.569 dB, 원래 복셀보다 +0.079 dB, 점별 이동 길이를 맞춘 무작위 방향보다 +0.283 dB였다.** 기존 15개 소스의 가중 복셀 파일럿과 105개 소스의 원래 복셀 비교는 서로 다른 실험이다.

@@ -162,3 +162,41 @@ GPU 준비 첫 검사가 보관 카메라 이름에서 확장자를 제거할 �
 COLMAP 로더가 경로의 `360` 문자열을 보고 명시적 분할(`llffhold=0`)을 덮어써서 `render_3600` 준비가 중단됐다. 명시적 분할을 우선하도록 수정했고 실제 경로 패턴에서 세 객체의 6/58 분할과 보관 600회 분기점 확인을 통과했다. GPU 재개는 사용자 터미널에서 `render`만 실행한다. [CPU 준비 검증](../runs/co3dv2_toybus_view_sweep/render_resume_preflight.log)
 
 재개한 GPU 실행에서 3,600·6,000 step을 완료했다. 네 시점 모두 명시적 6/58 분할과 렌더 결과를 검증했다. 상태는 RESOLVED다. [완료 감사](../runs/co3dv2_toybus_view_sweep/completion_audit.json)
+
+## 2026-11-24 · Toybus Oracle Experiment 1 CPU 준비
+
+첫 검사는 exposure optimizer 모멘트가 존재한다고 가정해 실패했다. 기존 실행의 `train_test_exp=False`에서 exposure가 항등이고 Adam 상태가 비어 있음을 감사하도록 수정했다. 두 번째 검사는 600회 XYZ 텐서의 gradient를 분리하지 않고 NumPy로 변환해 실패했다. `detach()` 적용 후 정상 실행에서 세 객체 모두 통과했다. 기존 Python의 SciPy–NumPy 버전 경고는 CPU 로그에 포함되어 있다. GPU의 CUDA RNG 복원과 보호 이벤트는 실행 대기다. [시도 기록](../runs/co3dv2_toybus_oracle_xyzrgb_exp1/cpu_attempts) · [최종 CPU 로그](../runs/co3dv2_toybus_oracle_xyzrgb_exp1/cpu_preflight.log)
+
+추가 import 점검에서 현재 CPU 샌드박스가 upstream GUI 소켓 생성을 거절했다. 해당 점검에서는 사용하지 않는 GUI 모듈만 대체했고, 나머지 import와 배열 재검사, 합성 색 복원·집계는 통과했다. 실제 upstream 학습 경로는 GPU 터미널 실행에서 검증한다.
+
+## 2026-11-24 · Toybus Oracle GPU 경로 오타와 paired 변동
+
+첫 사용자 명령은 출력 경로에 `co3d2`를 사용해 config 로드 전에 종료됐다. `co3dv2` 경로에서 RTX A5000 12조건을 완료했다. A3/A4의 삽입 직후 174뷰 PNG는 모두 일치했지만, 이후 426 객체의 700회 split 수와 보호 행이 없었던 77 객체의 최종 모델이 달랐다. 난수·카메라 재생 조건에서 관측된 변동으로 기록하며 단일 seed의 A4−A3를 보호 단독 효과로 해석하지 않는다. LPIPS는 공식 가중치가 캐시에 없어 미측정이다. [독립 검증](../runs/co3dv2_toybus_oracle_xyzrgb_exp1/postrun_audit/verify_artifacts.log)
+
+## 2026-11-24 · Toybus Experiment 1-B 후보 필터 차이와 GPU 검증 대기
+
+B5의 공통 상자 밖 점 수는 세 객체에서 15/2/2개, 기존 기하 필터 불통과 점 수는 7/2/4개다. 1-A 위치 재사용 조건에 따라 원래 배열을 보존했다. CPU의 SciPy–NumPy 버전 경고가 기록됐으며 거리 행렬 독립 검산이 통과했다. CPU 샌드박스에서 GPU 훈련 모듈 import 점검은 GUI 소켓만 대체했다. CUDA 상태 복원과 최종 학습 변동은 사용자 GPU 실행 대기다. [후보 감사](../runs/co3dv2_toybus_oracle_placement_exp1b/candidate_audit.json)
+
+## 2026-11-25 · Experiment 1-B 명령 경로 오타
+
+사용자 명령에서 `exp1b`가 `explb`로 입력되어 runner와 로그 경로를 찾지 못했다. 준비된 기본 실행은 `bash scripts/run_toybus_placement.sh`로 통일했다. Bash 구문, 실제 파일 경로, 필수 파일이 빠졌을 때의 오류 메시지를 CPU에서 확인했다. [실행 안내](../runs/co3dv2_toybus_oracle_placement_exp1b/REPRODUCE.md)
+
+## 2026-11-25 · Experiment 1-B GPU 종료 후 집계 충돌
+
+학습 및 렌더 18조건과 완료 포인터는 RTX A5000에서 저장됐다. 마지막 Spearman 계산에서 `scipy.stats`가 NumPy 1.21.5에 없는 dtype API를 사용해 실패했다. 후속 진입점에서 평균 순위와 Pearson 상관을 표준 라이브러리로 계산해 동일 Spearman 방법을 유지했다. 기존 GPU 설정과 runner 해시 검증을 보존했다. [원래 GPU 로그](../runs/co3dv2_toybus_oracle_placement_exp1b/gpu.log) · [CPU 집계 진입점](../experiments/sfm_ncsn/co3d_oracle_placement_cli.py)
+
+## 2026-11-25 · E1-3 깊이 커버리지와 CPU 재개
+
+저장 depth는 원본 RGB와 크기 및 축이 일치했지만 유효 표본이 희소했다. 앞면 참조점 및 같은 깊이의 제한적 보완을 추가해도 세 객체 중 한 객체만 unseen 품질 기준을 통과했다. 이 한계를 기록하고 카메라 각도 대체 분석을 적용했다. 첫 CPU 실행은 마스크 처리 중 종료됐다. 생성된 파일을 기하 사전 실행의 SHA-256과 대조하고, 검증된 마스크에서 재개해 분석을 완료했다. [초기 로그](../runs/co3dv2_toybus_visibility_exp1c/cpu_initial_interrupted.log) · [재개 로그](../runs/co3dv2_toybus_visibility_exp1c/cpu_run.log)
+
+## 2026-11-25 · Toybus E2 조건 당 원본 관측 정보 결측
+
+기존 105개 훈련 NPZ에는 참조와 추출된 SfM XYZ만 보관되어 있다. 실제 RGB·관측 픽셀·매칭 ID는 새 6뷰 SfM 경로에서 캡처해야 한다. 기존 구현은 두 뷰의 실제 매칭을 반환하며 3뷰 이상의 병합 트랙을 구성하지 않는다. 대체 6뷰 표본에서 전경 부족 실패를 확인했다. 첫 파일럿은 기존 조합을 재사용하고 전체 재구축은 검토 후 수행한다. [데이터 검증 및 입력 스키마](../E2_MODEL_DESIGN.md)
+
+## 2026-11-25 · Toybus E2 입력 복구와 실행 환경
+
+SIFT의 opt-in 관측 픽셀 저장 초기 실행에서 투영 변수와 저장 목록 이름이 충돌했다. 이름을 고치고 105개 소스에서 재검증을 완료했다. 잠금 Test `121_14153_28986`의 고정 6뷰는 전경 SfM 10개로 최소 32개 조건에 미달했다. 객체를 교체하지 않고 입력 실패로 기록했다. Python 환경의 SciPy와 NumPy 버전 경고가 남아 있으며 이번 CPU 경로는 통과했다. 현재 터미널에서는 NVIDIA 드라이버 확인이 실패했다. GPU 준비·학습 검증은 할당된 사용자 터미널에서 대기 중이다. [실패 기록과 재현 경로](../E2_IMPLEMENTATION_REPORT.md)
+
+## 2026-11-25 · Toybus E2 Validation 128점 미달
+
+22/120건이 고정 제안 예산과 공통 필터에서 128점을 채우지 못했다. Random 12건, Conditional 7건, Voxel 3건이다. 가장 큰 탈락 사유는 입력 6뷰 기하 일관성 검사였고 수치 오류는 0건이었다. 기존 설정과 실패 행을 보존했다. [실패 상태](../runs/co3dv2_toybus_e2/evaluation_validation/per_seed.csv)

@@ -1,0 +1,59 @@
+{
+  "407_55021_106540": {
+    "fg_reliable_ratio": 0.0953935321850102,
+    "eligible_views": {
+      "visible": 58,
+      "unseen": 0
+    },
+    "primary_pixel_gate": false,
+    "raw_reference_points": 130408,
+    "filtered_reference_points": 119362,
+    "direct_mvs_axial_validated": true,
+    "depth_validation_views": 44,
+    "depth_reference_median_agree": 0.5234934545061127,
+    "reference_labels": {
+      "visible": 3031,
+      "unseen": 16,
+      "ambiguous": 9241,
+      "unassigned": 0
+    }
+  },
+  "426_59654_115487": {
+    "fg_reliable_ratio": 0.23130677668763228,
+    "eligible_views": {
+      "visible": 58,
+      "unseen": 5
+    },
+    "primary_pixel_gate": false,
+    "raw_reference_points": 186541,
+    "filtered_reference_points": 176567,
+    "direct_mvs_axial_validated": true,
+    "depth_validation_views": 62,
+    "depth_reference_median_agree": 0.5919187909115249,
+    "reference_labels": {
+      "visible": 6057,
+      "unseen": 27,
+      "ambiguous": 6204,
+      "unassigned": 0
+    }
+  },
+  "77_7953_16424": {
+    "fg_reliable_ratio": 0.28320250080091647,
+    "eligible_views": {
+      "visible": 58,
+      "unseen": 8
+    },
+    "primary_pixel_gate": true,
+    "raw_reference_points": 690994,
+    "filtered_reference_points": 599934,
+    "direct_mvs_axial_validated": true,
+    "depth_validation_views": 64,
+    "depth_reference_median_agree": 0.7882191680183742,
+    "reference_labels": {
+      "visible": 6705,
+      "unseen": 99,
+      "ambiguous": 5484,
+      "unassigned": 0
+    }
+  }
+}

@@ -429,3 +429,39 @@ RTX A5000의 3개 개발 시퀀스 × 4군 × seed 0을 검증했다. Voxel의 �
 ## 2026-11-24 · CO3Dv2 toybus 커버리지 가중·NCSN CPU 실험 완료
 
 36조건의 기하 지표와 이동 거리 일치를 확인했다. 조건부 NCSN은 가중 후보를 일부 개선했고 기존 voxel의 평균에는 미치지 못했다. 공통 분기 렌더 15조건 입력을 CPU에서 검증했다. 사용자 GPU 실행과 평가 실측이 남았다. [결과와 명령](runs/co3dv2_toybus_shape_score_cpu_20261124/REPORT.md)
+
+## 2026-11-24 · Toybus Experiment 1 Oracle CPU 검증 완료
+
+개발 객체별 참조 12,288 XYZRGB와 128 후보, 보관 공통 600회 상태, 6/58 카메라 분할 및 보호·계보 추적 합성 검사를 확인했다. GPU 0/12, 렌더링과 실제 보호 이벤트는 pending이다. 다음은 사용자가 GPU 터미널에서 12조건을 실행하고 `completion_audit.json`과 `summary.csv`를 공유하면 출력 경로 및 결과를 교차 검증하는 작업이다. Experiment 2는 보류다. [결과 경로](runs/co3dv2_toybus_oracle_xyzrgb_exp1/REPORT.md) · [사용자 GPU 명령](runs/co3dv2_toybus_oracle_xyzrgb_exp1/REPRODUCE.md)
+
+## 2026-11-24 · Toybus Experiment 1 GPU 완료 및 검증
+
+RTX A5000의 12조건, 저장 렌더 1,914건, 모델과 계보 대응을 독립 검증했다. 평균 전경 PSNR 차이는 A2−A1 +.734 dB, A3−A2 −.049 dB, A4−A3 −.024 dB, A4−A1 +.662 dB다. 실제 보호는 두 객체에서 원래 삽입된 행 한 개씩에 적용됐다. LPIPS는 가중치 미확보로 미측정이다. 128개가 부족했다는 근거는 얻지 못했다. Experiment 2는 보류하고, 후속 검증이 필요하면 동일 128개의 입력 기반 후보와 A2를 비교한다. [보고서](runs/co3dv2_toybus_oracle_xyzrgb_exp1/REPORT.md) · [독립 감사](runs/co3dv2_toybus_oracle_xyzrgb_exp1/postrun_audit/verify_artifacts.log)
+
+## 2026-11-24 · Toybus Experiment 1-B CPU 준비 완료
+
+1-A 공통 600회 상태에서 18조건을 다시 실행할 실행기를 준비했다. 객체별 128점 B2/B3 생성, B4/B5 원본 배열, 통제 속성 및 A/A 초기 동일성, 사진측량 참조 점수 18행을 확인했다. GPU 0/18, 다음 단계는 사용자 GPU 터미널 실행이다. 완료 후 `analyze`로 저장 렌더를 재채점하고 B5 반복 변동 및 객체별 차이를 검증한다. Experiment 2는 판단 대기다. [실행 및 재검증](runs/co3dv2_toybus_oracle_placement_exp1b/REPRODUCE.md)
+
+## 2026-11-25 · Experiment 1-B 단축 명령 추가
+
+기본 경로는 프로젝트 루트에서 `bash scripts/run_toybus_placement.sh`로 실행한다. `--check`로 CPU 경로 검증을 마쳤다. 사용자 GPU 실행과 이후 `analyze`는 대기다. [재현 안내](runs/co3dv2_toybus_oracle_placement_exp1b/REPRODUCE.md)
+
+## 2026-11-25 · Experiment 1-B GPU 완료 및 CPU 검증
+
+사용자 GPU에서 18조건을 저장했다. 집계에서 발생한 SciPy 호환성 오류는 새 분석 진입점으로 복구했다. GPU 재실행 없이 저장 렌더 2,958장을 재채점하고 모델·계보·객체 균등 집계의 일치를 확인했다. 무작위 대비 Oracle 평균 PSNR +.241 dB는 426 객체를 제외하면 −.194 dB이고 절대 A/A는 .219~.463 dB다. Experiment 2를 보류했다. [최종 해석](runs/co3dv2_toybus_oracle_placement_exp1b/INTERPRETATION.md) · [완료 감사](runs/co3dv2_toybus_oracle_placement_exp1b/completion_audit.json)
+
+## 2026-11-25 · E1-3 CPU 분석 및 검증 완료
+
+174개 평가 카메라, 렌더 4,872장, 최종 모델 및 계보 30조건을 검증했다. Unseen 품질 기준은 77 객체만 통과했고 tight/primary/relaxed 공통 unseen 뷰는 426의 한 장이었다. 재분류한 Oracle 후보에는 확정 unseen 행이 없었다. Far 전경 Oracle−Random은 두 반복에서 −.027/+.026 dB다. GPU 추가 계산 없이 완료했으며 E2는 보류다. 후속 판단에는 실제 미관측 표면을 식별할 수 있는 평가 커버리지가 필요하다. [해석](runs/co3dv2_toybus_visibility_exp1c/INTERPRETATION.md) · [완료 감사](runs/co3dv2_toybus_visibility_exp1c/completion_audit.json)
+
+## 2026-11-25 · Toybus E2 모델 설계 및 데이터 감사 완료
+
+105개 보관 입력 및 참조, 95/10 제안 분할, 잠금 평가 8개, 실제 6뷰 삼각측량 세 표본과 대체 조합을 검증했다. 단일 anchor의 부족 기하 타깃으로 XYZ 128개를 직접 생성하는 최소 설계와 E3 검토 기준을 작성했다. 검토 후 기존 SIFT 경로에서 실제 관측 픽셀·RGB를 보관하고 CPU smoke를 구현한다. E2 모델 구현 및 GPU 학습은 미실행이다. [모델 설계](E2_MODEL_DESIGN.md)
+
+## 2026-11-25 · Toybus E2 구현 및 CPU 검증 완료
+
+승인된 고정 6뷰에서 Train 95/Validation 10/개발 진단 3과 잠금 Test 8개를 유지했다. Test 한 객체는 SfM 10점으로 입력 단계 실패였다. E2 Test 참조를 열지 않았다. 94,275 파라미터의 XYZ score 모델과 네 비교군의 128점 평가 경로를 구현했다. 실제 CPU 샘플과 체크포인트 검증을 완료했다. 다음 작업은 사용자 GPU 터미널의 20 update smoke다. 이 터미널에서는 CUDA 13.0 PyTorch 빌드를 확인했으며 NVIDIA 드라이버에는 접근할 수 없었다. 본 학습·기하 평가·E3는 미실행이다. [실행 및 재개 명령](E2_IMPLEMENTATION_REPORT.md#gpu-실행-및-복구) · [CPU 검증](runs/co3dv2_toybus_e2/cpu_validation/validation.json)
+
+## 2026-11-25 · Toybus E2 GPU Validation 결과 확인
+
+사용자가 RTX A5000에서 smoke와 C/D 6,000 step, Validation을 완료했다. 체크포인트와 120개 제안 파일 해시를 검증했다. 22건은 공통 필터 후 128점 미달이며 수치 오류는 0건이다. 핵심 비교는 유효 6객체에서 D−C recall +0.179%p, D−Voxel −0.507%p였다. 사전 E3 기준은 미충족이다. 잠금 Test와 E3는 미실행이다. [평가 및 판단](E2_IMPLEMENTATION_REPORT.md#gpu-파일럿-결과--validation)
