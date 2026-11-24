@@ -1,0 +1,27 @@
+{
+  ".": {
+    "revision": "54c035f7834b564019656c3e3fcc3646292f727d",
+    "archive": "https://codeload.github.com/graphdeco-inria/gaussian-splatting/tar.gz/54c035f7834b564019656c3e3fcc3646292f727d",
+    "sha256": "93248e822dfe65b9cec1628aa69375d6ea3d1c6eaa4466b0fead4d92077cbcb0"
+  },
+  "submodules/diff-gaussian-rasterization": {
+    "revision": "9c5c2028f6fbee2be239bc4c9421ff894fe4fbe0",
+    "archive": "https://codeload.github.com/graphdeco-inria/diff-gaussian-rasterization/tar.gz/9c5c2028f6fbee2be239bc4c9421ff894fe4fbe0",
+    "sha256": "ec05b28e8c5c93a461c11802fbfc06f55df5fc23ca7164d722263e6cce9cf7d6"
+  },
+  "submodules/fused-ssim": {
+    "revision": "1272e21a282342e89537159e4bad508b19b34157",
+    "archive": "https://codeload.github.com/rahul-goel/fused-ssim/tar.gz/1272e21a282342e89537159e4bad508b19b34157",
+    "sha256": "e688501b812bf37b62eabdd089d9e1b2b4bbba1b8bc4b6780604d901ce3c5146"
+  },
+  "submodules/simple-knn": {
+    "revision": "86710c2d4b46680c02301765dd79e465819c8f19",
+    "archive": "https://gitlab.inria.fr/bkerbl/simple-knn/-/archive/86710c2d4b46680c02301765dd79e465819c8f19/simple-knn-86710c2d4b46680c02301765dd79e465819c8f19.tar.gz",
+    "sha256": "80054b00f6a5eba8f524a02e67145908169776096d8b7ad2148c00840e666100"
+  },
+  "submodules/diff-gaussian-rasterization/third_party/glm": {
+    "revision": "5c46b9c07008ae65cb81ab79cd677ecc1934b903",
+    "archive": "https://codeload.github.com/g-truc/glm/tar.gz/5c46b9c07008ae65cb81ab79cd677ecc1934b903",
+    "sha256": "d93f55fe6bc9dd9159dfde2c6181c504e15ce2d220e20e3ca653012154e9696b"
+  }
+}

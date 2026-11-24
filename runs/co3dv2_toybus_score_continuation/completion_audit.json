@@ -1,0 +1,26 @@
+{
+  "models": {
+    "1200": {
+      "path": "runs/co3dv2_toybus_score_continuation/cpu/step_1200.pth",
+      "sha256": "e0d44d628ea4560f4738ab5333073bff444171a85081655254a3f1328affd3f4"
+    },
+    "3000": {
+      "path": "runs/co3dv2_toybus_score_continuation/cpu/step_3000.pth",
+      "sha256": "2d8d62b7fb4a50696622e32dce3a2cc84fb7be75e732369cb7f7cca16e4de5e2"
+    },
+    "6000": {
+      "path": "runs/co3dv2_toybus_score_continuation/cpu/step_6000.pth",
+      "sha256": "cf86c98b33c0908cc5e51e5717604ad7446f5731b13419f9b3b1e798c9be3b27"
+    },
+    "12000": {
+      "path": "runs/co3dv2_toybus_score_continuation/cpu/step_12000.pth",
+      "sha256": "790edcb397a2c380418d10ed28eee95047de3ec05c3061ed629eae9e0f761ab8"
+    }
+  },
+  "selected": 6000,
+  "gpu_conditions_prepared": 15,
+  "max_world_length_error": 1.609823385706477e-15,
+  "original_voxel_and_1200_coordinates_exact": true,
+  "source_and_reserved_disjoint": true,
+  "gpu_conditions_executed": 0
+}

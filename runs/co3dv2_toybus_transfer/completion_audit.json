@@ -1,0 +1,70 @@
+{
+  "checked_utc": "2026-11-24T03:55:22.251244+00:00",
+  "expected_and_finished_arms": 48,
+  "object_seed_pairs": 24,
+  "view_pairs": 978,
+  "independent_png_rescores": 144,
+  "checkpoint_sha256": "33abb4bba6c53def1b7a041e6281b21c11c121fb707b41557545259ad2ef8edf",
+  "metrics": {
+    "PSNR_fg": {
+      "A": 18.72180618335402,
+      "B": 18.710252975913164,
+      "delta": -0.011553207440855976,
+      "between_object_sd": 0.11969805504883878,
+      "object_delta_min": -0.12949865645903222,
+      "object_delta_max": 0.21488387860482897,
+      "improved_objects": 3,
+      "improved_object_seed_pairs": 11,
+      "improved_views": 457,
+      "median_view_delta": -0.023104927828812905
+    },
+    "SSIM_fg": {
+      "A": 0.6534408062704026,
+      "B": 0.651725869240492,
+      "delta": -0.0017149370299105785,
+      "between_object_sd": 0.004583087844996307,
+      "object_delta_min": -0.010026681271976257,
+      "object_delta_max": 0.0030491503960050994,
+      "improved_objects": 3,
+      "improved_object_seed_pairs": 13,
+      "improved_views": 465,
+      "median_view_delta": -0.0006078880654599716
+    },
+    "PSNR_full": {
+      "A": 25.839052744124963,
+      "B": 25.83243044857087,
+      "delta": -0.006622295554091107,
+      "between_object_sd": 0.09734748709494856,
+      "object_delta_min": -0.0932777063633381,
+      "object_delta_max": 0.19735382049064398,
+      "improved_objects": 3,
+      "improved_object_seed_pairs": 10,
+      "improved_views": 443,
+      "median_view_delta": -0.03389453887939453
+    },
+    "SSIM_full": {
+      "A": 0.9168725338317757,
+      "B": 0.9176307183198207,
+      "delta": 0.0007581844880450023,
+      "between_object_sd": 0.0020591948002958555,
+      "object_delta_min": -0.0009413027181858213,
+      "object_delta_max": 0.004175838828086882,
+      "improved_objects": 4,
+      "improved_object_seed_pairs": 14,
+      "improved_views": 456,
+      "median_view_delta": -9.965896606445312e-05
+    }
+  },
+  "train_seconds_mean": {
+    "A": 11.363905828475254,
+    "B": 11.274353709857678
+  },
+  "final_gaussians_mean": {
+    "A": 1506.625,
+    "B": 1480.0833333333333
+  },
+  "moved_count_range": [
+    32,
+    436
+  ]
+}
