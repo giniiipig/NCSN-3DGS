@@ -1,5 +1,13 @@
 # NCSN 기반 3D Gaussian Splatting 연구 요약
 
+## 2026-11-25 · Toybus E2-NORM 판단
+
+6뷰 기반 RayDiffusion·Viewset 정규화를 CPU에서 비교했다. Ray 계열의 scale 안정성은 좋아졌지만 Validation 공통 단위 Chamfer는 기존 0.7351 대비 1.5649/1.6065로 악화됐다. 기존 E2를 유지하고 재학습은 보류했다. Test와 E3는 미실행이다. [보고서](E2_NORMALIZATION_REPORT.md)
+
+## 2026-11-25 · Toybus E2 최종 결론
+
+독립 노이즈에서 시작한 짝지은 Validation 30조건에서 후기 drift는 생성점 평균 표면 거리를 1.30526→1.27090으로 줄였다. 완전한 7개 객체의 부족 recall은 +0.005%p였고 두 방식 모두 동일한 24/30조건에서 128점을 채웠다. 후기 drift는 Voxel 기준선과 사전 E3 기준에 미달했다. E2 샘플러 연구를 종료했고 독립 Test와 E3는 실행하지 않았다. [최종 실험](runs/co3dv2_toybus_e2_ald_final/REPORT.md)
+
 ## 2026-11-25 · Toybus E2 GPU Validation 판단
 
 RTX A5000 학습과 Validation을 완료했다. 120건 중 22건은 공통 필터 후 128점 미달이었다. 수치 오류는 0건이다. 유효 6객체에서 Conditional−Unconditional 부족 영역 recall은 +0.179%p, Conditional−Voxel은 −0.507%p였다. Conditional−Voxel precision은 −7.378%p였다. 사전 E3 기준은 미충족이며 잠금 Test와 E3는 미실행이다. [상세 결과](E2_IMPLEMENTATION_REPORT.md)

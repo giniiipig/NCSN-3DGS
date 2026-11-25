@@ -465,3 +465,19 @@ RTX A5000의 12조건, 저장 렌더 1,914건, 모델과 계보 대응을 독립
 ## 2026-11-25 · Toybus E2 GPU Validation 결과 확인
 
 사용자가 RTX A5000에서 smoke와 C/D 6,000 step, Validation을 완료했다. 체크포인트와 120개 제안 파일 해시를 검증했다. 22건은 공통 필터 후 128점 미달이며 수치 오류는 0건이다. 핵심 비교는 유효 6객체에서 D−C recall +0.179%p, D−Voxel −0.507%p였다. 사전 E3 기준은 미충족이다. 잠금 Test와 E3는 미실행이다. [평가 및 판단](E2_IMPLEMENTATION_REPORT.md#gpu-파일럿-결과--validation)
+
+## 2026-11-25 · Toybus E2 동결 체크포인트 통합 진단
+
+Validation 10개에서 필터 193행, CPU 153 draw 궤적 1,989행, 조건·DSM 4,110행을 검증했다. 타깃 정의와 동일한 128점 참조의 기하 통과율은 96.82%였다. Conditional은 작은 σ에서 표면 접근이 정체됐으며 보관 GPU 첫 draw raw precision은 2.53%였다. 조건 사용은 관측됐으나 Conditional의 Validation DSM은 모든 σ에서 Unconditional보다 높았다. H2가 가장 유력한 직접 원인이며 sampler와 score의 인과는 미분리다. GPU 원본 궤적의 점별 재현은 드라이버 미접근으로 대기다. 잠금 Test·새 학습·E3는 미실행이다. [결과](runs/co3dv2_toybus_e2_failure_analysis/REPORT.md) · [재현](runs/co3dv2_toybus_e2_failure_analysis/REPRODUCE.md)
+
+## 2026-11-25 · Toybus E2 Score 및 ALD 샘플링 원인 분리
+
+Validation 10개×3 seed의 score, 조건 교체, 국소 ALD를 CPU에서 완료했다. σ≈0.159의 시작 거리 0.12166은 단일 denoising 0.08827, stochastic 16 최종 0.15355, drift 16 최종 0.08367이었다. 세 시작 σ에서 drift가 stochastic 16보다 10/10 객체에서 표면 거리를 줄였다. 근거리 진단은 ALD 설정 문제를 더 강하게 지지한다. 낮은 σ의 score 이득은 작고 독립 노이즈 전체 경로의 원인은 남아 있다. 64회, 잠금 Test, 추가 학습과 E3는 미실행이다. [보고서](runs/co3dv2_toybus_e2_local_denoising/REPORT.md) · [재현](runs/co3dv2_toybus_e2_local_denoising/REPRODUCE.md)
+
+## 2026-11-25 · Toybus E2 최종 ALD 검증 완료 및 연구 종료
+
+동일한 독립 노이즈와 σ≈0.267297까지의 공유 경로에서 후기 5레벨의 확률항만 대조했다. CPU Validation 30 seed 쌍과 120 draw 쌍을 완료했다. 보관 CPU stochastic 84 draw와 bitwise 일치했다. 필터 후 평균 거리 1.30526→1.27090이었고 완전한 7개 객체의 부족 recall 증가량은 +0.005%p였다. 128점 충족은 두 방식 모두 같은 24/30이었다. Voxel 및 기존 E3 기준에 미달했다. E2 샘플러 실험은 종료했고 잠금 Test, 추가 학습 및 E3는 미실행이다. [최종 결과](runs/co3dv2_toybus_e2_ald_final/REPORT.md)
+
+## 2026-11-25 · Toybus E2-NORM CPU 진단 완료
+
+Train 95와 Validation 10의 6뷰에서 기존, Ray, Ray+수직 프레임을 비교했다. Validation 공통 단위 Chamfer는 0.7351/1.5649/1.6065였다. Ray 계열은 1뷰 제외 scale 안정성을 높였으나 참조 중심 오차를 약 두 배로 늘렸다. 세 방식의 역변환, 재투영, CPU DSM/ALD 및 기존 좌표 평가 smoke를 검증했다. 기존 E2를 유지하고 재학습을 보류했다. 잠금 Test와 E3는 미실행이다. [결정 및 재현](E2_NORMALIZATION_REPORT.md)

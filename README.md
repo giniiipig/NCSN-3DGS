@@ -379,3 +379,19 @@ CPU에서 저장 렌더 4,872장과 최종 모델·계보 30조건을 확인했�
 ### E2 · Toybus Conditional NCSN 구현 및 실행
 
 고정 6뷰를 95 Train, 10 Validation, 3 개발 객체에서 CPU로 복구했다. 잠금 Test 8개 중 1개는 SfM 점 수 기준에 미달해 실패로 보존했다. 모델은 XYZ 128점을 독립 노이즈에서 생성한다. CPU에서는 입력·조건 gradient·DSM·ALD·샘플과 체크포인트 재현을 검증했다. GPU가 할당된 서버 터미널에서 `bash scripts/run_toybus_e2.sh --check`로 경로를 확인한 뒤 `bash scripts/run_toybus_e2.sh gpu-smoke`를 실행할 수 있다. 본 학습 및 검증·재개 명령과 결과 경로는 보고서에 있다. [E2 구현 및 실행 보고서](E2_IMPLEMENTATION_REPORT.md)
+
+### E2 · 동결 체크포인트 실패 원인 진단
+
+Validation 10개에서 타깃과 필터의 정합성, ALD 궤적, 조건 교체의 영향을 CPU로 분석했다. 보관 GPU 끝점도 대조했다. 재현은 `co3d_e2_failure_analysis.py`의 `archive`, `replay`, `analyze` 단계로 실행한다. [진단 보고서](runs/co3dv2_toybus_e2_failure_analysis/REPORT.md) · [실행법](runs/co3dv2_toybus_e2_failure_analysis/REPRODUCE.md)
+
+### E2 · Score와 국소 ALD 설정 분리
+
+동결 체크포인트로 Validation 10개에서 단일 denoising과 참조점 근처에서 시작한 ALD를 비교했다. 실행기는 `co3d_e2_local_denoising.py`이며 `smoke`, `run`, `analyze` 단계로 재현한다. [분석 보고서](runs/co3dv2_toybus_e2_local_denoising/REPORT.md) · [실행 명령](runs/co3dv2_toybus_e2_local_denoising/REPRODUCE.md)
+
+### E2 · 최종 ALD 검증 및 종료
+
+동일 독립 노이즈에서 원래 ALD와 후기 5레벨의 확률항을 제거한 drift를 Validation 10개에서 비교했다. 평균 표면 거리는 줄었고 128점 충족은 두 방식 모두 24/30이었다. 사전 E3 조건을 충족하지 못해 Toybus E2 샘플러 실험을 종료했다. [최종 보고서](runs/co3dv2_toybus_e2_ald_final/REPORT.md) · [재현](runs/co3dv2_toybus_e2_ald_final/REPRODUCE.md)
+
+### E2-NORM · 입력 6뷰 정규화 진단
+
+기존 E2, RayDiffusion 카메라 프레임, Viewset Diffusion 수직을 결합한 프레임을 CPU에서 비교했다. 실제 좌표의 객체 간 정렬이 악화돼 기존 프레임을 유지했다. GPU 재학습은 진행하지 않았다. [분석 및 재현](E2_NORMALIZATION_REPORT.md)

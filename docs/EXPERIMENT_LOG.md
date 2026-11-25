@@ -486,3 +486,19 @@ E1-1/E1-2의 같은 174개 홀드아웃 카메라, 렌더 4,872장과 최종 che
 ## 2026-11-25 · Toybus E2 GPU 기하 파일럿과 Validation
 
 실행 ID `co3dv2_toybus_e2`. RTX A5000에서 smoke와 두 모델의 6,000 step을 완료했다. 고정 검증 120건 중 22건이 128점에 미달했다. 6개 유효 paired 객체의 D−C 부족 영역 recall은 +0.179%p, D−Voxel은 −0.507%p였다. 사전 E3 진입 기준은 미충족이다. [보고서](../E2_IMPLEMENTATION_REPORT.md) · [요약](../runs/co3dv2_toybus_e2/evaluation_validation/summary.json)
+
+## 2026-11-25 · Toybus E2 실패 원인 통합 진단
+
+실행 ID `co3dv2_toybus_e2_failure_analysis`. 기존 원본 GPU C/D 최종점과 CPU 재실행 153 draw, Train 95·Validation 10 DSM 및 Validation 조건 교체를 분석했다. Conditional mean 거리는 CPU에서 7.885→1.228이었고 보관 GPU 첫 draw의 raw precision은 2.53%였다. Test 접근 및 추가 학습 없이 완료했다. [요약](../runs/co3dv2_toybus_e2_failure_analysis/SUMMARY.json)
+
+## 2026-11-25 · Toybus E2 Score / 국소 ALD 추론
+
+실행 ID `co3dv2_toybus_e2_local_denoising`. Validation 10개×3 seed의 단일 score 1,440행, 조건 차이 720행, 국소 ALD 최종 540행, 궤적 4,320행을 저장했다. σ≈0.159의 Conditional drift 16과 stochastic 16 표면 거리는 각각 0.08367과 0.15355였다. 32회 효과는 시작 σ에 따라 달랐다. [수치](../runs/co3dv2_toybus_e2_local_denoising/SUMMARY.json)
+
+## 2026-11-25 · Toybus E2 최종 후기 drift 대응 검증
+
+실행 ID `co3dv2_toybus_e2_ald_final`. 10개 객체×3 seed×4 draw에서 기존 ALD와 후기 drift를 대응 비교했다. 최종 후보 평균 거리 차이는 −0.03436, 완전한 짝의 부족 recall은 +0.005%p였다. 128점 충족은 둘 다 24/30, 수치 오류는 0, E3 진입은 미충족이다. [결과](../runs/co3dv2_toybus_e2_ald_final/SUMMARY.json)
+
+## 2026-11-25 · E2-NORM CPU 비교
+
+실행 ID `co3dv2_toybus_e2_norm`. 105개 관측, 세 프레임, 1,890개 프레임별 뷰 제거 기록, 13,530개 객체쌍·방법 행과 CPU smoke를 저장했다. 재학습이나 새 GPU 성능은 미측정이다. [정량 결과](../runs/co3dv2_toybus_e2_norm/SUMMARY.json)

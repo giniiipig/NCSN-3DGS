@@ -298,3 +298,19 @@ E1-3의 미관측 커버리지와 A/A 한계를 반영해 이번 설계는 geome
 ## 2026-11-25 · Toybus E2 E3 진입 기준 판단
 
 Validation 유효 쌍에서 조건부 모델은 무조건 모델 대비 지원 부족 영역 recall +0.179%p였으나 Voxel 대비 −0.507%p였다. 완전한 10객체 평가와 사전 recall·precision 기준을 충족하지 못했다. 잠금 Test 및 E3는 미실행 상태다. [결과와 범위](../E2_IMPLEMENTATION_REPORT.md)
+
+## 2026-11-25 · Toybus E2 실패 원인 판단
+
+H1은 지배적 원인으로 반박, H2의 최종 생성 분포 부족은 지지, H3의 인과는 판단 불가다. 타깃 128점 표본의 기하 통과율은 96.82%였고, ALD 출력은 표면 쪽으로 이동한 뒤 작은 σ에서 정체됐다. 조건 교체 시 출력과 DSM이 바뀌었으나 Validation에서 C/D DSM 순위는 Train과 달랐다. [가설별 분석](../runs/co3dv2_toybus_e2_failure_analysis/REPORT.md)
+
+## 2026-11-25 · Toybus E2 국소 score와 확률적 이동
+
+동결 score의 직접 denoising과 동일 스텝의 stochastic/drift 비교로 작은 σ에서 국소 복원과 샘플링을 구분했다. σ≈0.159의 단일 denoising은 표면 접근에 유용했고, 확률항이 있는 원래 국소 경로는 거리를 늘렸다. 조건 교체의 효과는 관측됐으나 Unconditional 대비의 일관된 DSM 우위는 관측되지 않았다. [근거와 한계](../runs/co3dv2_toybus_e2_local_denoising/REPORT.md)
+
+## 2026-11-25 · 최종 Toybus E2 ALD 해석
+
+Oracle 시작점의 개선 방향 일부를 독립 노이즈에서도 관찰했다. 후기 drift는 표면 거리를 줄였으나 완전한 짝의 부족 recall은 +0.005%p였고 128점 충족은 개선되지 않았다. Voxel 대조 및 사전 E3 조건을 충족하지 않아 E2 샘플러 실험을 종료했다. [최종 보고서](../runs/co3dv2_toybus_e2_ald_final/REPORT.md)
+
+## 2026-11-25 · E2-NORM 정규화 선택
+
+RayDiffusion의 광축과 첫 카메라, Viewset의 SVD 수직 성분을 입력 6뷰로 적용했다. Ray는 중심과 크기를 별도로 맞춘 모양 지표에서 일부 이득이 있었으나 실제 학습 좌표의 중심 오차와 공통 형상 중첩을 악화시켰다. 기존 E2를 유지했다. [근거와 출처](../E2_NORMALIZATION_REPORT.md)

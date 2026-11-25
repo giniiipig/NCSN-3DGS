@@ -200,3 +200,19 @@ SIFT의 opt-in 관측 픽셀 저장 초기 실행에서 투영 변수와 저장 
 ## 2026-11-25 · Toybus E2 Validation 128점 미달
 
 22/120건이 고정 제안 예산과 공통 필터에서 128점을 채우지 못했다. Random 12건, Conditional 7건, Voxel 3건이다. 가장 큰 탈락 사유는 입력 6뷰 기하 일관성 검사였고 수치 오류는 0건이었다. 기존 설정과 실패 행을 보존했다. [실패 상태](../runs/co3dv2_toybus_e2/evaluation_validation/per_seed.csv)
+
+## 2026-11-25 · Toybus E2 원본 CUDA 궤적 재현 대기
+
+이번 터미널에서 CUDA 드라이버에 접근할 수 없었다. CPU 재실행은 동일 seed·draw의 153개 CUDA 원시 끝점과 허용 오차 내에서 일치하지 않았다. 원본 끝점 및 이동 로그와 CPU 중간 좌표를 구분해 기록했다. [GPU 추론 재현 방법](../runs/co3dv2_toybus_e2_failure_analysis/REPRODUCE.md#cuda-원본-궤적-대조)
+
+## 2026-11-25 · Toybus E2 국소 진단 집계 정정
+
+기존 독립 노이즈 CPU 진단의 최종 Conditional 평균 표면 거리는 1.228이다. 후속 작업 요청의 0.228은 보관 결과와 일치하지 않았다. 후속 분석 초기에는 정확히 0인 대응 차이가 결측으로 처리돼 집계가 중단됐다. 수치 0을 포함하도록 고친 뒤 원래 추론 결과에서 집계와 그림을 다시 작성했다. [분석 로그](../runs/co3dv2_toybus_e2_local_denoising/analyze.log)
+
+## 2026-11-25 · Toybus E2 최종 기준선 및 생성 개수 미달
+
+후기 drift와 stochastic의 동일한 여섯 seed 조건이 128점 미달이다. 기존 Voxel·Unconditional·Random 결과는 보관 GPU 실행이며 최종 대응 실험은 CPU다. 기존 결과와 추론 설정을 유지하고 미달을 기록한 상태에서 연구를 종료했다. [상세](../runs/co3dv2_toybus_e2_ald_final/REPORT.md)
+
+## 2026-11-25 · E2-NORM 광축 중심과 수직 안정성
+
+광축이 모두 전방에서 교차해도 사진측량 참조 중심과 거리가 컸다. Viewset SVD 특잇값 조건도 Validation 10 중 4개에서만 만족했다. 분할이나 좌표 임계값을 변경하지 않았다. [진단](../E2_NORMALIZATION_REPORT.md)
