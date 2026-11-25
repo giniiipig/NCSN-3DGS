@@ -1,5 +1,21 @@
 # Bonsai SfM + NCSN 초기 위치 보정
 
+## Toybus E2 STEP 2 · 단일 객체 Oracle Score 진단
+
+E2 Conditional 6,000-step checkpoint를 바꾸지 않고, Train manifest의 첫 유효 객체(`104_12348_21852`)에서 target-pool Gaussian-mixture Oracle과 같은 ALD를 CPU 비교한다. 실행 결과와 해석 한계는 [진단 보고서](../../runs/co3dv2_toybus_e2_basic_distribution/REPORT.md)에 기록한다.
+
+```bash
+cd /home/20223154/NCSN_3DGS_RESEARCH_SPEC
+export PYTHONPATH=/usr/lib/python3/dist-packages
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+export MPLCONFIGDIR=/tmp/e2-step2-mpl
+PYTHON=/usr/gatoai/python/venv/pytorch-2.14.0-cuda13.0-py3.10/bin/python
+"$PYTHON" -B -u experiments/sfm_ncsn/co3d_e2_basic_distribution.py \
+  --output runs/co3dv2_toybus_e2_basic_distribution_repro
+```
+
+본 진단은 CPU 추론만 수행한다. NCSN은 점 집합 결합 Score, Oracle은 target pool의 점별 marginal mixture Score이며 target pool 자체로 평가하므로 held-out 성능으로 해석하지 않는다.
+
 ## GPU 실행
 
 RTX A5000이 보이는 노트북 터미널에서 실행한다. 프로젝트가 사용하는 PyTorch 환경과 로컬 CUDA rasterizer를 재사용한다. 실행마다 새 `runs/bonsai-sfm-ncsn-*` 경로를 만들고 터미널에 표시한다. 세부 출력과 팀에서 재실행할 명령은 해당 경로의 `run.log`에 저장된다.

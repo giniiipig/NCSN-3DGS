@@ -1,5 +1,9 @@
 # 작업 인계
 
+## 2026-11-25 · STEP 2 단일 Train 객체 Oracle Score 진단 완료
+
+E2의 첫 유효 Train 객체를 manifest 순서로 사전 선택해(`104_12348_21852`, SfM 206점, deficit target 2,269점) 동결 Conditional checkpoint와 target-pool Oracle mixture score를 같은 독립 초기 Noise·ALD 난수로 비교했다. 3 seeds의 생성→target 평균 거리는 Oracle 0.0362, NCSN 1.3311이었다. Oracle은 Precision 0.9818이나 Recall 0.1797로 직접 target 표본의 Recall 0.2732보다 낮아 공간 커버리지 trade-off가 남았다. NCSN은 작은 σ에서 single-denoise 개선이 거의 사라지고 score cosine도 떨어졌다. 이는 단일 Train 객체 및 target-pool 내부 평가로, joint NCSN score와 pointwise marginal Oracle 간 차이와 reference 재사용 편향이 있다. 학습·GPU·Validation/Test·E3는 실행하지 않았다. [보고서와 산출물](runs/co3dv2_toybus_e2_basic_distribution/REPORT.md) · [재현 안내](runs/co3dv2_toybus_e2_basic_distribution/REPRODUCE.md)
+
 연구 Git 업로드용 `.gitignore`를 추가했다. 데이터·실행 바이너리·렌더·모델 파일과 배포 묶음은 제외하고, 코드와 주요 실험의 소형 보고서·정량표를 포함한다. 이 세션에서 Git 인덱스가 보이지 않아 기존 추적 또는 스테이징 파일은 사용자 터미널에서 확인한다.
 
 Toybus 24뷰 SuperSplat 비교를 완료했다. 개발 버스 한 대의 같은 평가 40뷰에서 기본 3DGS와 보관 NCSN 후보 추가군의 전경 PSNR은 각각 22.574/22.560 dB, SSIM은 0.73758/0.73953이었다. 평가 분할과 PLY 두 개를 검증했다. [결과](runs/co3dv2_toybus_reconstruct24/per_object.csv) · [PLY](runs/co3dv2_toybus_reconstruct24/toybus-24views-supersplat.zip)

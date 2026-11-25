@@ -314,3 +314,7 @@ Oracle 시작점의 개선 방향 일부를 독립 노이즈에서도 관찰했�
 ## 2026-11-25 · E2-NORM 정규화 선택
 
 RayDiffusion의 광축과 첫 카메라, Viewset의 SVD 수직 성분을 입력 6뷰로 적용했다. Ray는 중심과 크기를 별도로 맞춘 모양 지표에서 일부 이득이 있었으나 실제 학습 좌표의 중심 오차와 공통 형상 중첩을 악화시켰다. 기존 E2를 유지했다. [근거와 출처](../E2_NORMALIZATION_REPORT.md)
+# 2026-11-25 · STEP 2 기본 분포 생성 진단
+
+고정 Train manifest의 첫 유효 객체를 사전 선택해 deficit target pool, 점별 Oracle Gaussian-mixture score, 동결 E2 Conditional NCSN score와 기존 ALD를 분리 진단했다. 동일한 독립 초기 Noise와 매 업데이트 noise를 사용한 3개 seed에서 Oracle ALD의 생성→target 평균 거리는 0.0362, NCSN ALD는 1.3311이었다. 단일 denoising과 DSM probe는 작은 σ에서 NCSN 개선량이 거의 0으로 떨어짐을 보였다. Oracle은 target pool을 직접 사용하고 NCSN은 joint score를 예측하므로 학습 실패의 단독 인과 증거가 아니라 단일 객체의 원인 진단으로 남긴다. 새 학습, GPU, Validation/Test, E3는 실행하지 않았다. [상세 결과](../runs/co3dv2_toybus_e2_basic_distribution/REPORT.md)
+

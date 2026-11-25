@@ -502,3 +502,7 @@ E1-1/E1-2의 같은 174개 홀드아웃 카메라, 렌더 4,872장과 최종 che
 ## 2026-11-25 · E2-NORM CPU 비교
 
 실행 ID `co3dv2_toybus_e2_norm`. 105개 관측, 세 프레임, 1,890개 프레임별 뷰 제거 기록, 13,530개 객체쌍·방법 행과 CPU smoke를 저장했다. 재학습이나 새 GPU 성능은 미측정이다. [정량 결과](../runs/co3dv2_toybus_e2_norm/SUMMARY.json)
+## 2026-11-25 · STEP 2 단일 객체 기본 분포 진단
+
+실행 ID `co3dv2_toybus_e2_basic_distribution`. E2 고정 Train 순서의 첫 유효 객체 `104_12348_21852` (SfM 206, deficit target 2,269)를 결과 확인 전에 선택했다. 동결 Conditional 6,000-step 모델과 target-pool Oracle mixture score를 CPU에서 독립 Gaussian Noise의 seed 0/1/2로 paired ALD했다. 최종 생성→target mean은 Oracle 0.03620, NCSN 1.33107이다. Precision/Recall은 Oracle .98177/.17967, NCSN .02865/.00411; 직접 target 표본의 precision 1.0은 같은 pool 내 추출·채점의 자명한 값이다. σ=.02에서 NCSN single-denoise 거리 개선은 .00036, Oracle은 .01832였고 score cosine은 .1639였다. 단일 Train 객체, pointwise mixture Oracle 대 joint NCSN, target-pool 재사용의 낙관 편향을 한계로 기록한다. 학습·GPU·Validation/Test·E3는 실행하지 않았다. [보고서](../runs/co3dv2_toybus_e2_basic_distribution/REPORT.md) · [요약](../runs/co3dv2_toybus_e2_basic_distribution/SUMMARY.json)
+
