@@ -1,5 +1,13 @@
 # 연구 기록
 
+## 2026-11-26 · 24-view Oracle geometry usefulness STEP 1 준비
+
+E1의 사진측량 Oracle 위치 개선이 추가 관측의 양 때문인지, 해당 Oracle 위치 선택 때문인지 확인하기 위한 단계적 진단을 시작했다. 먼저 실제 6-view/24-view SfM 좌표계와 지원 영역을 CPU에서 검증했다. 세 객체에서 24-view SfM이 852–1,022점을 제공했고, 6-view의 지원 부족 영역에 해당하는 128개 후보를 기존 6-view foreground·sparse-depth 조건으로 모두 확보했다. A/B/D와 A/A repeat의 저장 렌더를 정확한 checkpoint·카메라 순서·후보·PNG hash 확인 후 재사용하고, 새 GPU 계산은 C 3조건 및 누락된 24-view E 2조건으로 한정했다. 24-view에 사용한 24장은 공통 40-view 평가에서 제외한다. D는 원본 photographic reference 구축 프레임의 overlap 여부를 알 수 없으므로 privileged diagnostic이다. GPU 완료 전 렌더 효과를 주장하지 않는다. 자세한 준비와 제한은 [STEP 1 보고서](../runs/co3dv2_toybus_oracle_geometry_step1_ready/REPORT.md).
+
+## 2026-11-26 · 24뷰 SfM Oracle 삽입의 렌더링 효과
+
+동일 40개 평가 뷰에서 24뷰 SfM의 후보 128점을 6뷰 3DGS에 삽입한 C의 전경 PSNR은 기본 A 대비 +0.431 dB였다. 동일 예산 Random 대비 +0.018 dB(1/3 객체)였고 최대 개선 객체를 빼면 −0.157 dB였다. 사진측량 Oracle 대비 −0.315 dB였다. 24뷰 영상으로 학습한 참고군 E는 A 대비 +6.601 dB였다. 입력 뷰 확대와 점 삽입의 효과는 별개다. 이번 후보와 삽입 조건에서는 Random 대비 일관된 이점이 확인되지 않았다. [결과](../runs/co3dv2_toybus_oracle_geometry_step1_ready/REPORT.md)
+
 날짜순으로 항목을 추가한다. 기말 보고서의 Introduction, Methodology, Experiments & Results에 사용할 근거는 관련 명세 절, 이슈 또는 실험 ID에 연결한다.
 
 ## 2026-11-19 · 명세 검토와 연구 기록 시작
@@ -314,6 +322,10 @@ Oracle 시작점의 개선 방향 일부를 독립 노이즈에서도 관찰했�
 ## 2026-11-25 · E2-NORM 정규화 선택
 
 RayDiffusion의 광축과 첫 카메라, Viewset의 SVD 수직 성분을 입력 6뷰로 적용했다. Ray는 중심과 크기를 별도로 맞춘 모양 지표에서 일부 이득이 있었으나 실제 학습 좌표의 중심 오차와 공통 형상 중첩을 악화시켰다. 기존 E2를 유지했다. [근거와 출처](../E2_NORMALIZATION_REPORT.md)
+# 2026-11-25 · STEP 2 단일 객체 NCSN fit 완료
+
+결과 확인 전에 택한 Train 객체 `104_12348_21852`, anchor 조건 및 2,269점 deficit target으로 RTX A5000의 6,000-update 단일 객체 fit을 수행했다. Score-learning 기준(12/12 noise level 개선)은 통과했지만, 독립 Gaussian Noise 생성의 Oracle 기준은 통과하지 못했다. Step 6000 평균 target 거리는 .61021, P/R/F .06250/.00881/.01541로 Oracle의 .03620/.98177/.17967/.30373보다 낮았다. 고정 객체에서의 score probe 개선은 직접 생성 능력 성공을 의미하지 않았다. [보고서](../runs/co3dv2_toybus_e2_singlefit/REPORT.md)
+
 # 2026-11-25 · STEP 2 기본 분포 생성 진단
 
 고정 Train manifest의 첫 유효 객체를 사전 선택해 deficit target pool, 점별 Oracle Gaussian-mixture score, 동결 E2 Conditional NCSN score와 기존 ALD를 분리 진단했다. 동일한 독립 초기 Noise와 매 업데이트 noise를 사용한 3개 seed에서 Oracle ALD의 생성→target 평균 거리는 0.0362, NCSN ALD는 1.3311이었다. 단일 denoising과 DSM probe는 작은 σ에서 NCSN 개선량이 거의 0으로 떨어짐을 보였다. Oracle은 target pool을 직접 사용하고 NCSN은 joint score를 예측하므로 학습 실패의 단독 인과 증거가 아니라 단일 객체의 원인 진단으로 남긴다. 새 학습, GPU, Validation/Test, E3는 실행하지 않았다. [상세 결과](../runs/co3dv2_toybus_e2_basic_distribution/REPORT.md)

@@ -1,0 +1,134 @@
+{
+  "experiment": "E2 single-object score learning and generation ability",
+  "identity": {
+    "experiment": "co3dv2_toybus_e2_singlefit",
+    "object": "104_12348_21852",
+    "condition": "anchor",
+    "input_views": [
+      "000001.png",
+      "000007.png",
+      "000016.png",
+      "000022.png",
+      "000031.png",
+      "000040.png"
+    ],
+    "sparse_point_count": 206,
+    "target_count": 2269,
+    "target_definition": "Existing E2 target pool: reference points >=0.12 normalized distance from SfM, deduplicated at 0.045 voxel.",
+    "model_source_sha256": "99ccb40a06811098ee1f303751659d8fcd98a14e961b914bd04620a26cfcc457",
+    "runner_sha256": "ebdc495065591666de01d61fec188df1a49736b102338f017cb02787b5a62750",
+    "support_source_sha256": {
+      "experiments/sfm_ncsn/co3d_e2_data.py": "4d96041930b9b21f8ecd89a011c0458353ad3b6dae63fcfc152fb6e3e93c37c0",
+      "experiments/sfm_ncsn/co3d_e2_eval.py": "0189f3217937519d2fa5e8c0b111fed0829caacbf9e214155ed69eaa138f32bb",
+      "experiments/sfm_ncsn/co3d_e2_basic_distribution.py": "c4f60ea902b439d0b821012b67803d626ec3afcc380315b7c5e9f28441139308"
+    },
+    "previous_conditional_checkpoint": {
+      "path": "runs/co3dv2_toybus_e2/training/conditional/step_6000.pth",
+      "sha256": "abc70b1e7584d55ace89e77f53af4c4ce2c0f8331eea0d0afae4f6ad9b14515c"
+    },
+    "manifest_sha256": "5d0577b97c4de48c84fe318d08223df6d111e4eaf37757c6b1e6532d2850c11e",
+    "protocol_sha256": "018b7fcac42b6f986b335372510b316bfcb38331838ffe9188483311ed72e4b3",
+    "observation": {
+      "path": "runs/co3dv2_toybus_e2/observations/104_12348_21852__anchor.npz",
+      "sha256": "bb5f993438ff9789cc519bec18fbe1dc7f83165e32cb42cbdf453805d5028140"
+    },
+    "target": {
+      "path": "runs/co3dv2_toybus_e2/targets/104_12348_21852__anchor.npz",
+      "sha256": "4b579afce102ccff819fef31d3d3ca01975e3679f567ec42411e0efb7d277168"
+    },
+    "basic_distribution_oracle": {
+      "samples_sha256": "6a2b136eff6199b9d2d151c0a53cd6f75841fb2a600e8f731d6b98f0acb4eeaa",
+      "trajectories_sha256": "71697ff5a11cf7bab39b548dfd696ce8f96f4e356c6566c19a4c3581fb96b9b4",
+      "direct_samples_sha256": "002d6f06f7dbd32c2f0bf2d724e1477b684e715b8c60e193d04e870a6dbb46c0"
+    },
+    "architecture": "ConditionalPointScore(conditional=True), unchanged from E2",
+    "optimizer": "Adam",
+    "batch_size": 8,
+    "learning_rate": 0.001,
+    "updates": 6000,
+    "checkpoint_steps": [
+      0,
+      1200,
+      2400,
+      3600,
+      4800,
+      6000
+    ],
+    "model_seed": 0,
+    "data_target_noise_seed": 3,
+    "sigma_schedule": [
+      6.0,
+      3.572386249452542,
+      2.1269905858796,
+      1.2664053202852152,
+      0.7540148254034075,
+      0.4489386990257489,
+      0.26729707254111645,
+      0.1591480644108005,
+      0.0947563928213552,
+      0.05641773912712214,
+      0.03359099258048865,
+      0.02
+    ],
+    "ald_steps_per_level": 16,
+    "ald_step_factor": 0.1,
+    "generation_count": 128,
+    "evaluation_seeds": [
+      0,
+      1,
+      2
+    ],
+    "distance_threshold": 0.08,
+    "filtering": false,
+    "test_accessed": false,
+    "validation_accessed": false,
+    "e3_run": false
+  },
+  "criteria_locked_before_training": {
+    "score_learning": {
+      "endpoint_step": 6000,
+      "dsm_vs_zero": "At least 9 of 12 sigma levels have lower fixed-probe epsilon MSE than step 0, and mean MSE over the four smallest sigmas is lower than step 0.",
+      "small_sigma_denoising": "Mean single-denoise distance gain over the four smallest sigmas is positive at step 6000."
+    },
+    "generation": {
+      "reference": "Existing single-object Oracle ALD from basic_distribution, reused without regeneration.",
+      "mean_metrics": {
+        "generated_to_target_mean_max": 0.036202111725334045,
+        "precision_min": 0.9817708333333334,
+        "recall_min": 0.17966798883502277,
+        "f_score_min": 0.3037285713596845,
+        "chamfer_l1_max": 0.19714166214055248
+      },
+      "seed_consistency": "At least 2 of 3 seeds have generated-to-target mean distance no greater than the existing Oracle ALD mean across seeds."
+    },
+    "interpretation": "Both score-learning and generation gates are required to claim single-object distribution learning and generation capability. Gates are fixed before training and are diagnostics, not evidence of cross-object generalization."
+  },
+  "prior_results_used_to_set_criteria": {
+    "target_direct": {
+      "precision": 1.0,
+      "recall": 0.2732481269281622,
+      "f_score": 0.4292133823271503,
+      "chamfer_l1": 0.13443720810590973,
+      "generated_to_target_mean": 0.0
+    },
+    "cached_oracle_ald": {
+      "precision": 0.9817708333333334,
+      "recall": 0.17966798883502277,
+      "f_score": 0.3037285713596845,
+      "chamfer_l1": 0.19714166214055248,
+      "generated_to_target_mean": 0.036202111725334045
+    },
+    "old_mult-object_conditional": {
+      "precision": 0.028645833333333332,
+      "recall": 0.004113412663434699,
+      "f_score": 0.007077639320903262,
+      "chamfer_l1": 1.8302834820963525,
+      "generated_to_target_mean": 1.3310706614228633
+    }
+  },
+  "notes": [
+    "Target-direct precision and generated-to-target distance are tautological because the sample is drawn from and scored against the same finite pool.",
+    "Oracle uses the target pool directly and is a pointwise marginal score; NCSN predicts the point-set joint score.",
+    "This is a deliberate single-object fit, not a generalization test."
+  ]
+}

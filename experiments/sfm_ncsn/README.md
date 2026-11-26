@@ -1,5 +1,9 @@
 # Bonsai SfM + NCSN 초기 위치 보정
 
+## Toybus E2 STEP 2 · 단일 객체 NCSN 학습 능력 검증
+
+기존 Oracle 진단의 Train 객체 `104_12348_21852`(2,269점 deficit pool)에 대해 Conditional NCSN을 seed 0으로 처음부터 6,000 update 학습했다. Score-learning gate는 통과했으나 Oracle 기준 독립 생성 gate는 미통과했다. 전체 지표와 절차는 [보고서](../../runs/co3dv2_toybus_e2_singlefit/REPORT.md), [요약](../../runs/co3dv2_toybus_e2_singlefit/SUMMARY.json), [REPRODUCE](../../runs/co3dv2_toybus_e2_singlefit/REPRODUCE.md)에 기록했다.
+
 ## Toybus E2 STEP 2 · 단일 객체 Oracle Score 진단
 
 E2 Conditional 6,000-step checkpoint를 바꾸지 않고, Train manifest의 첫 유효 객체(`104_12348_21852`)에서 target-pool Gaussian-mixture Oracle과 같은 ALD를 CPU 비교한다. 실행 결과와 해석 한계는 [진단 보고서](../../runs/co3dv2_toybus_e2_basic_distribution/REPORT.md)에 기록한다.

@@ -216,3 +216,9 @@ SIFT의 opt-in 관측 픽셀 저장 초기 실행에서 투영 변수와 저장 
 ## 2026-11-25 · E2-NORM 광축 중심과 수직 안정성
 
 광축이 모두 전방에서 교차해도 사진측량 참조 중심과 거리가 컸다. Viewset SVD 특잇값 조건도 Validation 10 중 4개에서만 만족했다. 분할이나 좌표 임계값을 변경하지 않았다. [진단](../E2_NORMALIZATION_REPORT.md)
+
+## 2026-11-26 · Oracle geometry STEP 1 평가 카메라 불일치
+
+C의 6뷰 원본 장면은 held-out 58장을 등록하지만 공통 평가 target은 40장이었다. 즉시 평가에서 집합 일치 검사가 실패했다. GPU 단계에 쓰이는 C 전용 COLMAP reader에서 원본 분할을 검사한 뒤 평가 카메라 목록을 40장으로 제한했다. 세 객체에서 CPU 검증을 통과했다. GPU 3DGS 계산 확인은 사용자 재개 대기다. [복구 기록](../runs/co3dv2_toybus_oracle_geometry_step1_ready/REPRODUCE.md)
+
+Oracle geometry STEP 1의 6/40 평가 분할 수정 후 사용자 GPU 실행 5조건을 완료했다. 세 객체의 저장 렌더 및 평가 카메라를 CPU에서 대조해 분할 오류 해결을 확인했다. [완료 감사](../runs/co3dv2_toybus_oracle_geometry_step1_ready/postrun_audit.json)

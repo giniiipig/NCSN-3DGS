@@ -1,5 +1,13 @@
 # NCSN 기반 3D Gaussian Splatting 위치 탐색
 
+## 2026-11-26 · Oracle 기하 정보의 유용성 STEP 1
+
+24-view SfM에서 얻은 기하 정보가 6-view 3DGS의 점 추가에 기여하는지 진단하는 CPU 준비를 완료했다. 세 Toybus 개발 객체에서 기존 6-view SfM, 24-view SfM, photographic reference를 같은 객체별 canonical frame에서 비교했고, 6-view 기하 지원이 부족한 24-view SfM 위치 128개를 객체마다 확보했다. A/B/D와 A/A 반복의 저장 렌더는 해시 검증 후 재채점한다. 새 GPU 계산은 C 세 조건과 누락된 E 두 조건만 실행한다. 24-view 구성에 쓰인 24장을 평가에서 빼고 동일한 40개 뷰를 쓴다. GPU PSNR/SSIM은 아직 측정하지 않았다. [보고서](runs/co3dv2_toybus_oracle_geometry_step1_ready/REPORT.md) · [실행 안내](runs/co3dv2_toybus_oracle_geometry_step1_ready/REPRODUCE.md)
+
+준비된 출력은 실행기의 `check` 단계로 CPU에서 확인할 수 있다. GPU 명령도 C의 6/40과 E의 24/40 분할을 먼저 검증하고 학습을 시작한다.
+
+GPU 완료 후 공통 40뷰에서 24뷰 SfM 후보 삽입은 6뷰 기본 대비 +0.431 dB, 동일 128점 Random 대비 +0.018 dB였다. Random 대비 PSNR이 오른 객체는 1/3이었다. [결과와 해석](runs/co3dv2_toybus_oracle_geometry_step1_ready/REPORT.md)
+
 ## 2026-11-23 · SfM + NCSN 초기 위치 보정
 
 Bonsai 동일 831점 비교에서 λ=0.25의 B는 A보다 +0.920 dB, C보다 +1.247 dB였다. GPU seed 0의 다섯 군을 완료했다. 다음 비교는 같은 255-view teacher 점군을 직접 활용한 위치 보정과 seed 반복이다. [실행 안내](experiments/sfm_ncsn/README.md) · [결과와 해석](experiments/sfm_ncsn/SEED0_REPORT.md)
@@ -388,6 +396,10 @@ Validation 10개에서 타깃과 필터의 정합성, ALD 궤적, 조건 교체�
 
 동결 체크포인트로 Validation 10개에서 단일 denoising과 참조점 근처에서 시작한 ALD를 비교했다. 실행기는 `co3d_e2_local_denoising.py`이며 `smoke`, `run`, `analyze` 단계로 재현한다. [분석 보고서](runs/co3dv2_toybus_e2_local_denoising/REPORT.md) · [실행 명령](runs/co3dv2_toybus_e2_local_denoising/REPRODUCE.md)
 
+### E2 · 단일 객체 Score fit 진단
+
+기존 Oracle 진단 객체 `104_12348_21852`와 2,269점 deficit target으로 Conditional NCSN을 처음부터 6,000 update 학습했다. Score-learning 기준은 통과했지만 독립 Gaussian Noise 생성은 cached Oracle 기준에 미달했다. RTX A5000에서 smoke와 여섯 checkpoint 평가까지 완료했다. [실험 결과](runs/co3dv2_toybus_e2_singlefit/REPORT.md) · [정량 요약](runs/co3dv2_toybus_e2_singlefit/SUMMARY.json) · [runner](experiments/sfm_ncsn/co3d_e2_singlefit.py)
+
 ### E2 · 최종 ALD 검증 및 종료
 
 동일 독립 노이즈에서 원래 ALD와 후기 5레벨의 확률항을 제거한 drift를 Validation 10개에서 비교했다. 평균 표면 거리는 줄었고 128점 충족은 두 방식 모두 24/30이었다. 사전 E3 조건을 충족하지 못해 Toybus E2 샘플러 실험을 종료했다. [최종 보고서](runs/co3dv2_toybus_e2_ald_final/REPORT.md) · [재현](runs/co3dv2_toybus_e2_ald_final/REPRODUCE.md)
@@ -395,3 +407,5 @@ Validation 10개에서 타깃과 필터의 정합성, ALD 궤적, 조건 교체�
 ### E2-NORM · 입력 6뷰 정규화 진단
 
 기존 E2, RayDiffusion 카메라 프레임, Viewset Diffusion 수직을 결합한 프레임을 CPU에서 비교했다. 실제 좌표의 객체 간 정렬이 악화돼 기존 프레임을 유지했다. GPU 재학습은 진행하지 않았다. [분석 및 재현](E2_NORMALIZATION_REPORT.md)
+
+24뷰 SfM 점별 score 증류는 `experiments/sfm_ncsn/co3d_e2_oracle_score.py`의 `prepare`, `train --arm oracle_distill`, `train --arm dsm`, `evaluate` 순서로 실행한다. [CPU smoke 및 범위](runs/co3dv2_toybus_e2_oracle_score/REPORT.md)

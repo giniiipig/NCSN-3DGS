@@ -1,0 +1,5 @@
+{"step": 1200, "path": "runs/co3dv2_toybus_e2_singlefit/checkpoints/step_1200.pth", "sha256": "fc6c36a98f5b4fc0df9bd8dc31675681f9c31d22001524d0ab6fc91f08904d61", "bytes": 1204083}
+{"step": 2400, "path": "runs/co3dv2_toybus_e2_singlefit/checkpoints/step_2400.pth", "sha256": "0fdb9d72cdccf3ad9a92a09402b3ce2b43d0b11cfd8233b205cef29c418e2937", "bytes": 1204083}
+{"step": 3600, "path": "runs/co3dv2_toybus_e2_singlefit/checkpoints/step_3600.pth", "sha256": "6af0323e70f6e51246c233ff924a0f23ccb687205034eb054b536fe2b892703a", "bytes": 1204083}
+{"step": 4800, "path": "runs/co3dv2_toybus_e2_singlefit/checkpoints/step_4800.pth", "sha256": "fd216d88c9a27a51660028f9f6a2230a39d1b7df33021cf504c025d8858a44e7", "bytes": 1204083}
+{"step": 6000, "path": "runs/co3dv2_toybus_e2_singlefit/checkpoints/step_6000.pth", "sha256": "aa585917611a73bc3562fd8117ac6d05901c7d3f099888a77d9f9e33fda078bd", "bytes": 1204083}

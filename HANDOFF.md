@@ -1,5 +1,21 @@
 # 작업 인계
 
+## 2026-11-26 · Oracle geometry usefulness STEP 1 CPU 준비
+
+사용자가 제안한 다음 질문은 24-view SfM 기하가 6-view 3DGS의 Gaussian 위치 보완에 유용한지 여부다. 기존 E1-1/E1-2의 세 개발 객체를 재사용했다. 새 runner `experiments/sfm_ncsn/co3d_oracle_geometry_step1.py`와 CPU-prepared 결과 `runs/co3dv2_toybus_oracle_geometry_step1_ready/`를 만들었다.
+
+6-view SfM은 객체별 155–394점, 같은 CO3D world frame에서 다시 만든 24-view foreground SfM은 852–1,022점이었다(407 객체는 기존 964점과 일치). 사진측량 reference는 각 12,288점이다. E1 canonical 좌표 변환 왕복 오차는 3.6e-15 이하이며, 24-view 점 중 기존 6-view SfM에서 정규화 거리 0.08 이내인 비율은 객체별 25.1–50.9%였다. 기존 foreground/sparse-depth geometric support와 .045 후보 간격을 적용해도 C군 후보 128개를 각 객체에서 확보했다. B Random과 D 사진측량 Oracle은 기존 후보 배열을 그대로 재사용했고 B/C/D의 SH DC 중앙값 색, scale .04, opacity .05, identity 회전 및 0 고차 SH를 CPU에서 일치 검증했다.
+
+24-view 입력에는 기존 6뷰와 추가 18뷰가 포함된다. 그 24장을 제외한 동일 40장을 A–E 평가 뷰로 설정했다. 따라서 이전 58-view 점수를 직접 재사용하지 않는다. D의 photographic PLY가 어떤 원본 프레임을 사용했는지는 알 수 없어 privileged diagnostic으로만 해석한다. 기존 A/B/D와 A/A 반복의 저장 렌더를 해시 검증 후 재채점한다. 새 GPU 계산은 C 세 조건과 부족했던 E 두 조건, 총 5조건으로 제한했다. 객체 407의 E 결과는 같은 24/40 분할을 확인해 기존 결과를 재사용한다. Experiment 2/NCSN 학습이나 E3는 시작하지 않았다.
+
+현 세션 검증: runner `py_compile` 통과, CPU prep 및 세 후보/좌표/속성 감사를 통과했다. SciPy–NumPy 호환성 경고는 출력됐지만 CPU 최근접 이웃 계산은 완료됐다. GPU PSNR/SSIM 및 최종 Gaussian 수는 pending이다. 작업 시작 지침의 `RESEARCH_FLOW.md`는 저장소에 존재하지 않았고 기존 연구 기준 문서들은 보존했다.
+
+## 2026-11-25 · STEP 2 단일 Train 객체 NCSN 검증 완료
+
+기존 basic_distribution의 사전 선택 객체 `104_12348_21852`(anchor 6뷰, SfM 206점, E2 deficit target 2,269점)를 유지하는 별도 실험 `co3dv2_toybus_e2_singlefit`을 완료했다. ConditionalPointScore(94,275 parameters), 기존 RGB/카메라 조건, target resampling, DSM/Adam, seed, 6,000 updates, noise schedule 및 ALD를 유지하고 학습 객체만 하나로 고정했다. 여섯 checkpoint(0/1200/2400/3600/4800/6000)를 평가했다.
+
+CPU preflight가 통과했고 RTX A5000에서 20-update smoke, 6,000-update 학습(118.80초, peak allocated 50.41 MiB) 및 여섯 checkpoint 평가를 마쳤다. Score-learning gate는 통과(12/12 σ에서 step 0 대비 fixed-probe ε-MSE 개선, 작은 네 σ MSE 1.04383→0.84725, 단일 denoise 개선 +0.01309)했으나 독립 노이즈 generation gate는 미통과다. Step 6000 평균 거리 0.61021, P/R/F .06250/.00881/.01541은 cached Oracle .03620/.98177/.17967/.30373보다 크게 낮은 정확도/coverage다. 기존 다중 객체 NCSN 수치보다 개선됐지만 사전 기준은 실패했다. Validation/Test 및 E3는 실행하지 않았다. [보고서](runs/co3dv2_toybus_e2_singlefit/REPORT.md) · [요약](runs/co3dv2_toybus_e2_singlefit/SUMMARY.json) · [재현](runs/co3dv2_toybus_e2_singlefit/REPRODUCE.md)
+
 ## 2026-11-25 · STEP 2 단일 Train 객체 Oracle Score 진단 완료
 
 E2의 첫 유효 Train 객체를 manifest 순서로 사전 선택해(`104_12348_21852`, SfM 206점, deficit target 2,269점) 동결 Conditional checkpoint와 target-pool Oracle mixture score를 같은 독립 초기 Noise·ALD 난수로 비교했다. 3 seeds의 생성→target 평균 거리는 Oracle 0.0362, NCSN 1.3311이었다. Oracle은 Precision 0.9818이나 Recall 0.1797로 직접 target 표본의 Recall 0.2732보다 낮아 공간 커버리지 trade-off가 남았다. NCSN은 작은 σ에서 single-denoise 개선이 거의 사라지고 score cosine도 떨어졌다. 이는 단일 Train 객체 및 target-pool 내부 평가로, joint NCSN score와 pointwise marginal Oracle 간 차이와 reference 재사용 편향이 있다. 학습·GPU·Validation/Test·E3는 실행하지 않았다. [보고서와 산출물](runs/co3dv2_toybus_e2_basic_distribution/REPORT.md) · [재현 안내](runs/co3dv2_toybus_e2_basic_distribution/REPRODUCE.md)
@@ -485,3 +501,37 @@ Validation 10개×3 seed의 score, 조건 교체, 국소 ALD를 CPU에서 완료
 ## 2026-11-25 · Toybus E2-NORM CPU 진단 완료
 
 Train 95와 Validation 10의 6뷰에서 기존, Ray, Ray+수직 프레임을 비교했다. Validation 공통 단위 Chamfer는 0.7351/1.5649/1.6065였다. Ray 계열은 1뷰 제외 scale 안정성을 높였으나 참조 중심 오차를 약 두 배로 늘렸다. 세 방식의 역변환, 재투영, CPU DSM/ALD 및 기존 좌표 평가 smoke를 검증했다. 기존 E2를 유지하고 재학습을 보류했다. 잠금 Test와 E3는 미실행이다. [결정 및 재현](E2_NORMALIZATION_REPORT.md)
+
+## 2026-11-26 · 24-view Oracle geometry GPU 재개 준비
+
+첫 사용자 GPU 실행은 첫 C arm의 stage parent 누락으로 training 시작 전에 중단됐다. 완료 stage pointer는 없었다. `co3d_oracle_geometry_step1.py`에서 C/E arm 디렉터리를 `checked_stage()` 호출 전에 생성하도록 수정했고 runner hash 및 재현 문서를 갱신했다. 기록된 PyTorch 환경에서 syntax와 CLI help를 확인했다. 동일한 `runs/co3dv2_toybus_oracle_geometry_step1_ready` 출력으로 GPU 명령을 재실행하면 된다. 5개 신규 조건의 렌더 결과와 지표는 아직 pending이다. [복구 안내](runs/co3dv2_toybus_oracle_geometry_step1_ready/REPRODUCE.md)
+
+## 2026-11-26 · 24-view geometry GPU 재개: 초기 속성 helper 수정
+
+두 번째 사용자 GPU 시도는 407/C 초기 속성 단계에서 종료됐다. 가져온 E1-2 helper가 B5 후보 및 모든 placement arm을 가정했지만 신규 고정 NPZ는 B2/B3/B5만 제공한다. C 학습은 시작되지 않았고 실패 attempt는 보존했다. 신규 runner의 helper runtime arm 목록을 B3/B5 기반으로 제한하면서 공통 속성 검사를 유지했고, 준비 checkpoint/후보 NPZ를 이용한 CPU 검사를 통과했다. runner SHA-256을 config에 반영했다. 같은 GPU 명령으로 재시도한다. [복구 안내](runs/co3dv2_toybus_oracle_geometry_step1_ready/REPRODUCE.md)
+
+## 2026-11-26 · 24-view geometry GPU 재개: checkpoint camera state 정렬
+
+세 번째 사용자 GPU 시도는 `ForkControl.start()`에서 camera order/exposure mapping 검사에 걸렸다. 같은 6개 입력 카메라를 유지하면서 공통 checkpoint의 `camera_order` 및 `exposure_mapping`을 기준으로 실행 시 장면 상태를 정렬하는 hook을 신규 runner에 추가했다. camera name set과 mapping 범위를 검사하고 CPU synthetic 검증을 통과했다. 실패 attempt는 보존했으며 완료 pointer는 없다. runner hash와 재현 문서를 갱신했으니 같은 GPU 명령으로 다시 시도한다. [복구 안내](runs/co3dv2_toybus_oracle_geometry_step1_ready/REPRODUCE.md)
+
+## 2026-11-26 · 24-view geometry camera split 원인 수정
+
+최신 GPU 로그에서 Scene이 55개 train camera를 반환해 체크포인트 정렬 hook이 의도대로 거부했다. 원인은 기존 E1 runner에서 쓰던 `sceneLoadTypeCallbacks`의 `readColmapSceneInfo(llffhold=0)` patch 누락이며, 기본 vendor callback은 전체 scene에 LLFF holdout을 적용한다. 신규 runner는 C 학습 및 새 E 렌더의 Scene 생성 때 명시적으로 해당 callback을 사용한다. 407의 images/test.txt를 CPU 점검해 64개 중 held-out 58개, train 6개가 config와 일치함을 확인했다. 기존 prepare를 다시 실행하지 않고 GPU 명령만 재시도한다. [복구 기록](runs/co3dv2_toybus_oracle_geometry_step1_ready/REPRODUCE.md)
+
+## 2026-11-26 · Oracle geometry STEP 1 공통 평가 분할 수정
+
+`attempt_y4xx61p7`에서 C의 6뷰 카메라 순서와 exposure는 checkpoint에 일치했다. 평가 함수가 장면의 기존 58개 held-out 카메라와 이번 40개 target을 비교하면서 601회 최적화 전에 중단됐다. C용 loader가 기존 6/58 분할을 검증하고 공통 40장만 평가 카메라로 전달하도록 고쳤다. 기존 fork 검사를 사용하며 E의 24/40 분할도 검증했다. 세 객체의 CPU 검사 통과 후 사용자 GPU 재개 대기다. [재현](runs/co3dv2_toybus_oracle_geometry_step1_ready/REPRODUCE.md)
+
+## 2026-11-26 · Oracle geometry STEP 1 GPU 완료 및 CPU 검증
+
+RTX A5000에서 C 3조건과 E 2조건을 완료했다. 공통 40뷰에서 C−A +0.431 dB, C−B +0.018 dB(1/3 객체), C−D −0.315 dB였다. 최대 개선 객체를 빼면 C−B는 −0.157 dB였다. E−A는 +6.601 dB였다. 최종 렌더 720장, C 추가 진단 렌더 240장 및 실제 카메라 순서, 체크포인트와 계보를 CPU로 대조했다. 이번 설정에서 풍부한 SfM 후보가 같은 수의 Random보다 일관되게 유용하다는 근거를 얻지 못했다. [보고서](runs/co3dv2_toybus_oracle_geometry_step1_ready/REPORT.md) · [완료 감사](runs/co3dv2_toybus_oracle_geometry_step1_ready/postrun_audit.json)
+
+## 24뷰 SfM 후보 상한 제거 비교
+
+Oracle과 Random에 객체별 366/453/403점을 넣는 CPU 준비 및 기존 128점 배열 대조를 완료했다. 사용자 GPU에서 6조건 실행 대기다. [보고서](runs/co3dv2_toybus_oracle_geometry_full/REPORT.md)
+
+전체 후보 비교의 GPU 6조건과 출력 검증을 완료했다. Oracle은 최종 기하에서 세 객체 모두 우수했고 Random 대비 평균 +0.259 dB였다. 최대 개선 객체 제외 시 +0.032 dB였다. [결과](runs/co3dv2_toybus_oracle_geometry_full/REPORT.md)
+
+## E2 · 24뷰 SfM analytic Score 증류 CPU smoke
+
+기존 95/10 중첩 뷰를 확인했다. Train 104에서 deficit 497점, 증류/DSM 각 8회 학습 및 공통 ALD 3군의 CPU smoke를 완료했다. 전체 105객체 타깃 준비와 GPU 본 학습이 남았다. [보고서](runs/co3dv2_toybus_e2_oracle_score/REPORT.md)

@@ -1,0 +1,18 @@
+{
+  "status": "complete",
+  "checkpoint_count": 6,
+  "trajectory_rows": 252,
+  "score_rows": 288,
+  "direct_generation_rows": 24,
+  "trajectory_point_arrays": 234,
+  "checkpoint_hashes": [
+    "8fa2c604cc922b269f6d7db6c622de0d7b5c2f306a332e908b42c872441c8247",
+    "fc6c36a98f5b4fc0df9bd8dc31675681f9c31d22001524d0ab6fc91f08904d61",
+    "0fdb9d72cdccf3ad9a92a09402b3ce2b43d0b11cfd8233b205cef29c418e2937",
+    "6af0323e70f6e51246c233ff924a0f23ccb687205034eb054b536fe2b892703a",
+    "fd216d88c9a27a51660028f9f6a2230a39d1b7df33021cf504c025d8858a44e7",
+    "aa585917611a73bc3562fd8117ac6d05901c7d3f099888a77d9f9e33fda078bd"
+  ],
+  "cached_oracle_sha256": "6a2b136eff6199b9d2d151c0a53cd6f75841fb2a600e8f731d6b98f0acb4eeaa",
+  "test_validation_e3_accessed": false
+}

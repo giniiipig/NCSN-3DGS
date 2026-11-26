@@ -117,3 +117,22 @@ node_modules/
 !/runs/co3dv2_toybus_view_sweep/completion_audit.json
 !/runs/co3dv2_toybus_reconstruct24/config.json
 !/runs/co3dv2_toybus_reconstruct24/per_object.csv
+
+# E2 single-object fit: retain only compact protocol, reports, tables and figures.
+!/runs/co3dv2_toybus_e2_singlefit/
+!/runs/co3dv2_toybus_e2_singlefit/REPORT.md
+!/runs/co3dv2_toybus_e2_singlefit/SUMMARY.json
+!/runs/co3dv2_toybus_e2_singlefit/REPRODUCE.md
+!/runs/co3dv2_toybus_e2_singlefit/config.json
+!/runs/co3dv2_toybus_e2_singlefit/preflight.json
+!/runs/co3dv2_toybus_e2_singlefit/checkpoint_summary.csv
+!/runs/co3dv2_toybus_e2_singlefit/score_diagnostics.csv
+!/runs/co3dv2_toybus_e2_singlefit/ald_trajectories.csv
+!/runs/co3dv2_toybus_e2_singlefit/direct_generation.csv
+!/runs/co3dv2_toybus_e2_singlefit/evaluation_complete.json
+!/runs/co3dv2_toybus_e2_singlefit/training_complete.json
+!/runs/co3dv2_toybus_e2_singlefit/checkpoint_manifest.jsonl
+!/runs/co3dv2_toybus_e2_singlefit/figures/
+!/runs/co3dv2_toybus_e2_singlefit/figures/point_clouds.png
+!/runs/co3dv2_toybus_e2_singlefit/figures/generation_by_checkpoint.png
+!/runs/co3dv2_toybus_e2_singlefit/figures/score_by_sigma.png
