@@ -1,13 +1,156 @@
 # 작업 인계
 
-## 종료 상태
+## 2026-12-16 · 426 고정 가우시안 추가 직후 렌더 확인
 
-- Toybus Conditional NCSN E의 학습과 Validation Geometry Gate 평가를 완료했다. Gate는 미통과다. 잠금 Test는 이 단계에서 사용하지 않았다. [Gate 판정](runs/co3dv2_toybus_e2_oracle_score/final_e_geometry_gate/gate.json)
-- 별도로 승인한 6뷰 탐색 렌더링은 10개 Validation 객체, 3 seed, 4 실험군의 평가 120행까지 완료했다. 이 실행은 기존 Gate 판정을 변경하지 않는다. [완료 기록](runs/co3dv2_toybus_e2_oracle_score/exploratory_e_render/completion.json) · [결과 묶음](runs/co3dv2_toybus_e2_oracle_score/exploratory_e_render/rendering_analysis_bundle.zip)
-- 현재 추가로 실행할 학습이나 평가 작업은 없다. [전체 실험과 근거](RESEARCH_INDEX.md)
+- 기존 3DGS를 고정한 A/B/C 렌더를 동일 세 카메라에서 비교했다. 기존 입력 영역의 변화는 평균 0.00046 미만이었다. 뒷면에 어두운 점이 조금 나타났지만 연속된 뒷판과 NCSN의 뚜렷한 이점은 확인되지 않았다. [렌더 결과](docs/EXPERIMENT_LOG.md#426-고정-3dgs의-추가-직후-렌더)
 
-## 재개 시 우선순위
+## 2026-12-16 · 426 수동 입력 정렬 완료
 
-1. 연구 요약이나 논문 작성은 [연구 색인](RESEARCH_INDEX.md)의 본 연구부터 시작한다. Gate 평가와 탐색 렌더링을 각각 인용한다.
-2. 재현이 필요하면 해당 실행의 config, 체크포인트 및 로그를 우선 확인한다. 이전 계획과 실패 기록은 [이전 인계 기록](HANDOFF_HISTORY.md)에서 찾을 수 있다.
-3. 신규 실험이나 연구 방향 변경은 사용자 승인 후 진행한다. 잠금 Test와 기존 Gate 조건을 유지한다.
+- 동일한 6뷰 중 네 장의 바퀴·지붕 랜드마크를 이용해 426의 템플릿을 정렬했다. 연결 후보 51개 중 19개가 입력 SfM 점군 0.30 이내에 위치했다. 같은 정렬점의 A/B/C와 모든 NCSN seed를 저장하고 같은 600회 체크포인트를 CPU에서 확인했다. 원본 위치·색·불투명도를 고정하고 중립색 후보를 추가하는 GPU 렌더가 다음 단계다. [426 결과](docs/EXPERIMENT_LOG.md#2026-12-16--toybus-426-관측-랜드마크로-연결부-정렬)
+
+## 2026-12-16 · Toybus 뒷면 템플릿 1대 파일럿
+
+- 416의 A 템플릿은 128점이었으나 연결 후보 50개 중 입력 SfM 0.30 이내에 도달한 점은 0개였고, 입력만으로 의미상의 뒤쪽도 검증되지 않았다. 정식 3대 및 3DGS 렌더는 차단했다. 동일 템플릿의 B와 C 및 모든 seed의 중립 점군 캡처는 별도의 실패 진단으로 보관했다. [파일럿 결과](docs/EXPERIMENT_LOG.md#2026-12-16--toybus-템플릿-기반-뒷면-보완-파일럿)
+
+
+## 2026-12-16 · 카메라 조합 증강 E2 학습 완료
+
+- 두 군 모두 6,000회 완료했고 Validation 60행을 재채점했다. 고정 6뷰 대비 증강군의 부족 recall은 1.006%에서 0.669%, precision은 3.872%에서 2.573%로 감소했다. 이번 증강에서 파인튜닝을 뒷받침할 후보 성능 이득은 없었다. [검증 결과](docs/EXPERIMENT_LOG.md#6뷰-증강-학습-및-검증-완료)
+
+## 2026-12-16 · 카메라 조합 증강 E2 학습 준비
+
+- Train 객체의 입력 6뷰만 증강하는 새 학습 비교를 준비했다. 두 군 모두 처음부터 같은 6,000회 설정으로 학습한다. 전체 Train 95개에서 유효한 새 조합 171개를 확보했고 19개 슬롯은 원본으로 대체했다. CPU Adam 업데이트 및 Validation 비교를 점검했다. GPU 실행은 사용자 터미널에서 진행한다. [실험 설계](docs/EXPERIMENT_LOG.md#2026-12-16--ncsn-처음부터-재학습하는-입력-6뷰-증강-실험)
+
+## 2026-12-16 · 관측 근거가 약한 영역의 독립 E 후보 파일럿
+
+- MVS 96점을 공통으로 유지하고 남은 32점을 독립 E와 추가 복셀에 배정했다. 독립 E는 전체 및 깊이가 미확인인 부족 참조에서 복셀 예약보다 앞선 객체가 없었다. 렌더와 파인튜닝은 보류 상태다. [실험 결과](docs/EXPERIMENT_LOG.md#2026-12-16--mvs-유지와-독립-e-후보의-미확인-영역-배정)
+
+## 2026-12-16 · Toybus MVS 기준 렌더 파일럿 완료
+
+- MVS군은 복셀 256점 대비 전경 PSNR +0.361 dB(2/3), SSIM +0.04624(3/3)였다. 복셀 128점 대비 두 지표 모두 3/3 객체에서 개선됐다. 416에서 PSNR 차이가 가장 컸고 606은 같은 예산에서 거의 같았다. [렌더 비교 결과](docs/EXPERIMENT_LOG.md#2026-12-16--gpu-렌더-완료)
+
+## 2026-12-15 · Toybus MVS 기준 렌더 파일럿 준비
+
+- 렌더 개선 후속 실험의 첫 비교는 Toybus 416·121·606의 **복셀 128 / 복셀 256 / 복셀 128 + 빈 표면 우선 MVS 128**이다. 공통 체크포인트와 좌표의 CPU 검증을 마쳤다. GPU 렌더는 사용자 터미널 실행 대기이며, 기본 결과는 `/tmp/toybus-mvs-render/render_paired.csv`에 저장된다. 미관측 영역의 NCSN 보완은 후속 가설이다. [실험 설계](docs/EXPERIMENT_LOG.md#2026-12-15--toybus-mvs-추가점-렌더-파일럿-준비)
+
+## 2026-12-15 · Toybus 416 MVS 기하 비교 완료
+
+- 복셀 128점 0/78을 재현했다. 보관 입력 6장으로 만든 MVS 후보 중 깊이 일치와 최소 간격을 통과한 전체는 25/78, 상위 128점은 3/78을 커버했다. 복셀 모델의 입력 RGB·alpha 보관본을 찾지 못해 기하 기준으로 선별했다. 사용자 요청 범위에 따라 RGB·PSNR 평가는 보류했다. [실험 기록](docs/EXPERIMENT_LOG.md#2026-12-15--toybus-416-입력-6뷰-mvs-커버리지)
+- 동일한 3,325개 후보에서 기존 점이 드문 표면을 우선 배정하니, 추가 128점의 부족 참조 커버리지가 3/78에서 6/78로 높아졌다. [재선별 결과](docs/EXPERIMENT_LOG.md#깊이-합의가-있는-부족-표면-우선-배정)
+- 동일 규칙을 121·606에 적용했다. 추가 복셀 / MVS 깊이 순위 / MVS 빈 표면 우선의 커버리지는 121에서 12/1/8개(분모 1,488), 606에서 34/19/58개(분모 621)였다. [두 객체 비교](docs/EXPERIMENT_LOG.md#동일-규칙의-toybus-121606-비교)
+
+## 2026-12-13 · 선택 이동 렌더 파일럿 완료
+
+- 세 객체에서 128점 및 360개 평가 뷰를 확인했다. 입력 오차 기준 16점 이동은 무작위 16점보다 +0.057 dB였으나 복셀보다 −0.339 dB였고 세 객체 모두 PSNR이 하락했다. 고정한 확대 기준에 미달했다. [결과](docs/EXPERIMENT_LOG.md#2026-12-13--입력-렌더-오차-기준-선택-이동-파일럿-완료)
+
+## 2026-12-13 · 결과 및 보고서 정리
+
+- 공식 E2 직접 생성 Validation Geometry Gate는 미통과다. 잠금 Test는 사용하지 않았다. 현재는 저장된 결과를 보고서에 정리하는 단계이며 추가 GPU 작업은 예약되지 않았다. [판정](runs/co3dv2_toybus_e2_oracle_score/final_e_geometry_gate/gate.json)
+- [프로젝트 진행 요약](docs/PROJECT_PROGRESS.md)에 공식 직접 생성과 후속 복셀 보정, 렌더 기준선, coverage, 이동량, 범주 추가 결과를 정리했다. [실험 로그](docs/EXPERIMENT_LOG.md), [연구 색인](RESEARCH_INDEX.md), [이전 인계 기록](HANDOFF_HISTORY.md)은 상세 기록의 출처다.
+- 최신 렌더 비교는 Toybus 10개, 6뷰, 128점, 평가 객체당 40뷰다. E2+coverage는 E2 단독 대비 +0.191 dB, 복셀 대비 +0.019 dB(4/10 개선)였다. 절반 이동은 전체 이동 대비 −0.228 dB, 복셀 대비 −0.209 dB였다.
+- Toytruck 첫 이미지 ZIP에서 적격 Train 시퀀스 93개를 확인했다. 표본 10개 중 8개를 전처리해 버스 95개에 추가했다. 표준 DSM+coverage 학습과 렌더를 완료했고 혼합군은 버스 단독 대비 −0.153 dB였다. [설계](docs/TOYTRUCK_TRANSFER_EXPERIMENT.md) · [복구 및 결과](docs/EXPERIMENT_LOG.md#렌더-복구-및-최종-결과)
+- 디스크 할당량으로 중단된 범주 비교 렌더는 임시 디스크에서 완료했고 결과표를 프로젝트에 보관했다. 이동량 비교도 임시 디스크에서 전체 완료했고, 전체 결과표와 보관 가능한 스틸을 프로젝트에 복사했다.
+
+## 앞선 완료 및 제한
+
+- Stage 2 중간 체크포인트 진단은 GPU 후보 1,575개와 고유 score 평가 37,800행을 확인했다. Train loss 감소가 작은 노이즈 Validation 오차와 직접 생성 개선으로 이어지지 않았다. 3,600 스텝은 다섯 체크포인트 중 필터 전 부족 recall 최고였으며 탐색 결과다. 별도 6뷰 렌더의 120행 및 [결과 묶음](runs/co3dv2_toybus_e2_oracle_score/exploratory_e_render/rendering_analysis_bundle.zip)을 보존했다.
+- 화면 밖 후보 배정과 제한 이동에서 화면 밖 부족 recall의 실질적인 개선은 확인되지 않았다. 제한 없는 E 이동은 많은 화면 밖 후보를 입력 영상 안으로 옮겼다. 24→48뷰 참조 감사에서도 확인된 추가 미관측점은 화면 밖이었으며, 가려진 면의 표본은 부족했다.
+- 속성 선행 학습과 이웃 간격 기반 초기 크기 실험은 평균 렌더 PSNR을 개선하지 못했다. 올바른 6뷰 조건은 다른 객체 조건보다 참조점 거리를 줄였지만 부족 recall의 이득은 일관되지 않았다.
+- 동일 복셀 시작점의 E 보정은 필터 후 공통 점 수의 기하 지표를 개선했으나 128점 유지가 1/30이었다. 노란 버스에서 탈락 복셀 위치 복원은 점 수가 달라져 탐색 결과로 보존한다. 관련 실험 ID와 표는 [프로젝트 진행 요약](docs/PROJECT_PROGRESS.md)과 [실험 로그](docs/EXPERIMENT_LOG.md)에 있다.
+
+## 다음 작업
+
+1. 공식 직접 생성과 후속 복셀 보정의 비교 질문을 구분해 보고서를 작성한다. 최종 렌더 표와 같은 시점의 성공·하락 사례를 함께 넣는다.
+2. [시연 영상](artifacts/submission-video/NCSN_3DGS_Submission.mp4)과 [스틸](artifacts/submission-video/NCSN_3DGS_Comparison.png)은 보관돼 있다. YouTube 링크가 남아 있다.
+3. 후보를 선택해 이동하는 진단과 사전학습 이미지 보정은 미실행이다. 새 GPU 실험은 합의된 범위에서만 사용자 GPU 터미널로 진행한다.
+
+## 2026-12-13 · 선택 이동 소규모 렌더 파일럿 준비
+
+- 고정 Toybus 3개에서 복셀 유지, 무작위 16점 이동, 입력 렌더 오차 기준 16점 이동을 비교하도록 준비했다. 적격 이동 수와 보관 입력을 확인했고 GPU 실행은 미완료다. [비교 설계](docs/VOXEL_COVERAGE_EXPERIMENT.md#입력-렌더-오차를-이용한-선택-이동-파일럿)
+
+## 2026-12-13 · NCSN 렌더 개선 사례 분석
+
+- 기존 PNG만 재채점했다. 가장 큰 개선 버스의 밝은 지붕 영역에서 오차가 줄었으며, 3D 부족 recall은 동일했다. [사례 보고서와 픽셀 오차 지도](docs/NCSN_POSITIVE_CASE_ANALYSIS.md)
+
+
+## 2026-12-13 · 개선 사례 alpha 비교 준비
+
+- 보관된 복셀 및 E2+coverage 최종 체크포인트에서 같은 평가 뷰 RGB·누적 alpha를 재렌더하는 실행기를 준비하고 입력을 확인했다. GPU 진단은 미실행이다. [설계](docs/NCSN_POSITIVE_CASE_ANALYSIS.md#픽셀-불투명도-진단-준비)
+
+## 2026-12-13 · 개선 사례 alpha 진단 완료
+
+- 80뷰와 160개 영역을 확인했다. 개선 객체의 밝은 영역에서 alpha 0.227→0.669, 밝기 0.089→0.465였다. [진단 결과](docs/NCSN_POSITIVE_CASE_ANALYSIS.md#픽셀-불투명도-진단-결과)
+
+
+## 입력 전경 투영 coverage 학습 준비
+
+- 기존 E2+3D coverage의 학습 설정에 입력 전경을 덮고 배경은 피하는 투영 손실을 추가했다. [실험 설계](docs/VOXEL_COVERAGE_EXPERIMENT.md#입력-전경-투영-coverage-학습-비교). GPU 학습 및 후속 렌더는 미실행이다.
+
+## 2026-12-16 · 426 배치와 보정 대조
+
+- 426 뒷판 재배치와 새 시작점에서 기존 MLP/NCSN의 전이 진단을 완료했다. 연결부 51점과 예산 128점을 공유한다. 참조 거리 기준으로 재배치 자체가 가장 낮았고 NCSN의 precision·recall은 seed에 따라 달랐다. 동일 속성의 GPU 렌더가 남아 있다. [실험 기록](docs/EXPERIMENT_LOG.md#2026-12-16--426-뒷판-재배치와-기존-ncsn-보정)
+
+- 426 뒷판 GPU 비교를 완료했다. 재배치만 한 군이 평균 전경 alpha에서 MLP와 세 NCSN seed를 앞섰다. [GPU 결과](docs/EXPERIMENT_LOG.md#426-재배치-gpu-렌더-완료)
+
+- Toybus 426 화면 커버리지 CPU 80회 파일럿 완료. 결과 경로는 `/tmp/toybus-426-coverage-pilot-rear`이며 GPU `--layout-audit`만 남았다.
+
+## 2026-12-16 · 426 화면 커버리지 렌더 재개 점검
+
+- CPU에서 공통 600회 체크포인트 로드, 고정 입력 6뷰, 평가 전경 마스크 40장과 미세 조정 전 좌표를 확인했다. 현재 세션에서는 CUDA를 사용할 수 없다.
+- 기존 GPU 터미널에서 `/tmp/toybus-426-coverage-pilot-render`, `/tmp/toybus-426-coverage-pilot-rear`, `/tmp/co3d_toybus_rear_coverage_train.py` 순서로 보존 여부를 확인한다. 현재 세션과 공유 홈에는 세 파일럿 경로가 확인되지 않았다. 기존 렌더가 있으면 결과를 먼저 검증하고, 파일럿 좌표만 있으면 해당 좌표로 `--layout-audit`를 실행한다.
+
+## 2026-12-16 · 426 화면 커버리지 파일럿 CPU 재구성 완료
+
+- 원본 임시 산출물의 소실을 확인했다. CO3D 원본에서 Train 8대의 후면·사선 마스크 16장을 준비하고 기존 가중치에서 80회 미세 조정했다. 426 입력 6뷰, 128점, 연결부 51점 고정 및 세 NCSN seed를 검증했다. [실행 기록](runs/co3dv2_toybus_rear_coverage_426_reconstructed/config.json) · [비교표](runs/co3dv2_toybus_rear_coverage_426_reconstructed/comparison.csv)
+- 사용자 GPU 터미널에서 [고정 3DGS 렌더](README.md#toybus-426-화면-커버리지-파일럿-재구성)를 실행한 뒤 뒷면·사선·연결부 alpha, 배경 유출 및 입력 RGB 변화를 확인한다. 후보에 노이즈만 주는 비교는 후속 실험으로 보류한다.
+
+## 2026-12-16 · 실험 목록 정리와 426 GPU 저장 경로 수정
+
+- [현재 흐름과 실험별 근거](docs/EXPERIMENT_REVIEW.md)에 보고서에 남길 결론과 보조 기록을 정리했다. [삭제 기록](docs/EXPERIMENT_CLEANUP.csv)은 동일 사본, 무결성이 깨진 자동 저장 사본, 실패한 426 GPU 출력의 경로를 보관한다.
+- 426 GPU는 카메라 46개를 읽은 뒤 공유 홈의 할당량 초과로 중단했다. CPU 산출물은 검증했고, GPU는 [README의 임시 디렉터리 명령](README.md#toybus-426-화면-커버리지-파일럿-재구성)으로 재시도한다. 완료 CSV는 대기 중이다.
+
+## 2026-12-16 · 426 화면 커버리지 렌더 검증 완료
+
+- 사용자 GPU 결과 CSV 두 개와 PNG 22장을 확인하고 프로젝트에 보관했다. NCSN 세 seed 모두 고정 재배치의 뒷면·사선 평균 alpha보다 낮았고, 연결부 변화는 seed에 따라 달랐다. 고정 RGB·크기·opacity에서 426 파일럿의 판정을 마쳤다. [결과](docs/EXPERIMENT_LOG.md#426-화면-커버리지-재구성-gpu-렌더-완료)
+
+## 2026-12-16 · 426 차체색 비교 준비
+
+- 입력 6뷰에서 노란색 RGB (215, 154, 8)을 추출했다. 같은 A_layout의 회색·차체색 비교와 alpha 일치 검사를 CPU에서 점검했다. 사용자의 [GPU 렌더](README.md#toybus-426-차체색-비교) 후 비교 패널과 color_audit.csv를 확인한다.
+
+## 2026-12-16 · 426 차체색 GPU 비교 완료
+
+- 회색·입력 노란색 조건의 alpha 일치와 이전 PNG 재현을 확인했다. [비교 패널](runs/co3dv2_toybus_rear_coverage_426_reconstructed/color_render/426_59617_115270_camera_panel.png)과 [수치](runs/co3dv2_toybus_rear_coverage_426_reconstructed/color_render/color_audit.csv)를 보관했다.
+
+## 2026-12-16 · 426 옆면 보완 후보 준비 완료
+
+- 노란 뒷판 128점을 보존하고 입력 6뷰에서 최소 3뷰 깊이 합의를 얻은 옆면 후보 34,301개를 저장했다. [GPU 실행](README.md#toybus-426-노란-뒷판-유지와-옆면-보완)에서 뒷판 포함 기준 렌더의 저alpha 입력 위치를 사용해 최대 128점을 선별한다. 실제 추가점 수와 입력·평가 뷰 결과는 GPU 이후 확인한다.
+
+## 2026-12-16 · 426 옆면 보완 GPU 결과 검증 완료
+
+- 노란 뒷판 128점 보존과 옆면 128점 추가를 검증했다. 기존 색상 비교에서 공통으로 사용한 세 카메라의 기준 이미지는 정확히 재현됐다. [평가 패널](runs/co3dv2_toybus_side_completion_426/render/heldout_views.png)과 [입력 패널](runs/co3dv2_toybus_side_completion_426/render/input_views.png)을 보관했다. 연결부의 빈 전경이 일부 채워졌고 반대 옆면은 변화가 작았다.
+
+## 2026-12-16 · 426 반대편 옆판 대칭 비교 준비
+
+- 가시 옆판의 위치와 색을 좌우 반사해 반대편 후보 128점을 준비했다. 첫 실행의 노란 뒷판·옆면 합계 256점을 보존한다. CPU에서 실루엣 투영과 간격, 모의 렌더 출력을 확인했다. [GPU 비교](README.md#toybus-426-반대편-옆판-대칭-보완) 완료 후 반대편 alpha와 RGB 오차 및 입력 보존을 확인한다.
+
+## 2026-12-16 · 426 대칭 보완 결과와 연구 목표 갱신
+
+- 대칭 보완 GPU 결과를 보관했다. 반대편 저alpha 전경 평균 alpha는 0.1711→0.3814, RGB 평균 절대 오차는 0.2826→0.2400이었다. 비교군의 이전 렌더 4장이 픽셀 단위로 재현됐다. [기준선 패널](runs/co3dv2_toybus_opposite_completion_426/render/heldout_views.png)
+- 현재 목표는 [그럴듯한 버스 초안 생성 후 NCSN 보정](RESEARCH_FLOW.md)이다. 426의 완성 초안을 고정했다. 다음 파일럿은 같은 초안 유지, 반대편 후보만 제한적으로 이동하는 NCSN, 이동량 일치 무작위 비교다. 새 NCSN 보정 실행은 대기 중이다.
+
+## 2026-12-16 · 426 반대편 커버리지 요인 대조 준비
+
+- 대칭 초안의 배치 범위, 점 수, 크기, 불투명도를 각각 바꾼 비교를 준비했다. CPU에서 후보와 단일 변경 조건을 검증했다. 실제 [GPU 결과](README.md#toybus-426-반대편-커버리지-요인-비교)에서 반대편 커버리지, RGB 오차, 배경 유출과 기존 입력 변화를 함께 확인한다.
+
+## 2026-12-16 · 426 커버리지 요인 GPU 결과 검증 완료
+
+- 기본 초안의 평가 PNG를 이전 결과와 대조하고 여섯 군의 수치를 보관했다. 426 반대편에서 크기 증가는 커버리지와 RGB 오차를 가장 많이 개선했지만 배경 유출도 가장 컸다. 점 수와 불투명도 증가의 관측 효과는 비슷했고, 이번 범위 확대의 평균 alpha 변화는 작았다. [패널](runs/co3dv2_toybus_opposite_ablation_426/render/heldout_views.png) · [실험 기록](docs/EXPERIMENT_LOG.md#426-반대편-커버리지-요인-gpu-결과)
+
+## 2026-12-16 · 기존 반대편 대칭 보완의 Validation 확대
+
+- 같은 입력 6뷰에서 426 외의 사례에 좌우 반사를 적용했다. GPU 비교 준비는 385_45436_90873 128점과 385_45791_91517 35점이다. 미진입 7대와 수동 정렬 426을 전체 검토표에 유지했다.
+- [GPU 실행](README.md#toybus-validation-반대편-대칭-보완)에서 두 대상의 보완 전후 렌더와 10대 요약표를 확인한다. 공유 홈 할당량으로 CPU 후보는 `/tmp/toybus-opposite-validation.tvorFU/prepared`에 보관했다.
+
+## 2026-12-16 · Validation 대칭 보완 GPU 결과 확인
+
+- 자동 준비한 두 대의 GPU 결과를 검증했다. 128점 차량에서는 반대편 alpha가 늘었지만 RGB 오차가 악화됐고, 35점 차량에서는 평가 실루엣 밖만 바뀌었다. 원본 GPU 폴더는 `/tmp/toybus-opposite-render.1lNLtF/render`다. 공유 홈 할당량으로 [요약](runs/co3dv2_toybus_opposite_validation/render/summary.csv)과 첫 사례 패널을 우선 보관했다.

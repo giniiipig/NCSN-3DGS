@@ -2,14 +2,15 @@
 
 ## 작업 시작
 
-1. [AGENTS.md](AGENTS.md), [HANDOFF.md](HANDOFF.md), [연구 명세서](NCSN_3DGS_RESEARCH_SPEC.md)를 순서대로 읽는다.
+1. [AGENTS.md](AGENTS.md), [RESEARCH_FLOW.md](RESEARCH_FLOW.md), [HANDOFF.md](HANDOFF.md), [연구 명세서](NCSN_3DGS_RESEARCH_SPEC.md)를 순서대로 읽는다.
 2. [README.md](README.md)와 관련 [연구 기록](docs/RESEARCH_LOG.md), [실험 기록](docs/EXPERIMENT_LOG.md), [이슈 기록](docs/ISSUES.md)을 확인한다.
 3. 관련 파일과 실행 환경의 실제 상태를 대조한다. 인계 기록으로 이어받을 수 있는 작업은 반복하지 않는다. 장치나 Python 환경이 달라지면 실행 전 관련 점검을 다시 수행한다.
 
 ## 연구 목적과 기준
 
-- 정적 장면의 sparse-view 입력에서 3DGS 가우시안 중심의 초기 위치를 탐색한다. 원본 3DGS(B0/B1), 이미지 및 카메라 조건부 Isotropic NCSN(E1), 카메라 ray 기반 Anisotropic NCSN(E2)을 비교한다.
-- 연구 명세서를 방법론의 기준으로 삼는다. 연구 질문, 중심 좌표 학습 범위, 조건부 covariance/DSM, 비교군, 데이터 분리, 주요 평가 기준을 사용자 승인 없이 변경하지 않는다. 변경이 필요하면 원인과 대안의 장단점, 비교에 미치는 영향을 제시하고 승인된 변경을 연구 기록에 남긴다.
+- 현재 Toybus 목표와 비교 순서는 [연구 흐름](RESEARCH_FLOW.md)을 따른다. 과거 독립 생성과 장면 확장 결과는 연구 색인에서 추적한다.
+- 초기 연구는 정적 장면의 sparse-view 입력에서 3DGS 가우시안 중심의 초기 위치를 탐색한다. 원본 3DGS(B0/B1), 이미지 및 카메라 조건부 Isotropic NCSN(E1), 카메라 ray 기반 Anisotropic NCSN(E2)을 비교한다.
+- 현재 Toybus 작업은 연구 흐름을, 이전 실험 재현은 당시 연구 명세를 방법 기준으로 삼는다. 연구 질문, 중심 좌표 학습 범위, 조건부 covariance/DSM, 비교군, 데이터 분리, 주요 평가 기준을 사용자 승인 없이 변경하지 않는다. 변경이 필요하면 원인과 대안의 장단점, 비교에 미치는 영향을 제시하고 승인된 변경을 연구 기록에 남긴다.
 - 기존 코드를 확인하고 필요한 부분만 수정한다. 원본 3DGS의 기준선 실행 경로를 유지한다.
 - E1/E2는 같은 장면, 입력 뷰, 데이터 분할, 초기 후보와 점 수, 모델 용량, noise schedule, noise energy, sampling step 수, 후속 3DGS 최적화 및 평가 조건을 사용한다. 재현에 필요한 seed와 예외를 기록한다. 추론 조건은 입력에서 얻을 수 있는 정보만 사용한다.
 - Git 초기화, 커밋, 브랜치 관리 등 별도의 형상관리 작업을 수행하지 않는다.
@@ -21,58 +22,7 @@
 - 구현 및 실행 방법이 바뀌면 README를 고친다. 연구 진행과 방법 변경은 연구 기록에 날짜별로 추가하고, 실행한 실험은 ID와 결과 경로를 붙여 실험 기록에 추가한다. 발견한 문제와 확인된 해결 여부는 이슈 기록에 남긴다.
 - 주요 작업이 끝나거나 세션을 마칠 때 HANDOFF에 마지막 검증 상태, 막힌 항목, 다음 작업을 갱신한다. 이전 기록과 실패는 보존하고 정정은 후속 항목으로 남긴다. 보고서에서 인용할 지표와 방법은 실험 ID로 추적할 수 있게 한다.
 
-
-현재 연구 방향을 확정하고 이후 불필요한 실험 및 연구 방향 변경을 방지하고자 한다.
-
-기존 연구 문서와 실험 결과를 참고하여 RESEARCH_FLOW.md를 생성하고 AGENTS.md 및 HANDOFF.md를 갱신해.
-
-# 확정 연구 목적
-
-희소 관측 정보를 조건으로 사용하는 Conditional NCSN이 기존 SfM의 공간적 지원이 부족한 영역에 유용한 신규 Gaussian 중심을 생성할 수 있는지 검증한다.
-
-현재 Toybus E2 모델을 본 연구로 확정한다.
-
-# 확정 연구 Flow
-
-## Stage 1. 객체 범주 Prior의 유용성 및 한계
-- 기존 Random vs Voxel 실험 활용
-- Category Voxel, Template Prior, Oracle Voxel 비교
-- 객체별 조건부 분포 추정이 필요한 이유 검증
-
-## Stage 2. NCSN 분포 학습 능력 검증
-- 기존 체크포인트 활용
-- Train/Validation DSM 및 직접 생성 성능 비교
-- Noise level별 복원 능력 분석
-- 중간 체크포인트 비교
-- 필터링 전후 생성 성능 분석
-- 학습 문제, 일반화 문제, 샘플링 문제 구분
-
-## Stage 3. 제안 방법의 유효성 검증
-- 기존 Random, Voxel, Unconditional, Conditional 비교 활용
-- 동일 학습 타깃을 사용하는 Deficit Voxel 비교군 추가
-- 제안 범위 및 후보 예산 차이 통제
-- 올바른 관측 조건과 다른 객체의 관측 조건 비교
-- 객체별 조건 정보의 실질적인 기여 검증
-
-## Stage 4. 실패 원인 분석
-- 기존 ALD 및 정규화 실험 결과 활용
-- Stage 2에서 원인 분리가 어려울 경우에만 Oracle KDE Score 진단
-- 확인된 실패 원인에 대해서만 개선 방법 검토
-
-## Stage 5. 3DGS 적용
-- 기존 Oracle 삽입 실험 활용
-- 기존 E3 Geometry Gate 충족 시에만 실제 E3 진행
-- 잠금 Test 및 기존 판정 기준 유지
-
-# 실제 추가 실험 실행 우선순위
-
-1. Train/Validation 분포 적합 진단
-2. 동일 타깃 Deficit Voxel 비교
-3. 올바른 조건과 잘못된 조건 비교
-4. Category/Template/Oracle Voxel 비교
-5. 필요할 경우에만 Oracle KDE Score 진단
-
-# 연구 수행 원칙
+## 연구 수행 원칙
 
 모든 실험은 다음 여섯 항목을 명시해야 한다.
 
@@ -90,36 +40,4 @@
 - 결과가 부정적이더라도 이를 보존하고 원인을 확인하지 못했다면 한계로 명시한다.
 - 불필요한 문서 반복과 토큰 사용을 최소화한다.
 
-# 보고서 구성
-
-본 연구:
-- Toybus 범주 Prior
-- Conditional NCSN 직접 생성
-- 동일 조건의 기준선 비교
-- 실패 원인 분석
-
-보조 연구:
-- Oracle Gaussian 삽입
-- 기존 ALD 및 정규화 분석
-
-부록 또는 본문 제외:
-- Bonsai/Kitchen 기존점 보정
-- 초기 Densification
-- 기존 Voxel 후보 보정 모델
-- 현재 E2와 직접 관련 없는 실험
-
-기존 실험 기록은 삭제하지 않는다.
-
-# 문서 관리
-
-RESEARCH_FLOW.md를 공식 연구 기준 문서로 지정한다.
-
-AGENTS.md에 연구 작업 시작 전 RESEARCH_FLOW.md와 HANDOFF.md를 반드시 확인하도록 규칙을 추가한다. 기존 환경 및 실행 규칙은 유지한다.
-
-HANDOFF.md에는 현재 Stage, 완료된 실험, 미해결 질문, 다음 실험만 명확하게 기록한다.
-
-RESEARCH_FLOW.md는 사용자 승인 없이 변경하지 않는다.
-
-이번 작업에서는 문서만 작성하고 갱신한다. 추가 실험, GPU 학습, 코드 변경은 진행하지 않는다.
-
-완료 후 ChatGPT 프로젝트에도 동일한 지침을 적용할 수 있도록 RESEARCH_FLOW.md의 전체 내용을 복사 가능한 Markdown으로 제공해.
+- 연구 흐름은 사용자 승인 후 갱신한다. 기존 실험 기록과 판정은 보존한다.

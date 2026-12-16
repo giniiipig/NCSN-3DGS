@@ -1,5 +1,17 @@
 # 이슈 기록
 
+## 2026-12-16 · MVS 렌더 보관 및 문서 복구
+
+렌더 검증 뒤 최종 체크포인트를 저장소로 복사하는 과정에서 저장 공간 할당량에 걸렸다. 복사 시도 중 생성된 사본만 제거했다. 결과표와 비교 이미지는 프로젝트에 보관했고 9개 체크포인트 원본은 임시 실행 폴더에 남아 있다. 할당량 소진으로 비워진 실험 로그와 인계 문서는 Git 기준본, 이전 세션에서 읽은 본문 및 편집 기록을 바탕으로 복구했다. 복구 전 로컬 문서와 바이트 단위 대조는 할 수 없었다. [런 검증 기록](../runs/co3dv2_toybus_mvs_render/verification.json)
+
+## 2026-12-13 · 체크포인트 감사 noisy-target score의 noise level 누락
+
+상태: **RESOLVED**.
+
+최초 GPU 실행은 1,575개 후보 생성, 후보 동결 및 기하/궤적 평가까지 완료했다. score 평가에서 noisy-target loop가 noise-level 반복문 밖에 있어 `σ=0.02` 한 수준만 저장됐다(실제 23,625 score 행·130 요약행; 기대 37,800·240). 실행 상태 `complete`만으로 score 진단 완전성을 확인하지 못한 검증 누락이다. 후보 생성·기하 산출물은 정상 hash와 예상 행 수를 보였다.
+
+**대응:** loop를 수정하고 `--score-frozen`으로 기존 proposal을 재사용해 12-level score 평가를 완료했다. 후속 audit에서 noisy-target query가 서로 다른 generation seed마다 동일하게 3회 저장됐음을 찾아 exact key 및 metric 일치 18,900개 그룹을 검증했다. 원본 행은 별도 보존하고, 복제 행 37,800개만 제거했다. score summary를 다시 계산했으며 기존 평균과 최대 절대차는 1.5×10⁻⁸이다. 최종 고유 score table 37,800행, summary 240행, 각 noise level 3,150행이 확인됐다. 학습이나 proposal 샘플링은 반복하지 않았다. [전체 검증과 결과](EXPERIMENT_LOG.md#gpu-실행-및-score-감사-완료)
+
 상태는 OPEN, IN_PROGRESS, RESOLVED, DEFERRED를 사용한다. 원인 가설과 확인된 원인을 구분하고, 해결 후에도 재현 방법과 시도 기록을 보존한다.
 
 ## ISS-001 · 현재 셸의 NVIDIA 드라이버 통신 실패
@@ -222,3 +234,27 @@ SIFT의 opt-in 관측 픽셀 저장 초기 실행에서 투영 변수와 저장 
 C의 6뷰 원본 장면은 held-out 58장을 등록하지만 공통 평가 target은 40장이었다. 즉시 평가에서 집합 일치 검사가 실패했다. GPU 단계에 쓰이는 C 전용 COLMAP reader에서 원본 분할을 검사한 뒤 평가 카메라 목록을 40장으로 제한했다. 세 객체에서 CPU 검증을 통과했다. GPU 3DGS 계산 확인은 사용자 재개 대기다. [복구 기록](../runs/co3dv2_toybus_oracle_geometry_step1_ready/REPRODUCE.md)
 
 Oracle geometry STEP 1의 6/40 평가 분할 수정 후 사용자 GPU 실행 5조건을 완료했다. 세 객체의 저장 렌더 및 평가 카메라를 CPU에서 대조해 분할 오류 해결을 확인했다. [완료 감사](../runs/co3dv2_toybus_oracle_geometry_step1_ready/postrun_audit.json)
+
+## 2026-12-12 · 최종 E의 참조 근처 시작 이후 기하 저하
+
+Validation 30쌍에서 참조 근처 분기의 평균 최근접 거리 0.351 → 0.399, 부족 recall 1.469% → 1.200%를 확인했다. 9/10객체에서 평균 거리가 늘었다. 최종 E와 기존 ALD의 결합에서 확인된 현상이며 score와 확률 항의 영향은 미분리 상태다. [짝별 결과](../runs/co3dv2_toybus_e2_oracle_score/paired_start_diagnostic/paired.csv) · [진단 기록](EXPERIMENT_LOG.md#gpu-실행-완료-및-검증)
+
+후속 대조에서 σ≈0.449, 첫 16회로 범위를 고정했다. 같은 시작점과 최종 E에서 확률 항을 제거하면 30/30쌍의 평균 거리가 stochastic보다 짧았고 부족 recall은 평균 +0.684%p였다. 이 국소 조건에서는 확률 항의 영향을 확인했다. 전체 경로의 효과는 미검증이다. [대응 비교](../runs/co3dv2_toybus_e2_oracle_score/paired_drift_diagnostic/paired.csv)
+
+확률 항 없이 같은 σ에서 반복을 늘린 경우에도 지표의 차이가 남았다. 24회 부족 recall 2.668%에서 48회 1.912%, 64회 1.194%로 하락했다. 48회의 p90 거리는 가장 낮았으므로 거리 감소만으로 부족 영역 보완이 향상됐다고 판단할 수 없다. [회차별 결과](../runs/co3dv2_toybus_e2_oracle_score/drift_steps_diagnostic/summary_by_step.csv)
+
+## 2026-12-12 · 24뷰/48뷰 참조 감사의 미관측 평가 표본 부족
+
+48뷰의 신규점 중 71개가 입력 6뷰 모두에서 보이지 않는 것으로 분류됐다. per-view 재투영을 확인한 결과 모두 화면 밖이었고, 픽셀 깊이로 가려짐이 확인된 경우는 없었다. 고정 PLY 표본의 미관측 영역도 3점으로 적었다. 참조 뷰 확대의 이득은 가시 부족 영역에서만 확인됐으며, 가려진 표면에 대한 제한은 미해결이다. [가시성별 결과](../runs/co3dv2_toybus_e2_oracle_score/reference_view_audit_24_48/visibility.csv)
+
+## 2026-12-12 · 국소 24회 score 이동의 전체 생성 부족 recall 한계
+
+독립 노이즈에서 시작한 최종 E의 σ≈0.449에 확률 항 없는 24회를 적용했다. 같은 128점 예산에서 평균 최근접 거리는 기존 E 대비 1.049 → 0.927이었지만 부족 recall은 0.863% → 0.886%였다. Deficit Voxel의 부족 recall 1.120%와 생성 precision 4.531% 모두에 미달했다. 참조점을 시작점으로 사용한 국소 결과와 전체 생성 결과를 구분한다. [짝별 결과](../runs/co3dv2_toybus_e2_oracle_score/six_view_drift_comparison/paired_comparison.csv)
+
+## 2026-12-12 · Voxel 보정 뒤 후보 예산 미충족
+
+같은 Deficit Voxel 128점에 최종 E의 이동을 적용한 결과, 재필터 통과점은 평균 116.7개이고 128점 유지가 1/30조건이었다. 탈락 원인은 기하 충돌 273점, 새 후보끼리 근접 42점, 기존 SfM 근접 25점이었다. 공통 점 수 비교에서 E의 기하 이득을 확인했으나 128점 예산 유지는 미해결이다. [동결 후보와 필터 감사](../runs/co3dv2_toybus_e2_oracle_score/voxel_e_refinement_comparison/frozen_proposals.json)
+
+## 2026-12-12 · Voxel/E 렌더 비교의 삽입 수 검증 조건 오류
+
+첫 GPU 시도는 seed 0의 Voxel 128점과 필터된 E 123점 렌더를 완료했다. 결과 검사기가 두 arm 모두 128점 삽입을 기대해 중단했으나, 실제 append count는 각각 128·123이고 held-out 40개 뷰 목록은 일치했다. 검사를 실제 후보 수에 맞추도록 수정했다. 입력·렌더 알고리즘은 변경하지 않았으며, 기존 seed 0 완료 산출물을 보존해 재개하도록 runner 변경 사유를 별도 JSON에 기록한다. [부분 실행 산출물](../runs/co3dv2_toybus_e2_oracle_score/voxel_vs_ncsn_render/) · [수정 runner](../experiments/sfm_ncsn/co3d_e2_render_voxel_vs_ncsn.py)

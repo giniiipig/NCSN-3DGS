@@ -78,7 +78,7 @@ def restrict_path(coords, pool, tree, sigma):
     return torch.from_numpy(clipped), before, after, far
 
 
-def train(out, arm, dataset, trajectories, radius, seeds):
+def train(out, arm, dataset, trajectories, radius, seeds, *, coverage_loss=None, image_loss=None):
     torch.manual_seed(base.PROTOCOL["seed"])
     rng = torch.Generator().manual_seed(base.PROTOCOL["data_noise_seed"])
     mix = torch.Generator().manual_seed(base.PROTOCOL["data_noise_seed"])
@@ -98,6 +98,11 @@ def train(out, arm, dataset, trajectories, radius, seeds):
                             "oracle_target_norm_before_mean", "oracle_target_norm_after_mean"))
         writer = csv.writer(stream)
         writer.writerow(("split", "arm", "step", "loss", "mixed_sets", "noisy_sets"))
+        components = None
+        if coverage_loss is not None or image_loss is not None:
+            components = csv.writer(stack.enter_context((directory / "coverage_loss.csv").open("w", buffering=1)))
+            header = ("step", "dsm", "weighted_coverage", "total")
+            components.writerow(header if image_loss is None else (*header, "weighted_image_coverage"))
         for step in range(1,base.STEPS+1):
             batch = [dataset[i] for i in torch.randint(len(dataset),(base.BATCH,),generator=rng).tolist()]
             pools = [p for _,_,p in batch]
@@ -159,6 +164,13 @@ def train(out, arm, dataset, trajectories, radius, seeds):
                 reference = -width*base.oracle_score(y[0],width,torch.as_tensor(pools[0],device=DEVICE))
                 torch.testing.assert_close(target[0],reference)
             loss = (pred-target).square().sum(-1).mean()
+            dsm = loss
+            auxiliary = coverage_loss(y, pred, levels, pools) if coverage_loss is not None else loss.new_zeros(())
+            image = image_loss(y, pred, levels, condition, [row[0] for row in batch]) if image_loss is not None else None
+            if coverage_loss is not None:
+                loss = loss + auxiliary
+            if image is not None:
+                loss = loss + image
             if not torch.isfinite(loss):
                 raise ValueError(f"{arm} step {step}: nonfinite loss")
             loss.backward()
@@ -169,6 +181,9 @@ def train(out, arm, dataset, trajectories, radius, seeds):
             optimizer.step()
             value = float(loss.detach())
             writer.writerow(("train",arm,step,value,len(selected),base.BATCH-len(selected)))
+            if components is not None:
+                row = (step, float(dsm.detach()), float(auxiliary.detach()), value)
+                components.writerow(row if image is None else (*row, float(image.detach())))
             if step <= 10 or step % 100 == 0:
                 print(f"{arm} {step}/{base.STEPS} loss={value:.6f}",flush=True)
             if step % base.INTERVAL == 0 or step == base.STEPS:
