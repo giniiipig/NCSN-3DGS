@@ -1,7 +1,0 @@
-{
-  "gpu_conditions": 96,
-  "checkpoints": 12,
-  "heldout_views": 58,
-  "rescored_samples": 36,
-  "matches": true
-}
