@@ -1,5 +1,7 @@
 # 메타버스컴퓨팅 제출용 코드
 
+[시연 영상 보기 (YouTube)](https://youtu.be/vvsX__ZapJM)
+
 같은 6개 입력에서 NCSN이 관측되지 않은 버스 후면의 외관이나 3D 형상 후보를 만드는 실험이다. 이 브랜치의 `rear_shape_toy/toybus_real_oracle/`에는 보고서의 실험 코드와 직접 호출하는 보조 스크립트만 넣었다.
 
 | 보고서 | 진입 스크립트 |
